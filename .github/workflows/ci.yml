@@ -1,0 +1,152 @@
+name: Pruebas y entrega del curso
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: curso-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  UV_PYTHON: "3.12"
+  AWS_EC2_METADATA_DISABLED: "true"
+
+jobs:
+  python:
+    name: ${{ matrix.suite }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {suite: Base S16 y S17, project: "."}
+          - {suite: S18 API, project: material/S18/demo-cicd}
+          - {suite: S19 RAG, project: material/S19/demo-evaluacion}
+          - {suite: S19 evaluador, project: material/S19/demo-evaluacion/evaluador}
+          - {suite: S20 agente, project: material/S20/proyecto-final}
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.7"
+      - name: Instalar el proyecto y sus dependencias de pruebas
+        run: uv sync --locked --all-extras
+      - name: Ejecutar los tests offline
+        run: uv run --no-sync pytest
+      - name: Verificar el estilo del repositorio, la infraestructura y las demos S16 y S17
+        if: matrix.project == '.'
+        run: |
+          uv run --no-sync ruff check .
+          uv run --no-sync ruff format --check .
+          uv run --no-sync cfn-lint infra/s16/*.json infra/s17/*.json \
+            material/S17/demo-bedrock/plantilla.json material/S20/proyecto-final/infra/plantilla.json
+          API_MODE=demo uv run --no-sync python -m scripts.preflight
+          (cd material/S17/demo-bedrock && "$GITHUB_WORKSPACE/.venv/bin/python" -m pytest)
+      - name: Verificar el lock de Docker, las plantillas y la migración de S18
+        if: matrix.project == 'material/S18/demo-cicd'
+        run: |
+          uv export --locked --no-dev --no-emit-project --no-header --format requirements-txt | diff -u requirements.lock -
+          uv run --no-sync cfn-lint infra/*.yaml
+          uv run --no-sync python extras/migracion_y_restauracion.py
+      - name: Ensayo del modo clase con el proveedor doble
+        if: matrix.project == 'material/S20/proyecto-final'
+        run: uv run --no-sync pytest -m demo
+      - name: Integración con PostgreSQL y pgvector
+        if: matrix.project == 'material/S19/demo-evaluacion' || matrix.project == 'material/S20/proyecto-final'
+        run: |
+          docker compose up -d --wait --wait-timeout 90
+          uv run --no-sync pytest -m db --junitxml="$RUNNER_TEMP/db.xml"
+          python "$GITHUB_WORKSPACE/.github/ci/comprobar_db.py" "$RUNNER_TEMP/db.xml"
+      - name: Preflight del RAG con el proveedor doble
+        if: matrix.project == 'material/S19/demo-evaluacion'
+        run: S19_PERFIL=doble uv run --no-sync python s19.py preflight
+
+  imagenes:
+    name: Docker · ${{ matrix.imagen }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        imagen: [base, s16, s17, s18, s20]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        if: matrix.imagen == 'base' || matrix.imagen == 's17'
+        with:
+          version: "0.13.7"
+      - name: Construir y probar por loopback
+        run: bash .github/ci/probar-imagen.sh "${{ matrix.imagen }}"
+
+  presentaciones:
+    name: Presentaciones S16–S20
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.7"
+      - name: Comprobar presentaciones publicadas
+        run: |
+          for archivo in material/S{16,17}/presentaciones/*.pptx; do
+            unzip -tq "$archivo"
+            uv run --no-project --with python-pptx==1.0.2 python -I -c \
+              'import sys; from pptx import Presentation; assert len(Presentation(sys.argv[1]).slides) > 0' "$archivo"
+          done
+          for sesion in S18 S19 S20; do
+            uv run --no-project --with python-pptx==1.0.2 python -I \
+              "material/$sesion/fuentes/presentacion/check.py" material/"$sesion"/presentaciones/*.pptx
+          done
+
+  entrega:
+    name: Entrega del paquete Python y del proyecto S20
+    needs: [python, imagenes, presentaciones]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.7"
+      - name: Construir, instalar y comprobar la distribución
+        run: |
+          uv build --wheel --out-dir dist
+          uv venv "$RUNNER_TEMP/prueba"
+          uv export --locked --no-dev --no-emit-project --format requirements-txt > "$RUNNER_TEMP/runtime.txt"
+          uv pip install --require-hashes --python "$RUNNER_TEMP/prueba/bin/python" -r "$RUNNER_TEMP/runtime.txt"
+          uv pip install --no-deps --python "$RUNNER_TEMP/prueba/bin/python" dist/*.whl
+          "$RUNNER_TEMP/prueba/bin/python" -I -c 'from curso_ia.api import create_app; assert create_app()'
+      - name: Empaquetar el proyecto S20 y calcular las sumas de verificación
+        run: |
+          git archive --format=zip --prefix=proyecto-final/ --output=dist/proyecto-final.zip HEAD:material/S20/proyecto-final
+          unzip -tq dist/proyecto-final.zip
+          (cd dist && sha256sum -- *.whl *.zip > SHA256SUMS && sha256sum --check SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: entrega-curso-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7

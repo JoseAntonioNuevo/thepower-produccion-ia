@@ -19,7 +19,19 @@ Base común de las sesiones S16–S20 de AI Engineer y laboratorio de **S16: Clo
 
 **S17 preparada localmente:** [código y paquete docente de Serverless AI](material/S17/README.md), para el 17/11 M/J y 23/11 L/X. Incluye handler Lambda, Bedrock, firma IAM, infraestructura, mediciones, costes y materiales. El ensayo AWS real sigue separado de la verificación local.
 
-El proyecto implementa la misma clasificación de soporte mediante FastAPI en S16 y mediante Lambda/Bedrock en S17. Reutiliza la taxonomía de S7/S8 sin requerir los otros repositorios, pesos ni GPU. Evaluación, CI/CD y agente final siguen planificados.
+El proyecto implementa la misma clasificación de soporte mediante FastAPI en S16 y mediante Lambda/Bedrock en S17. Reutiliza la taxonomía de S7/S8 sin requerir los otros repositorios, pesos ni GPU. `material/` contiene también los laboratorios independientes de CI/CD (S18), evaluación (S19) y proyecto final (S20).
+
+## Comprobaciones por pull request
+
+[GitHub Actions](.github/workflows/ci.yml) valida el código al abrir o reabrir una PR, al
+actualizar su rama y al integrar cambios en `main`. Las pruebas de S19 y S20 incluyen
+integración con PostgreSQL y pgvector. También se comprueban las imágenes Docker y
+las presentaciones. En **Checks** de la PR puedes abrir el detalle de cada trabajo.
+
+Los recorridos del agente usan el perfil doble y datos ficticios. Las evaluaciones de pago
+marcadas con `llm` se ejecutan aparte con la autorización y las claves del laboratorio.
+Al pasar los controles, el workflow guarda el wheel de la base Python y el ZIP del proyecto
+S20, junto con sus sumas SHA-256, como artefactos de la ejecución.
 
 ## Empezar por S17 sin llamadas de pago
 
