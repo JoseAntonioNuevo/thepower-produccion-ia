@@ -34,98 +34,98 @@ PASOS = [
     (
         1,
         "El proyecto entero, en verde",
-        "6",
+        "5",
         "README.md",
         "Antes de abrir nada: el proyecto completo pasa sus diez comprobaciones de aceptación.",
     ),
     (
         2,
         "Configuración y prompt con versión",
-        "7",
+        "6",
         "agente/config.py · agente/prompts.py",
         "Lo que cambia entre el aula y AWS es una variable; el prompt tiene versión.",
     ),
     (
         3,
         "El grafo: una ruta por turno",
-        "8",
+        "7",
         "agente/grafo.py",
         "Sin herramientas: inicio → agente. Con un ticket pasa por herramientas y vuelve.",
     ),
     (
         4,
         "El modelo propone, el código decide",
-        "9",
+        "8",
         "agente/herramientas.py · agente/grafo.py",
         "Con el límite a 1, la segunda herramienta no se ejecuta.",
     ),
     (
         5,
         "La memoria vive en PostgreSQL",
-        "10",
+        "9",
         "agente/almacen.py · esquema.sql",
         "Dos procesos distintos, mismo hilo: en memoria se olvida; en PostgreSQL se recuerda.",
     ),
     (
         6,
         "thread_id no autoriza",
-        "11",
+        "9",
         "agente/servicios.py",
         "Luis conoce el hilo de Ana, pero no es suyo.",
     ),
     (
         7,
         "La API",
-        "12",
+        "10",
         "agente/api.py",
         "Salud sin modelo, 401 sin token, 200 con token y 404 en un hilo ajeno.",
     ),
     (
         8,
         "Servidor MCP propio",
-        "13",
+        "11",
         "servidor_mcp/tickets.py",
         "El agente descubre la herramienta y su contrato; el recurso da contexto.",
     ),
     (
         9,
         "Una llamada MCP: descubrir, comprobar, llamar",
-        "14",
+        "11",
         "agente/mcp_cliente.py",
         "Quién decide cada resultado: el servidor o el cliente.",
     ),
     (
         10,
         "De documento a fragmento con cita",
-        "15",
+        "12",
         "agente/rag.py",
         "Reingestar no duplica; cada fragmento lleva título y sección para poder citarlo.",
     ),
     (
         11,
         "Responder con cita o decir que no consta",
-        "16",
+        "12",
         "agente/rag.py (recuperar)",
         "El umbral convierte la similitud en una decisión.",
     ),
     (
         12,
         "Deep Research: un trabajo con estado",
-        "17–18",
+        "13–14",
         "agente/investigacion.py",
         "Se registra, lo termina el ejecutor, y repetir la pregunta no lo duplica.",
     ),
     (
         13,
         "Seguir un turno: el log JSON",
-        "19",
+        "15",
         "agente/observabilidad.py",
         "Con el request_id se encuentra el turno (y su traza en Langfuse, si hay claves).",
     ),
     (
         14,
         "¿Cómo sabemos que funciona?",
-        "22",
+        "17",
         "tests/",
         "Tests sin coste y, con Docker, tests de PostgreSQL.",
     ),
@@ -385,13 +385,13 @@ class Demo:
             }
             comando(f"curl -X POST {base}/chat   (sin token)")
             dato("estado", httpx.post(f"{base}/chat", json=cuerpo, timeout=30).status_code)
-            comando(f"curl -X POST {base}/chat -H 'authorization: Bearer token-ana'")
+            comando(f"curl -X POST {base}/chat   (con la credencial de Ana)")
             r = httpx.post(
                 f"{base}/chat", json=cuerpo, headers={"authorization": "Bearer token-ana"}, timeout=30
             )
             dato("estado", r.status_code)
             dato("fuentes", r.json()["fuentes"])
-            comando(f"curl -X POST {base}/chat -H 'authorization: Bearer token-luis'   (mismo hilo)")
+            comando(f"curl -X POST {base}/chat   (con la credencial de Luis, mismo hilo)")
             r = httpx.post(
                 f"{base}/chat", json=cuerpo, headers={"authorization": "Bearer token-luis"}, timeout=30
             )

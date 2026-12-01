@@ -15,7 +15,8 @@ Arrancar:  uv run uvicorn agente.api:app --port 8020
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, ConfigDict, Field
 
 from .config import VERSION
@@ -43,7 +44,14 @@ def crear_app(servicios: Servicios | None = None) -> FastAPI:
     def piezas(request: Request) -> Servicios:
         return request.app.state.servicios
 
-    def usuario_actual(request: Request, authorization: str | None = Header(default=None)) -> str:
+    credencial = APIKeyHeader(
+        name="Authorization",
+        scheme_name="Credencial de laboratorio",
+        description="Introduce Bearer seguido de un espacio y la credencial local.",
+        auto_error=False,
+    )
+
+    def usuario_actual(request: Request, authorization: str | None = Depends(credencial)) -> str:
         """Traduce el token de laboratorio a un usuario. Sin token válido: 401."""
         token = (authorization or "").removeprefix("Bearer ").strip()
         usuario = piezas(request).cfg.usuarios.get(token)

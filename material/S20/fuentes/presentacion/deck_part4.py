@@ -1,4 +1,7 @@
-"""Diapositivas 19–24: bloque 6 (observar y desplegar) y bloque 7 (entrega y cierre)."""
+"""Diapositivas 15–19: bloque 6 (observar y desplegar) y bloque 7 (entrega y cierre).
+
+La tabla de límites está en el anexo (deck_anexo.py).
+"""
 
 from comun import AWS, EVIDENCIA, LAURA, TEMARIO
 from deck_lib import *  # noqa: F401,F403
@@ -9,68 +12,60 @@ LANGFUSE_DOCS = ("Documentación oficial de Langfuse, integración con LangChain
                  "de una observación que envuelve la llamada. SDK de Python 5.2.0 fijado en uv.lock.")
 
 
-def s19_observar(d):
+def s15_observar(d):
     sl = d.slide(tag="observar")
     header(sl, "Integración con Langfuse", "Seguir un turno de principio a fin",
            "Siempre, una línea JSON por turno con request_id, ruta y herramientas. Si hay claves, además una traza en "
-           "Langfuse con cada nodo, llamada al modelo y herramienta, agrupada por conversación y usuario.")
+           "Langfuse con los nodos y las llamadas a herramientas, agrupada por conversación y usuario.")
     lineas = ['{"evento": "turno",',
-              ' "request_id": "ae2ce887-f7c8-4518-…",',
-              ' "thread_id": "api-1",',
+              ' "request_id": "a7d48423-7d4d-4256-…",',
+              ' "thread_id": "lf-api-20261126-000655",',
               ' "ruta": ["inicio", "agente",',
               '          "herramientas", "agente"],',
               ' "herramientas": [{"nombre":',
-              '   "buscar_documentacion", "ok": true, "ms": 3}],',
+              '   "consultar_ticket", "ok": true, "ms": 322}],',
               ' "perfil": "doble", "prompt_version": "v1",',
-              ' "duracion_ms": 16, "usuario": "ana"}']
+              ' "duracion_ms": 642, "usuario": "ana"}']
     codigo(sl, 43, 134, 430, 206, lineas, "Log del turno · salida real (terminal de uvicorn)", size=9.5)
     side_note(sl, 43, 350, 430, 76, "Lo que nunca va al log",
               "El texto del usuario, los tokens de acceso, el cuerpo de un error del proveedor y la URL de la base con "
               "su contraseña.", accent=CORAL, size=10)
-    y0 = panel(sl, 487, 134, 430, 292, "Traza en Langfuse · esquema, no es una captura", accent=AMBER)
-    arbol = [(0, "turno-agente", "agent · session = thread_id · user = ana", BLOCK_COLORS[5]),
-             (1, "agente-soporte", "LangGraph", MINT),
-             (2, "inicio", "nodo", MUTED),
-             (2, "agente", "llamada al modelo: tokens y coste si se informan", PINK),
-             (2, "herramientas", "consultar_ticket · buscar_documentacion", AMBER),
-             (2, "agente", "respuesta final", PINK)]
-    y = y0 + 4
-    for nivel, nombre, detalle, color in arbol:
-        x = 499 + nivel * 22
-        if nivel:
-            line(sl, x - 12, y - 6, x - 12, y + 9, color=BORDER, w=1, head="none")
-            line(sl, x - 12, y + 9, x - 3, y + 9, color=BORDER, w=1, head="none")
-        chip(sl, x, y, 112, 20, nombre, fill=CARD2, color=color, size=9, font=MONO, radius=4, line=BORDER)
-        text(sl, x + 120, y + 3, 290 - nivel * 22, 14, detalle, size=9, color=TEXT, check=False)
-        y += 30
-    text(sl, 499, y + 4, 406, 44,
-         "CallbackHandler convierte cada nodo y cada llamada en un span; propagate_attributes añade sesión, usuario y "
-         "etiquetas a todos los spans del turno.", size=9.5, color=TEXT)
-    tag(sl, 499, y + 54, "pendiente", t="PENDIENTE · sin traza real: falta un proyecto Langfuse de laboratorio")
-    en_vivo(sl, 43, 436, 874, "S20_LANGFUSE=1 LANGFUSE_PUBLIC_KEY=… LANGFUSE_SECRET_KEY=… uv run python -m agente.cli chat …",
+    panel(sl, 487, 134, 430, 292)
+    shot(sl, "langfuse-traza-s20.png", 499, 163, h=224, kind="traza",
+         caption="Captura real · Langfuse Cloud · 26/11/2026", cap_w=205)
+    text(sl, 679, 164, 226, 21, "Qué se ve en la traza", size=13, color=TITLE, bold=True)
+    bullets(sl, 679, 192, 226, 138, [
+        "Sesión = thread_id. Usuario = ana.",
+        "Etiquetas: thepower, s20 y doble.",
+        "Entrada y salida de los nodos. El texto del usuario llega a Langfuse.",
+        "El perfil doble funciona sin tokens ni coste de modelo.",
+    ], size=10.5, space=6)
+    en_vivo(sl, 43, 436, 874, "S20_LANGFUSE=1 uv run --env-file .env python -m agente.cli chat … --thread lf-aula-…",
             size=9)
     takeaway(sl, "Con el request_id del log se encuentra la traza; con la traza se explica el turno sin repetirlo.",
              "Idea guía")
     footer(sl, block=6)
-    nota(sl, "19:38", "19:42",
-         "BLOQUE 6 de 7 · Observar y desplegar (19:38–19:48). Temario: «integración con lagfuse». Dos niveles. El log "
+    nota(sl, "19:33", "19:37",
+         "BLOQUE 6 de 7 · Observar y desplegar (19:33–19:42). Temario: «integración con lagfuse». Dos niveles. El log "
          "estructurado existe siempre (también en AWS, en CloudWatch) y basta para responder «qué nodos recorrió y qué "
          "herramientas usó» sin repetir la petición. Langfuse añade la traza completa como en S6: el turno envuelto en "
-         "una observación de tipo agent, la sesión es el thread_id y el usuario es el autenticado. La parte derecha es "
-         "un ESQUEMA: no se ha enviado ninguna traza real durante la preparación porque no hay un proyecto Langfuse de "
-         "laboratorio con claves. La ruta de código de Langfuse sí se ejecutó con el envío desactivado "
-         "(LANGFUSE_TRACING_ENABLED=false) para comprobar que no falla.",
-         vivo="enseñar la línea JSON en la terminal de uvicorn y copiar su request_id. Langfuse solo si hay claves de "
-              "un proyecto de laboratorio (nunca las del curso de otro programa).",
+         "una observación de tipo agent, la sesión es el thread_id y el usuario es el autenticado. El 26/11 se "
+         "comprobaron dos turnos de CLI y uno de API en el laboratorio europeo de S19. El log mostrado es "
+         "el de la API y su request_id coincide con Metadata. La captura es del caso completo de CLI. "
+         "Al abrir inicio → Preview aparece el texto de entrada. Usar datos "
+         "ficticios. En doble no hay tokens ni coste de modelo.",
+         vivo="enseñar la línea JSON en uvicorn. Abrir Sessions, elegir el hilo y pulsar Open trace. En Tree abrir "
+              "inicio → Preview. Pausar la proyección para cotejar el request_id en Metadata, donde aparece "
+              "la clave pública. Volver a Preview antes de compartir de nuevo.",
          pregunta="«Un alumno dice que el agente “a veces no cita”. ¿Qué buscaríais en el log?» (Las herramientas "
                   "del turno: si buscar_documentacion devolvió ok: false.)",
          fuentes="proyecto-final/agente/observabilidad.py y servicios.py (anotar). " + LANGFUSE_DOCS + " Telemetría "
                  "de S6: 1-langGraph/app/soporte/telemetry.py. " + EVIDENCIA,
-         imagenes="sin imágenes externas: esquema dibujado con formas nativas (rotulado como esquema).")
+         imagenes="captura propia del árbol de Langfuse Cloud EU (26/11/2026), recortada al árbol de la traza.")
     return sl
 
 
-def s20_aws(d):
+def s16_aws(d):
     sl = d.slide(tag="aws")
     header(sl, "Despliegue en AWS", "La misma imagen en AWS: ECS Fargate y RDS PostgreSQL",
            "Al desplegar cambia dónde corre cada pieza y de dónde salen los secretos, no el código. La plantilla de "
@@ -109,24 +104,25 @@ def s20_aws(d):
              ["Logs", "terminal", "CloudWatch"],
              ["Tokens", "de ejemplo", "propios"]]
     table(sl, 615, 134, 302, [30, 30, 40], filas, size=9, row_h=24, bold_cols=(0,))
-    side_note(sl, 615, 318, 302, 108, "No desplegado",
-              "La plantilla pasa cfn-lint y la imagen arranca en local. Desplegar crea recursos de pago: presupuesto, "
-              "inventario y borrado al terminar.", accent=AMBER, size=9.5)
+    side_note(sl, 615, 318, 302, 108, "Ensayo verificado · 01/12/2026",
+              "Desde el Mac: chat 401/200/404, cita RAG y MCP. El ejecutor completó un informe y "
+              "CloudWatch registró las peticiones.", accent=MINT, size=9.5)
     en_vivo(sl, 43, 436, 874, "abrir infra/plantilla.json   ·   docker build -t thepower-s20-agente:local .   ·   docker run -p 8021:8020 …",
             size=9)
     takeaway(sl, "Desplegar no cambia la arquitectura: cambia dónde se ejecuta y de dónde salen los secretos.",
              "Idea guía")
     footer(sl, block=6)
-    nota(sl, "19:42", "19:46",
+    nota(sl, "19:37", "19:42",
          "temario: «despliegue en aws». Enlazar con S16 (contenedor en Fargate) y S17 (IAM y secretos). La plantilla "
          "crea una VPC propia, una tarea Fargate con dos contenedores de la misma imagen (API y ejecutor de "
          "investigaciones), una base RDS PostgreSQL privada con contraseña gestionada por RDS en Secrets Manager, logs "
          "con retención de tres días y la entrada restringida a una IPv4 /32. El servidor MCP no se despliega aparte: "
-         "es un subproceso dentro del contenedor. Estado real: plantilla validada con cfn-lint sin avisos; imagen "
-         "construida y probada en local (usuario no root, /health y /chat). No se ha desplegado en ninguna cuenta y "
-         "pgvector en RDS no se ha comprobado. Guía paso a paso y limpieza: docs/despliegue-aws.md.",
-         vivo="abrir infra/plantilla.json (Parameters, BaseDatos, Tarea) y, si da tiempo, construir y arrancar la "
-              "imagen en local con los comandos de la franja.",
+         "es un subproceso dentro del contenedor. El 01/12 se publicó la imagen linux/amd64 en ECR, la tarea de "
+         "ingesta cargó 20 fragmentos en RDS 17.12 y desde el Mac se verificaron /health, chat 401/200/404, RAG "
+         "con cita y MCP. El ejecutor completó una investigación y CloudWatch registró los identificadores. "
+         "Guía y limpieza: docs/despliegue-aws.md.",
+         vivo="abrir infra/plantilla.json (Parameters, BaseDatos, Tarea) y enseñar el resultado en "
+              "evidencias/aws-ensayo-2026-12-01.md. Si da tiempo, arrancar la imagen en local.",
          pregunta="«¿Por qué la base no tiene IP pública si la API sí?»",
          fuentes="proyecto-final/infra/plantilla.json, Dockerfile y docs/despliegue-aws.md. Plantilla de S16: "
                  "4-produccion-ia/infra/s16/servicio.json. cfn-lint ejecutado con uvx el 16/11/2026: sin avisos.",
@@ -134,47 +130,7 @@ def s20_aws(d):
     return sl
 
 
-def s21_limites(d):
-    sl = d.slide(tag="limites")
-    header(sl, "Límites y seguridad", "Los límites están en el código, no en el prompt",
-           "Un agente que decide solo necesita frenos que no dependan de que el modelo obedezca. Cada límite tiene un "
-           "valor por defecto, un lugar en el código y un comportamiento conocido al superarse.")
-    filas = [["Límite", "Valor", "Dónde", "Al superarlo"],
-             ["Herramientas por turno", "4", "grafo.py", "el agente responde sin más herramientas"],
-             ["Pasos del grafo", "2 × herramientas + 6", "observabilidad.py", "LangGraph corta el turno"],
-             ["Herramientas permitidas", "3 + lista blanca", "herramientas.py · mcp_cliente.py",
-              "error controlado; no se ejecuta"],
-             ["Espera de MCP", "10 s", "mcp_cliente.py", "ErrorMCP: timeout"],
-             ["Consultas / fuentes", "3 / 3", "investigacion.py", "informe parcial con «faltan»"],
-             ["Bytes por fuente / tiempo", "1,5 MB / 30 s", "investigacion.py", "se deja de leer"],
-             ["Longitud del mensaje", "2.000 caracteres", "api.py", "422 antes del agente"]]
-    table(sl, 43, 134, 874, [24, 20, 26, 30], filas, size=9.5, row_h=26, bold_cols=(0, 2), font_cols={2: MONO},
-          colors={2: MINT_L})
-    tarjetas = [("Datos, no instrucciones", "Tickets, documentos y webs entran como datos; ninguna herramienta "
-                                            "escribe ni borra.", MINT),
-                ("Solo lectura", "El servidor MCP solo expone consultas: no hay nada que un texto malicioso pueda "
-                                 "ordenar borrar.", BLUE),
-                ("Errores sin datos sensibles", "Se guarda la etiqueta (modelo:RuntimeError), nunca el cuerpo del "
-                                                "error del proveedor.", CORAL)]
-    w = (874 - 20) / 3
-    for i, (t, b, c) in enumerate(tarjetas):
-        side_note(sl, 43 + i * (w + 10), 352, w, 108, t, b, accent=c, size=10.5)
-    takeaway(sl, "El prompt pide; el código impide. Lo que de verdad protege está en el código.", "Idea guía")
-    footer(sl, block=6)
-    nota(sl, "19:46", "19:48",
-         "repaso rápido: esta tabla reúne los frenos que han ido apareciendo. Ninguno depende del modelo. Si un "
-         "documento o una web contuviera instrucciones («ignora tus reglas»), lo peor que puede pasar es una respuesta "
-         "mal redactada: no existe una herramienta que escriba, la lista blanca no deja usar otras y el número de "
-         "llamadas está acotado. Los valores son los de config.py y se cambian por variables. Si vamos tarde, esta "
-         "diapositiva se puede saltar: su contenido ya se dijo en las diapositivas 9, 14 y 17.",
-         pregunta="«¿Qué límite añadiríais si el agente pudiera crear tickets?» (Confirmación humana antes de "
-                  "escribir.)",
-         fuentes="proyecto-final/docs/arquitectura.md («Límites que están en el código»); agente/config.py, grafo.py, "
-                 "mcp_cliente.py, investigacion.py y api.py.")
-    return sl
-
-
-def s22_validar(d):
+def s17_validar(d):
     sl = d.slide(tag="validar")
     header(sl, "Integración de todos los componentes", "¿Cómo sabemos que funciona? Aceptación y pruebas",
            "Los recorridos de aceptación ejecutan el proyecto entero y comprueban los requisitos de la planificación. "
@@ -196,7 +152,7 @@ def s22_validar(d):
                                                              "PostgreSQL con fuentes leídas en red.", {})],
           [("evidencias/recorridos-doble-*.json", {"font": MONO, "color": MINT_L, "bold": True, "size": 8.5})]],
          size=10, color=TEXT, space=4)
-    niveles = [("Perfil real con modelo", "pendiente de autorización", 200, CORAL, CORAL_BG),
+    niveles = [("Perfil real con modelo", "pendiente · falta la clave", 200, CORAL, CORAL_BG),
                ("Recorridos de aceptación", "10 comprobaciones · 3 configuraciones", 270, MINT, TAKE_BG),
                ("Integración con PostgreSQL", "5 tests · uv run pytest -m db", 340, BLUE, BLUE_BG),
                ("Tests sin red ni coste", "38 tests · uv run pytest · unos 4 s", 410, VIOLET, VIOLET_BG)]
@@ -212,11 +168,12 @@ def s22_validar(d):
     en_vivo(sl, 43, 436, 874, "uv run pytest   ·   uv run pytest -m db   ·   uv run python -m agente.cli recorridos --guardar")
     takeaway(sl, "«Funciona» significa que hay una evidencia que otra persona puede repetir.", "Idea guía")
     footer(sl, block=7)
-    nota(sl, "19:48", "19:51",
-         "BLOQUE 7 de 7 · Entrega y cierre (19:48–20:00). Temario: «integración de todos los componentes». Conectar con "
+    nota(sl, "19:42", "19:45",
+         "BLOQUE 7 de 7 · Entrega y cierre (19:42–20:00). Temario: «integración de todos los componentes». Conectar con "
          "S18 (tests automáticos en CI) y S19 (evaluación): la pirámide va de lo más barato y rápido (38 tests con "
-         "dobles, sin red) a lo más caro (el perfil real, que necesita claves y gasta dinero y que no se ha ejecutado). "
-         "Los recorridos de aceptación son la evidencia de que los requisitos de la diapositiva 5 se cumplen; se "
+         "dobles, sin red) al perfil con modelo, que requiere una clave y tiene coste de inferencia. No se facilitó "
+         "una clave de Gemini para este ensayo. "
+         "Los recorridos de aceptación son la evidencia de que los requisitos de la diapositiva 4 se cumplen; se "
          "guardan en JSON para entregarlos. Separar siempre lo verificado de lo pendiente.",
          vivo="«uv run pytest» (unos 4 s) y, con Docker, «uv run pytest -m db». Terminar con «recorridos --guardar».",
          pregunta="«¿Qué test añadiríais antes de pasar al perfil real?» (Uno marcado llm con presupuesto y un umbral "
@@ -227,11 +184,11 @@ def s22_validar(d):
     return sl
 
 
-def s23_entrega(d):
+def s18_entrega(d):
     sl = d.slide(tag="entrega")
     header(sl, "Entrega del proyecto final", "Qué se entrega y cómo se valora",
-           "El temario pide la «entrega de este proyecto final». La escuela no ha publicado todavía formato, fecha ni "
-           "rúbrica: lo que sigue es la propuesta del profesor; si la plataforma dice otra cosa, manda la plataforma.")
+           "El temario pide la entrega del proyecto final. El formato, el plazo y la rúbrica están pendientes de "
+           "confirmación. Estos son los criterios propuestos para orientar el trabajo.")
     y0 = panel(sl, 43, 134, 430, 178, "Qué se entrega")
     entregables = ["Repositorio o ZIP con un README: el caso y cómo ejecutarlo desde cero.",
                    "evidencias/recorridos-….json generado con --guardar.",
@@ -241,8 +198,8 @@ def s23_entrega(d):
         badge(sl, 55, y0 + (i - 1) * 36 + 1, i, fill=MINT, d=17, size=8.5)
         text(sl, 80, y0 + (i - 1) * 36, 380, 32, e, size=10.5, color=TITLE)
     y1 = panel(sl, 43, 322, 430, 104, "Paso a paso · docs/ejercicio.md")
-    pasos = ["0 Arrancar", "1 Caso", "2 Datos", "3 MCP", "4 Prompt", "5 Memoria", "6 Citar o rechazar",
-             "7 Investigar", "8 API y traza", "9 Opcional"]
+    pasos = ["1 Caso", "2 Datos", "3 MCP", "4 Prompt", "5 Memoria", "6 Citar o rechazar",
+             "7 Investigar", "8 API y traza", "9 Nube"]
     x, y = 55, y1
     for p in pasos:
         w = len(p) * 5.6 + 18
@@ -260,27 +217,29 @@ def s23_entrega(d):
     table(sl, 487, 134, 430, [82, 18], filas, size=10, row_h=26, bold_cols=(1,), colors={1: MINT_L})
     tag(sl, 487, 322, "propuesta", w=430, h=18, size=8.5)
     side_note(sl, 487, 348, 430, 78, "Sin claves ni datos personales",
-              "Los pasos 0–8 no necesitan claves ni gastan dinero. Ningún secreto en el repositorio.", size=10.5)
-    en_vivo(sl, 43, 436, 874, "paso 0:  uv sync && uv run pytest && uv run python -m agente.cli recorridos   →   \"todo_ok\": true")
-    takeaway(sl, "Empezad por el paso 0: en quince minutos tenéis el proyecto en verde en vuestro ordenador.",
+              "Trabajad en el perfil doble y guardad las credenciales del laboratorio fuera del repositorio.", size=10.5)
+    en_vivo(sl, 43, 436, 874, "Abrir docs/ejercicio.md   ·   chat: vuestro caso, un dato para MCP y un documento para RAG")
+    takeaway(sl, "Elegid un caso pequeño y decidid qué evidencia enseñará que funciona.",
              "Siguiente paso")
     footer(sl, block=7)
-    nota(sl, "19:51", "19:54",
+    nota(sl, "19:45", "19:55",
          "temario: «Proyecto final: Entrega de este proyecto final». Lo que sí consta: el temario pide la entrega; las "
          "prácticas de cada sesión son opcionales (Laura, 04/11) y a los alumnos se les dijo que lo obligatorio es el "
          "proyecto final (correo de José del 03/11). Lo que NO consta: formato, fecha límite y rúbrica. Presentar los "
          "entregables y los pesos como propuesta pendiente de confirmar con la escuela, sin dar una fecha. Abrir "
-         "docs/ejercicio.md: diez pasos pequeños, cada uno con un comando para comprobarlo y una señal de «hecho»; "
-         "responde a la petición de los alumnos de ejercicios paso a paso.",
-         vivo="abrir proyecto-final/docs/ejercicio.md y enseñar el paso 0 y el paso 6.",
-         pregunta="«¿Qué caso vais a elegir? ¿Mantenéis AetherCloud o lo adaptáis a vuestro trabajo?»",
+         "docs/ejercicio.md y explicar el orden: caso, datos, herramienta y prompt; después memoria, RAG, "
+         "investigación y API. Pedir dos ejemplos en el chat. Explicar cómo presentar los recorridos, las preguntas "
+         "propias y los límites. Reservar el resto del bloque para dudas sobre la entrega.",
+         vivo="abrir proyecto-final/docs/ejercicio.md. Pedir dos casos con un dato de negocio y un documento. "
+              "Enseñar una cita y una abstención como ejemplos de prueba.",
+         pregunta="«¿Qué dato consultaría vuestro agente con MCP y qué documento citaría con RAG?»",
          fuentes=TEMARIO + " " + LAURA + " Correo de José del 03/11/2026 en el mismo hilo (citado en 1a1a6346ce2eb942): "
                  "«lo obligatorio es el proyecto final». Propuesta de valoración: PLAN-S16-S20, sección 7 («Material y "
                  "propuesta de valoración»).")
     return sl
 
 
-def s24_cierre(d):
+def s19_cierre(d):
     sl = d.slide(BG_SECTION, tag="cierre")
     img(sl, "thepower-logo.png", 38, 34, h=30)
     text(sl, 43, 84, 300, 14, "CIERRE", size=10, color=MINT, bold=True)
@@ -305,23 +264,24 @@ def s24_cierre(d):
                  "¿Qué devuelve la investigación si no encuentra fuente?"]
     bullets(sl, 604, 216, 300, 96, preguntas, size=10.5, color=TITLE, mark_color=MINT, space=4)
     text(sl, 604, 322, 300, 12, "ÚLTIMA SESIÓN DEL PROGRAMA", size=9, color=MINT, bold=True)
-    text(sl, 604, 338, 300, 40, "Gracias por el curso. El proyecto final es vuestra entrega: empezad por el paso 0.",
+    text(sl, 604, 338, 300, 40, "Gracias por el curso. Tomad un caso pequeño y usad las pruebas para respaldar la entrega.",
          size=10.5, color=TITLE)
     text(sl, 604, 388, 300, 12, "MATERIALES DE S20", size=9, color=MINT, bold=True)
     text(sl, 604, 404, 300, 56, "proyecto-final: código, tests, guion, comandos y práctica paso a paso; y esta "
                                 "presentación.", size=10.5, color=TITLE)
-    nota(sl, "19:54", "20:00",
-         "dos minutos de recapitulación y cuatro de preguntas. Leer los seis puntos y pedir a un alumno que recorra en "
-         "voz alta el dibujo de la diapositiva 6 nombrando qué pieza toca cada paso del caso T-100. RESPUESTAS: límite "
+    nota(sl, "19:55", "20:00",
+         "dos minutos de recapitulación y tres de preguntas. Leer los seis puntos y pedir a un alumno que recorra en "
+         "voz alta el dibujo de la diapositiva 5 nombrando qué pieza toca cada paso del caso T-100. RESPUESTAS: límite "
          "de herramientas → grafo.py, S20_MAX_HERRAMIENTAS; thread_id ajeno → 404 «Conversación no encontrada»; sin "
          "fuente → informe parcial con la lista «faltan». SI NADIE PREGUNTA: «¿Cómo paso al perfil real?» "
          "(S20_PERFIL=real, clave en una variable, reingestar y volver a medir el umbral) y «¿Puedo cambiar MCP por una "
          "función Python?» (funcionaría, pero no cubre el temario: hace falta una llamada MCP real con descubrimiento). "
-         "Al terminar: «docker compose down» (conserva los datos) y cerrar uvicorn. Es la última sesión del grupo L/X.",
+         "Al terminar: «docker compose down» (conserva los datos) y cerrar uvicorn. Es la última sesión del grupo L/X. Después de "
+         "esta diapositiva empieza el anexo (20–23): no avanzar salvo que alguien pregunte.",
          pregunta="las tres del recuadro «Para comprobar».",
          fuentes="guion de S20 (proyecto-final/docs/guion-clase.md). " + TEMARIO,
          imagenes="logotipo de thePower (recurso original del curso).")
     return sl
 
 
-PART4 = [s19_observar, s20_aws, s21_limites, s22_validar, s23_entrega, s24_cierre]
+PART4 = [s15_observar, s16_aws, s17_validar, s18_entrega, s19_cierre]

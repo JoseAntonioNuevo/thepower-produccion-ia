@@ -80,3 +80,7 @@ flowchart LR
 Interfaz web, voz y multimodal, streaming de la respuesta, búsqueda web abierta, sistema de
 autenticación real, multiagente y facturación. Son extensiones posibles; no hacen falta para
 cubrir el temario del proyecto final.
+
+### Cuándo queda completo un informe nuevo
+
+Cada consulta pública debe aportar evidencia y el RAG debe recuperar al menos un fragmento interno por encima del umbral. Si falta la política interna, el estado es `parcial` y aparece «política interna aplicable» en `faltan`, aunque se hayan citado fuentes públicas. Los informes ya guardados conservan el resultado de su ejecución. Usa un hilo nuevo para evaluar el criterio actual.

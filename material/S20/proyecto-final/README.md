@@ -20,6 +20,8 @@ inventada para el curso). Junta en un solo proyecto pequeño lo que hemos visto 
 
 Son doce archivos de Python cortos y comentados. Cada uno empieza diciendo qué paso es.
 
+[Recorrido de Swagger a Langfuse con el T-100](docs/comandos.md#repetir-el-t-100-desde-swagger-hasta-langfuse) · [Guía de la entrega](docs/ejercicio.md)
+
 ## El caso
 
 > «El ticket T-100 sigue abierto. Resume el problema, consulta la política aplicable y
@@ -33,18 +35,26 @@ Para responder, el agente usa tres fuentes de verdad que **no se mezclan**:
 
 ## Empezar en dos minutos (sin claves, sin Docker)
 
-Necesitas [uv](https://docs.astral.sh/uv/). Desde esta carpeta:
+Necesitas [uv](https://docs.astral.sh/uv/). Para empezar desde una copia nueva:
 
 ```bash
-uv sync                                  # instala exactamente las versiones de uv.lock
+git clone https://github.com/JoseAntonioNuevo/thepower-produccion-ia.git
+cd thepower-produccion-ia/material/S20/proyecto-final
+```
+
+Si has descargado el ZIP del proyecto desde GitHub Actions, abre la carpeta `proyecto-final` extraída. Desde la carpeta que contiene `demo_clase.py`:
+
+```bash
+uv sync --frozen                         # instala exactamente las versiones de uv.lock
 uv run pytest                            # 38 tests, sin red ni coste
 uv run python -m agente.cli recorridos   # los recorridos de aceptación, de principio a fin
 ```
 
-Para recorrerlo paso a paso, en el orden de la clase:
+Para reproducir los 14 pasos de clase con memoria persistente, arranca Docker y usa la base de práctica de S20. La demo vacía sus conversaciones y trabajos al empezar. Durante el recorrido deja que la propia demo procese la cola.
 
 ```bash
-uv run python demo_clase.py              # 14 pasos; Enter para avanzar
+docker compose up -d --wait
+uv run --frozen python demo_clase.py     # 14 pasos; Enter para avanzar
 ```
 
 Eso ejecuta el proyecto completo en el **perfil doble**: en vez de un modelo de lenguaje hay
@@ -145,15 +155,18 @@ S20_FUENTES=red uv run python -m agente.cli investigar  # lee las fuentes reales
 
 Siempre: una línea JSON por turno con `request_id`, ruta, herramientas y duración.
 Opcional: Langfuse, con `S20_LANGFUSE=1` y las claves `LANGFUSE_PUBLIC_KEY` y `LANGFUSE_SECRET_KEY`.
+El 26/11 se comprobó el envío de trazas a Langfuse Cloud EU. Los nodos incluyen entradas y
+salidas, entre ellas el texto del usuario en la entrada de `inicio`. Para el laboratorio usa
+datos ficticios. Los comandos con `--env-file .env` están en [docs/comandos.md](docs/comandos.md#diapositiva-15--observabilidad).
 
 ### Paso 9 · API — `agente/api.py`
 
 ```bash
 uv run uvicorn agente.api:app --port 8020     # documentación interactiva en http://127.0.0.1:8020/docs
 curl -s localhost:8020/health
-curl -s -X POST localhost:8020/chat -H 'authorization: Bearer token-ana' \
-  -H 'content-type: application/json' -d '{"thread_id":"api-1","mensaje":"¿Cómo está el ticket T-100?"}'
 ```
+
+Usa **Authorize** y sigue el [caso T-100 desde Swagger](docs/comandos.md#repetir-el-t-100-desde-swagger-hasta-langfuse) para probar el chat autenticado.
 
 ### Paso 10 · Contenedor y AWS — `Dockerfile`, `infra/plantilla.json`
 
@@ -163,7 +176,9 @@ docker run --rm -p 8020:8020 thepower-s20-agente:local
 ```
 
 El despliegue en AWS (ECS Fargate + RDS PostgreSQL) está descrito en
-[docs/despliegue-aws.md](docs/despliegue-aws.md). **No se ha desplegado**: crea recursos de pago.
+[docs/despliegue-aws.md](docs/despliegue-aws.md). En el ensayo del 01/12 se comprobaron
+la ingesta en RDS, la API desde el Mac, RAG y MCP, el ejecutor de investigaciones y la
+correlación del turno en CloudWatch. [Evidencia](evidencias/aws-ensayo-2026-12-01.md).
 
 ## Perfil real (con un modelo)
 
@@ -179,13 +194,15 @@ ejecutado en la preparación del material**: ver [verificacion.md](../verificaci
 
 ## Qué se ha comprobado y qué no
 
-| Comprobado en local (16/11/2026) | Pendiente |
+| Comprobado (16–26/11/2026) | Pendiente |
 |---|---|
 | 38 tests sin red + 5 de PostgreSQL | Ejecución con modelo real (perfil `real`) |
-| Diez comprobaciones de aceptación, en memoria y en PostgreSQL | Traza real en Langfuse |
-| Llamadas MCP reales por stdio | Despliegue en AWS |
+| Diez comprobaciones de aceptación, en memoria y en PostgreSQL | |
+| Llamadas MCP reales por stdio y API desplegada en AWS comprobada desde el Mac | |
 | Investigación leyendo las fuentes reales (RFC 6585 y RFC 9110) | |
 | API con `curl`, imagen Docker construida y arrancada | |
+| Dos turnos de CLI y uno de API en Langfuse Cloud EU | |
+| Pila ECS + RDS, imagen `linux/amd64` e ingesta en AWS | |
 
 ## Mapa de archivos
 
@@ -196,7 +213,7 @@ datos/             tickets ficticios, corpus AetherCloud y lista blanca de fuent
 tests/             38 tests sin coste + 5 de PostgreSQL (-m db) + ensayo del modo clase (-m demo)
 demo_clase.py      modo clase: el proyecto paso a paso, en el orden de las diapositivas
 docs/              guion de clase, comandos, práctica, arquitectura y despliegue
-infra/             plantilla CloudFormation (no desplegada)
+infra/             plantilla CloudFormation del laboratorio
 evidencias/        resultado de los recorridos de aceptación
 ```
 

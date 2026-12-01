@@ -36,8 +36,14 @@ def test_informe_parcial_cuando_falta_evidencia(servicios):
         servicios.embeddings,
     )
     assert informe["estado"] == "parcial"
-    assert informe["faltan"] == ["computación cuántica"]
+    assert informe["faltan"] == ["computación cuántica", "política interna aplicable"]
     assert "Sin evidencia para: computación cuántica" in informe["resumen"]
+
+    solo_publico = investigar("jitter", servicios.cfg, servicios.almacen, servicios.embeddings)
+    assert solo_publico["informacion_publica"] and not solo_publico["politica_interna"]
+    assert solo_publico["estado"] == "parcial"
+    assert solo_publico["faltan"] == ["política interna aplicable"]
+    assert "Sin evidencia para: política interna aplicable" in solo_publico["resumen"]
 
 
 def test_el_limite_de_fuentes_se_respeta(servicios):

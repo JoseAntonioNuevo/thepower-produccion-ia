@@ -99,7 +99,7 @@ Arranca la API, repite un recorrido con `curl` y localiza su línea JSON por `re
 **Hecho cuando:** puedes decir, para una petición concreta, qué nodos recorrió y qué
 herramientas usó, sin volver a ejecutarla.
 
-## Paso 9 · Opcional: modelo real y despliegue
+## Paso 9 · Langfuse, AWS y modelo real
 
 - **Modelo real:** `S20_PERFIL=real` con tu clave. Vuelve a medir el umbral de evidencia con
   tus ocho preguntas del paso 6 y anota tokens y coste si el proveedor los informa.
@@ -107,7 +107,7 @@ herramientas usó, sin volver a ejecutarla.
   presupuesto, anota lo que creas y bórralo al terminar.
 - **Langfuse:** activa `S20_LANGFUSE=1` y enseña la traza de un turno.
 
-Estos tres puntos **no son necesarios** para entregar el proyecto.
+Langfuse y AWS figuran en el temario. La escuela debe confirmar si cada alumno tendrá que aportar una traza y un despliegue propios. Mientras se concreta, documenta qué has podido ejecutar, con qué accesos y qué evidencia conservas. Gemini es una ampliación del proyecto de referencia.
 
 ## Qué se entrega
 

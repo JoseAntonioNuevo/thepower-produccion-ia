@@ -103,9 +103,11 @@ class Servicios:
             for m in visibles
         ]
 
-    def investigar_pendientes(self) -> list[str]:
+    def investigar_pendientes(self, *, thread_id: str | None = None) -> list[str]:
         """Lo que hace el ejecutor: toma los trabajos pendientes y los termina."""
-        return procesar_pendientes(self.cfg, self.almacen, self.embeddings, self.redactor)
+        return procesar_pendientes(
+            self.cfg, self.almacen, self.embeddings, self.redactor, thread_id=thread_id
+        )
 
     def cerrar(self):
         self.almacen.cerrar()
