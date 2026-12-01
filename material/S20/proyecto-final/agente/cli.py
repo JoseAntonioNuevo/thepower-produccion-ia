@@ -14,6 +14,7 @@ import argparse
 import json
 import sys
 from datetime import datetime
+from uuid import uuid4
 
 from . import mcp_cliente
 from .config import RAIZ, cargar_config
@@ -33,9 +34,13 @@ def _imprimir(datos):
 def recorridos(s) -> dict:
     """Ejecuta los recorridos de aceptación del proyecto final y devuelve la evidencia."""
 
+    # Los hilos de este ensayo pueden convivir con ejecuciones previas en PostgreSQL.
+    prefijo = uuid4().hex[:12]
+
     def turno(usuario, thread, mensaje):
-        r = s.conversar(usuario=usuario, thread_id=thread, mensaje=mensaje)
+        r = s.conversar(usuario=usuario, thread_id=f"{prefijo}-{thread}", mensaje=mensaje)
         return {
+            "thread_id": r["thread_id"],
             "mensaje": mensaje,
             "respuesta": r["respuesta"],
             "ruta": r["ruta"],
@@ -53,15 +58,17 @@ def recorridos(s) -> dict:
         "6_caso_completo": turno("ana", "acept-6", CASO),
     }
     # Investigación: el turno 6 dejó un trabajo pendiente; el ejecutor lo procesa aparte.
-    hechos = s.investigar_pendientes()
+    hilo_caso = pasos["6_caso_completo"]["thread_id"]
+    hechos = s.investigar_pendientes(thread_id=hilo_caso)
     pasos["6b_ejecutor"] = {"trabajos_procesados": hechos}
     pasos["6c_consulta_posterior"] = turno("ana", "acept-6", CASO)
+    nuevos = s.investigar_pendientes(thread_id=hilo_caso)
     informe = s.almacen.leer_trabajo(hechos[0])["informe"] if hechos else None
     pasos["6d_informe"] = informe
     # Memoria y aislamiento.
     pasos["7_memoria"] = turno("ana", "acept-2", "¿Qué ticket estábamos viendo?")
     try:
-        s.conversar(usuario="luis", thread_id="acept-2", mensaje="¿Qué ticket estábamos viendo?")
+        turno("luis", "acept-2", "¿Qué ticket estábamos viendo?")
         pasos["8_aislamiento"] = {"bloqueado": False}
     except ConversacionAjena:
         pasos["8_aislamiento"] = {"bloqueado": True, "detalle": "luis no puede leer el hilo de ana"}
@@ -79,7 +86,7 @@ def recorridos(s) -> dict:
         and "No consta" in pasos["5_rechazo"]["respuesta"],
         "caso_usa_tres_herramientas": usadas("6_caso_completo")
         == ["consultar_ticket", "buscar_documentacion", "investigar"],
-        "investigacion_no_se_duplica": len(hechos) == 1,
+        "investigacion_no_se_duplica": len(hechos) == 1 and not nuevos,
         "informe_con_fuentes_publicas": bool(informe and informe["informacion_publica"]),
         "memoria_recuerda_ticket": "T-200" in pasos["7_memoria"]["respuesta"],
         "aislamiento_entre_usuarios": pasos["8_aislamiento"]["bloqueado"],

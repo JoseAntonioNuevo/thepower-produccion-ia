@@ -137,6 +137,8 @@ def investigar(tema: str, cfg: Config, almacen, embeddings, redactor=None) -> di
 
     # La parte «+ RAG»: la política interna sale de nuestra documentación, no de internet.
     interna = recuperar(cfg, almacen, embeddings, tema)
+    if not interna["fragmentos"]:
+        faltan.append("política interna aplicable")
     informe = {
         "tema": tema,
         "estado": "parcial" if faltan or not publicas else "completo",
@@ -182,11 +184,13 @@ def _resumen(informe: dict) -> str:
 
 
 # ------------------------------------------------------------------ ejecutor de trabajos
-def procesar_pendientes(cfg: Config, almacen, embeddings, redactor=None, maximo: int = 10) -> list:
+def procesar_pendientes(
+    cfg: Config, almacen, embeddings, redactor=None, maximo: int = 10, *, thread_id: str | None = None
+) -> list:
     """Toma trabajos pendientes y los ejecuta. Lo llama un proceso aparte de la API."""
     hechos = []
     for _ in range(maximo):
-        trabajo = almacen.tomar_pendiente()
+        trabajo = almacen.tomar_pendiente(thread_id)
         if trabajo is None:
             break
         try:

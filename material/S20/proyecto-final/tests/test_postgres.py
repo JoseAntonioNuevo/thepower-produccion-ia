@@ -59,9 +59,7 @@ def test_reingestar_no_duplica_fragmentos(pg):
 
 def test_dos_ejecutores_no_toman_el_mismo_trabajo(pg):
     s = pg()
-    # Se vacía la cola para que el test no dependa de trabajos de otras ejecuciones.
-    while s.almacen.tomar_pendiente():
-        pass
-    trabajo = s.almacen.crear_trabajo(f"cola-{uuid.uuid4().hex[:8]}", "ana", "cabecera Retry-After")
-    primero, segundo = s.almacen.tomar_pendiente(), s.almacen.tomar_pendiente()
+    hilo = f"cola-{uuid.uuid4().hex[:8]}"
+    trabajo = s.almacen.crear_trabajo(hilo, "ana", "cabecera Retry-After")
+    primero, segundo = s.almacen.tomar_pendiente(hilo), s.almacen.tomar_pendiente(hilo)
     assert primero["trabajo_id"] == trabajo["trabajo_id"] and segundo is None

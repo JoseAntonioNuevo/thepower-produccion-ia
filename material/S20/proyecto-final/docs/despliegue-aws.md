@@ -1,9 +1,9 @@
 # Despliegue en AWS (ECS Fargate + RDS PostgreSQL)
 
-> **No ejecutado.** Esta guía y `infra/plantilla.json` no se han probado en una cuenta de AWS.
-> La plantilla pasa `cfn-lint` sin avisos y la imagen se ha construido y arrancado en local.
-> Desplegar **crea recursos de pago**: hazlo solo con un presupuesto fijado y borra todo al
-> terminar. En el directo no se despliega salvo que el profesor lo haya preparado antes.
+> **Ensayo verificado (01/12/2026, eu-north-1).** Imagen `linux/amd64` en ECR, API y
+> ejecutor en ECS e ingesta de 20 fragmentos con pgvector en RDS 17.12. Desde el Mac se
+> comprobaron los códigos de la API, RAG, MCP, investigación y CloudWatch.
+> [Resultados del ensayo](../evidencias/aws-ensayo-2026-12-01.md).
 
 ## Qué crea la plantilla
 
@@ -33,53 +33,98 @@ El servidor MCP no se despliega aparte: es un subproceso (stdio) dentro del cont
 
 ## Pasos
 
-Sustituye `<…>` por tus valores. Usa tu Región asignada en todos los comandos.
+Sustituye `<…>` por tus valores. Usa el perfil del laboratorio y su Región asignada en todos
+los comandos. Comprueba en privado que STS devuelve la cuenta esperada antes de crear recursos.
 
 ```bash
-LAB=s20-<tu-nombre>
-REGION=<tu-region>
-CUENTA=$(aws sts get-caller-identity --query Account --output text)
+LAB='s20-<tu-nombre>'
+REGION='<tu-region>'
+export AWS_PROFILE='<perfil-del-laboratorio>'
+CUENTA=$(aws sts get-caller-identity --region "$REGION" --query Account --output text)
 
 # 1. Repositorio de imágenes y publicación (la arquitectura debe ser linux/amd64)
-aws ecr create-repository --repository-name "$LAB" --region "$REGION"
+aws ecr create-repository --repository-name "$LAB" --region "$REGION" >/dev/null
 aws ecr get-login-password --region "$REGION" | docker login --username AWS --password-stdin "$CUENTA.dkr.ecr.$REGION.amazonaws.com"
-docker build --platform linux/amd64 -t "$CUENTA.dkr.ecr.$REGION.amazonaws.com/$LAB:v1" .
-docker push "$CUENTA.dkr.ecr.$REGION.amazonaws.com/$LAB:v1"
+docker build --platform linux/amd64 -t "$LAB:local" .
+docker tag "$LAB:local" "$CUENTA.dkr.ecr.$REGION.amazonaws.com/$LAB:v1"
+docker push "$CUENTA.dkr.ecr.$REGION.amazonaws.com/$LAB:v1" >/dev/null
 DIGEST=$(aws ecr describe-images --repository-name "$LAB" --image-ids imageTag=v1 --region "$REGION" --query 'imageDetails[0].imageDigest' --output text)
 
 # 2. Versión de PostgreSQL disponible en tu Región (elige una 17.x de la lista)
-aws rds describe-db-engine-versions --engine postgres --region "$REGION" --query 'DBEngineVersions[].EngineVersion' --output text
+aws rds describe-orderable-db-instance-options --engine postgres --db-instance-class db.t4g.micro \
+  --region "$REGION" --query 'OrderableDBInstanceOptions[?StorageType==`gp3`].EngineVersion' --output text
+VERSION='<17.x>'
 
-# 3. Crear la pila (RDS tarda varios minutos)
-aws cloudformation deploy --region "$REGION" --stack-name "$LAB" \
-  --template-file infra/plantilla.json --capabilities CAPABILITY_IAM \
-  --parameter-overrides Lab="$LAB" \
-    ImageUri="$CUENTA.dkr.ecr.$REGION.amazonaws.com/$LAB@$DIGEST" \
-    AllowedCidr="$(curl -s https://checkip.amazonaws.com)/32" \
-    VersionPostgres="<17.x>" \
-    Usuarios="<token-largo-1>:ana,<token-largo-2>:luis"
+# 3. Crear la pila con tokens aleatorios en un directorio ignorado por Git.
+umask 077
+PRIVADO=$(mktemp -d .venv/s20-aws.XXXXXX)
+Cidr="$(curl -fsS https://checkip.amazonaws.com)/32"
+uv run python - "$PRIVADO" "$LAB" "$CUENTA.dkr.ecr.$REGION.amazonaws.com/$LAB@$DIGEST" "$Cidr" "$VERSION" <<'PY'
+import json
+import secrets
+import sys
+from pathlib import Path
 
-# 4. IP pública de la tarea y comprobación
-TAREA=$(aws ecs list-tasks --cluster "$LAB" --region "$REGION" --query 'taskArns[0]' --output text)
+directorio, lab, imagen, cidr, version = sys.argv[1:]
+usuarios = ",".join(f"{secrets.token_urlsafe(32)}:{nombre}" for nombre in ("ana", "luis"))
+parametros = dict(Lab=lab, ImageUri=imagen, AllowedCidr=cidr, VersionPostgres=version,
+                  Perfil="doble", Usuarios=usuarios)
+Path(directorio, "parametros.json").write_text(json.dumps([
+    {"ParameterKey": clave, "ParameterValue": valor} for clave, valor in parametros.items()
+]))
+PY
+aws cloudformation create-stack --region "$REGION" --stack-name "$LAB" \
+  --template-body file://infra/plantilla.json --capabilities CAPABILITY_IAM \
+  --timeout-in-minutes 35 \
+  --parameters "file://$PRIVADO/parametros.json" >/dev/null
+aws cloudformation wait stack-create-complete --stack-name "$LAB" --region "$REGION"
+
+# 4. Ingesta puntual: misma definición y red del servicio.
+TAREA_DEF=$(aws ecs describe-services --cluster "$LAB" --services "$LAB" --region "$REGION" \
+  --query 'services[0].taskDefinition' --output text)
+aws ecs describe-services --cluster "$LAB" --services "$LAB" --region "$REGION" \
+  --query 'services[0].networkConfiguration' > "$PRIVADO/red.json"
+INGESTA=$(aws ecs run-task --cluster "$LAB" --task-definition "$TAREA_DEF" --launch-type FARGATE \
+  --platform-version 1.4.0 --network-configuration "file://$PRIVADO/red.json" --region "$REGION" \
+  --overrides '{"containerOverrides":[{"name":"api","command":["python","-m","agente.cli","ingestar"]}]}' \
+  --query 'tasks[0].taskArn' --output text)
+aws ecs wait tasks-stopped --cluster "$LAB" --tasks "$INGESTA" --region "$REGION"
+aws ecs describe-tasks --cluster "$LAB" --tasks "$INGESTA" --region "$REGION" \
+  --query "tasks[0].containers[?name=='api'].exitCode" --output text
+aws logs get-log-events --log-group-name "/thepower/$LAB" --log-stream-name "api/api/${INGESTA##*/}" \
+  --region "$REGION" --query 'events[].message' --output text
+
+# 5. IP pública de la tarea del servicio y comprobación.
+TAREA=$(aws ecs list-tasks --cluster "$LAB" --service-name "$LAB" --region "$REGION" --query 'taskArns[0]' --output text)
 ENI=$(aws ecs describe-tasks --cluster "$LAB" --tasks "$TAREA" --region "$REGION" --query "tasks[0].attachments[0].details[?name=='networkInterfaceId'].value" --output text)
 IP=$(aws ec2 describe-network-interfaces --network-interface-ids "$ENI" --region "$REGION" --query 'NetworkInterfaces[0].Association.PublicIp' --output text)
 curl -s "http://$IP:8020/health"
 ```
 
-La primera vez hay que crear el índice dentro de la tarea (o desde un equipo con acceso a la
-base): `python -m agente.cli ingestar`. Con ECS Exec activado se puede lanzar en el contenedor;
-la plantilla no lo activa.
+La ingesta termina con código 0, 10 documentos y 20 fragmentos. Usa la definición del
+servicio con el comando de `api` sustituido, así que no hace falta ECS Exec ni registrar
+otra revisión. El contenedor `ejecutor` depende del estado sano de `api` y la tarea termina
+cuando sale `api`, que es el contenedor esencial. Para la prueba de HTTP sigue el recorrido
+de [comandos.md](comandos.md#diapositiva-10--api) con los tokens de laboratorio que generaste.
 
 ## Limpieza
 
 ```bash
 aws cloudformation delete-stack --stack-name "$LAB" --region "$REGION"
 aws cloudformation wait stack-delete-complete --stack-name "$LAB" --region "$REGION"
-aws ecr delete-repository --repository-name "$LAB" --force --region "$REGION"
+aws ecr delete-repository --repository-name "$LAB" --force --region "$REGION" >/dev/null
+if [ -n "${TAREA_DEF:-}" ]; then
+  aws ecs delete-task-definitions --task-definitions "$TAREA_DEF" --region "$REGION" >/dev/null
+fi
+rm -f "$PRIVADO/parametros.json" "$PRIVADO/red.json"
+rmdir "$PRIVADO"
 ```
 
-La pila borra la base con sus copias automáticas y el secreto que creó RDS. El repositorio
-ECR y el secreto de la clave del modelo (si creaste uno) se borran aparte.
+La pila borra la base con sus copias automáticas y el secreto que creó RDS. CloudFormation
+da de baja la revisión de ECS y el comando del ejemplo solicita su borrado definitivo.
+El repositorio ECR y el secreto de la clave del modelo (si creaste uno) se borran aparte.
+Comprueba las revisiones por familia con `aws ecs list-task-definitions`: una revisión
+en `DELETE_IN_PROGRESS` sigue pendiente de purga por parte de ECS.
 
 ## Avisos
 
@@ -90,5 +135,6 @@ ECR y el secreto de la clave del modelo (si creaste uno) se borran aparte.
   Región y borra la pila al terminar.
 - **Copias de seguridad.** Retención de un día y borrado con la instancia: adecuado para una
   práctica, no para datos que importen.
-- **pgvector en RDS.** `esquema.sql` ejecuta `CREATE EXTENSION vector` con el usuario maestro.
-  No se ha comprobado en RDS en esta preparación.
+- **pgvector en RDS.** `esquema.sql` ejecuta `CREATE EXTENSION IF NOT EXISTS vector` con el
+  usuario maestro. La preparación y la ingesta de 20 fragmentos terminaron correctamente
+  en RDS 17.11 en el ensayo del 26/11.

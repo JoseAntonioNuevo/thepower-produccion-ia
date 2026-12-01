@@ -5,10 +5,26 @@
 Método acordado con la escuela (Laura, 04/11): **teoría de la mano de la práctica**. Cada bloque
 tiene una o dos diapositivas de concepto y termina en un momento **EN VIVO** con el proyecto.
 Los comandos, en el mismo orden, están en [comandos.md](comandos.md).
+Para repetir las demostraciones, sigue los [comandos del recorrido](comandos.md).
 
-La clase se da entera en el **perfil doble** (sin modelo, sin coste, sin claves). Decirlo al
+La clase se da entera en el **perfil doble** (sin modelo ni coste de inferencia). Decirlo al
 principio y recordarlo cuando aparezca el rótulo `[perfil doble · reglas, sin modelo]`: lo que
 se enseña es la arquitectura y la integración, no la calidad de un modelo.
+
+## Estructura: 19 diapositivas y un anexo
+
+La presentación tiene **19 diapositivas de recorrido** y un **anexo de 4** (20–23) que solo se abre
+si alguien pregunta. Respecto a la versión anterior de 24:
+
+- **Fusionadas:** piezas del temario y planificación (ahora la 4), y memoria en PostgreSQL con dueño
+  del hilo (ahora la 9).
+- **Al anexo:** la llamada MCP paso a paso (A1, 21), el umbral de evidencia (A2, 22) y la tabla de
+  límites (A3, 23). Su idea principal se dice en la diapositiva que amplían, y el modo clase sigue
+  ejecutando sus comandos (pasos 9 y 11).
+- **El resultado primero:** en la diapositiva 3 se ejecuta la petición completa del técnico. El
+  resto de la clase desmonta esa respuesta pieza a pieza.
+- **Margen:** el bloque 7 dura 18 minutos. Ahí caben la explicación de la entrega, dos ejemplos
+  de los alumnos y las preguntas.
 
 ## Cómo se lleva la demo: modo clase
 
@@ -27,28 +43,33 @@ PostgreSQL está arrancado lo usa y empieza con las tablas vacías; si no, sigue
 
 | Paso | Diapositiva | Qué se ve |
 |---:|---|---|
-| 1 | 6 | Diez comprobaciones de aceptación en verde |
-| 2 | 7 | Configuración efectiva y primeras líneas del prompt v1 |
-| 3 | 8 | Ruta sin herramientas y ruta con herramientas |
-| 4 | 9 | Con el límite a 1, la segunda herramienta no se ejecuta |
-| 5 | 10 | Dos procesos: en memoria se olvida, en PostgreSQL se recuerda |
-| 6 | 11 | Luis no entra en el hilo de Ana |
-| 7 | 12 | API real: 200, 401, 200 y 404; Swagger abierto hasta pulsar Enter |
-| 8 | 13 | Herramienta y recurso descubiertos por MCP |
-| 9 | 14 | T-100, T-999, T-1 y una herramienta no permitida |
-| 10 | 15 | Reingesta sin duplicados y un fragmento con título y sección |
-| 11 | 16 | Similitud frente al umbral: cita o «no consta» |
-| 12 | 17–18 | Trabajo pendiente → ejecutor → informe → no se duplica |
-| 13 | 19 | La línea JSON del turno con su request_id |
-| 14 | 22 | `pytest` y `pytest -m db` |
+| 1 | 5 | Diez comprobaciones de aceptación en verde |
+| 2 | 6 | Configuración efectiva y primeras líneas del prompt v1 |
+| 3 | 7 | Ruta sin herramientas y ruta con herramientas |
+| 4 | 8 | Con el límite a 1, la segunda herramienta no se ejecuta |
+| 5 | 9 | Dos procesos: en memoria se olvida, en PostgreSQL se recuerda |
+| 6 | 9 | Luis no entra en el hilo de Ana |
+| 7 | 10 | API real: 200, 401, 200 y 404; Swagger abierto hasta pulsar Enter |
+| 8 | 11 | Herramienta y recurso descubiertos por MCP |
+| 9 | 11 | T-100, T-999, T-1 y una herramienta no permitida (detalle: anexo A1) |
+| 10 | 12 | Reingesta sin duplicados y un fragmento con título y sección |
+| 11 | 12 | Similitud frente al umbral: cita o «no consta» (detalle: anexo A2) |
+| 12 | 13–14 | Trabajo pendiente → ejecutor → informe → no se duplica |
+| 13 | 15 | La línea JSON del turno con su request_id |
+| 14 | 17 | `pytest` y `pytest -m db` |
 
-Los comandos sueltos siguen en [comandos.md](comandos.md) por si se prefiere teclearlos.
+La diapositiva 3 no es un paso del modo clase: ese chat se teclea a mano, antes de lanzar
+`demo_clase.py` en la 5. Los comandos sueltos siguen en [comandos.md](comandos.md) por si se
+prefiere teclearlos.
 
 ## Antes de las 18:30
 
-Seguir [checklist.md](../../checklist.md). Lo mínimo: Docker arrancado, `docker compose up -d --wait`,
-un ensayo con `uv run python demo_clase.py --sin-pausa`, una terminal en `proyecto-final/` con
-fuente grande y el editor con `agente/grafo.py`.
+- Seguir [checklist.md](../../checklist.md). Lo mínimo: Docker arrancado,
+  `docker compose up -d --wait`, un ensayo con `uv run python demo_clase.py --sin-pausa`, una
+  terminal en `proyecto-final/` con fuente grande, `CASO` ya definido (ver
+  [comandos.md](comandos.md)) y el editor con `agente/grafo.py`.
+- Para la demostración opcional de Langfuse, preparar el `.env` del laboratorio fuera de la
+  pantalla compartida. El recorrido principal funciona sin claves.
 
 ## Recorrido
 
@@ -56,32 +77,38 @@ fuente grande y el editor con `agente/grafo.py`.
 |---|---|---|---|---|
 | 18:30 | 1 | Apertura | Qué vamos a montar: un agente que integra todo el curso | — |
 | 18:31 | 2 | Apertura | QR de la encuesta de **S19 (30/11)** y plan de la sesión | Dejar el QR un minuto |
-| 18:33 | 3 | Apertura | El caso del técnico y las tres fuentes de verdad | — |
-| 18:36 | 4 | 1 · Proyecto | Cada pieza viene de una sesión que ya dimos | — |
-| 18:39 | 5 | 1 · Proyecto | Planificar: requisitos, alcance, orden y criterio de aceptación | — |
-| 18:42 | 6 | 1 · Proyecto | Arquitectura completa | `uv sync` · `uv run python -m agente.cli recorridos` (todo verde) |
-| 18:45 | 7 | 2 · Agente | Prompt versionado y configuración por entorno | Abrir `config.py` y `prompts.py` |
-| 18:49 | 8 | 2 · Agente | Estado, nodos, aristas y bucle | Abrir `grafo.py` · `chat "Hola, ¿qué puedes hacer?"` y leer `ruta` |
-| 18:54 | 9 | 2 · Agente | El modelo propone, el código ejecuta; límite por turno | `S20_MAX_HERRAMIENTAS=1 … chat "Mira el ticket T-100 y consulta la política aplicable"` |
-| 18:58 | 10 | 3 · Memoria y API | Checkpointer por `thread_id`; tres familias de tablas | Turno con T-200, **otro proceso** pregunta «¿Qué ticket estábamos viendo?» |
-| 19:03 | 11 | 3 · Memoria y API | `thread_id` no autoriza | Mismo hilo con `--usuario luis` → rechazado |
-| 19:07 | 12 | 3 · Memoria y API | Contrato de la API; `/health` no llama al modelo | `uvicorn` · `/docs` · `curl /health` · `curl /chat` con y sin token |
-| 19:12 | 13 | 4 · MCP y RAG | Servidor MCP propio: herramienta y recurso | `cli mcp` · abrir `servidor_mcp/tickets.py` |
-| 19:17 | 14 | 4 · MCP y RAG | Qué pasa en una llamada: descubrir, comprobar, llamar | T-100 (existe) · T-999 (no existe) |
-| 19:20 | 15 | 4 · MCP y RAG | De documento a fragmento con cita | `cli ingestar` dos veces · pregunta del plan Estándar |
-| 19:25 | 16 | 4 · MCP y RAG | Umbral de evidencia: responder o rechazar | Pregunta de teletrabajo → «No consta» |
-| 19:28 | 17 | 5 · Deep Research | Investigar con límites; interno y público no se mezclan | — |
-| 19:33 | 18 | 5 · Deep Research | La investigación es un trabajo con estado | Caso completo → `cli investigar` → repetir el caso → `--ver INV-…` |
-| 19:38 | 19 | 6 · Observar y desplegar | Seguir un turno: `request_id`, ruta, traza | Línea JSON del turno en la terminal de `uvicorn` (Langfuse si hay claves) |
-| 19:42 | 20 | 6 · Observar y desplegar | Lo mismo en AWS: qué cambia y qué no | Abrir `infra/plantilla.json`; no se despliega en directo |
-| 19:46 | 21 | 6 · Observar y desplegar | Los límites están en el código | — |
-| 19:48 | 22 | 7 · Entrega y cierre | Recorridos de aceptación y pirámide de tests | `uv run pytest` · `uv run pytest -m db` |
-| 19:51 | 23 | 7 · Entrega y cierre | Qué se entrega y cómo se valora (propuesta) | Abrir `docs/ejercicio.md` |
-| 19:54 | 24 | 7 · Entrega y cierre | Lo que nos llevamos y preguntas | — |
+| 18:33 | 3 | Apertura | El caso del técnico y las tres fuentes de verdad: **el resultado primero** | `S20_ALMACEN=memoria … chat "$CASO" --thread apertura` → ticket, política con cita e investigación pendiente |
+| 18:38 | 4 | 1 · Proyecto | Diez piezas, una por sesión; ocho requisitos, cada uno con su comprobación | — |
+| 18:42 | 5 | 1 · Proyecto | Arquitectura completa | Lanzar `uv run python demo_clase.py` · paso 1: `recorridos` todo verde |
+| 18:45 | 6 | 2 · Agente | Prompt versionado y configuración por entorno | Paso 2 · abrir `config.py` y `prompts.py` |
+| 18:49 | 7 | 2 · Agente | Estado, nodos, aristas y bucle | Paso 3 · abrir `grafo.py`; `chat "Hola…"` y leer `ruta` |
+| 18:54 | 8 | 2 · Agente | El modelo propone, el código ejecuta; límite por turno | Paso 4 · `S20_MAX_HERRAMIENTAS=1 … chat "Mira el ticket T-100 y consulta la política aplicable"` |
+| 19:00 | 9 | 3 · Memoria y API | Checkpointer por `thread_id`; `thread_id` no autoriza | Pasos 5–6 · T-200 y **otro proceso** pregunta «¿Qué ticket estábamos viendo?»; `--usuario luis` → rechazado |
+| 19:07 | 10 | 3 · Memoria y API | Contrato de la API; `/health` no llama al modelo | Paso 7 · `uvicorn` · `/docs` · `curl /health` · `curl /chat` con y sin token |
+| 19:12 | 11 | 4 · MCP y RAG | Servidor MCP propio: herramienta y recurso | Pasos 8–9 · `cli mcp`; T-100 (existe) y T-999 (no existe) |
+| 19:19 | 12 | 4 · MCP y RAG | De documento a fragmento con cita, o «no consta» | Pasos 10–11 · `cli ingestar` dos veces; plan Estándar → cita; teletrabajo → «No consta» |
+| 19:25 | 13 | 5 · Deep Research | Investigar con límites; interno y público no se mezclan | — |
+| 19:29 | 14 | 5 · Deep Research | La investigación es un trabajo con estado: aquí repetimos el caso de la 3 con PostgreSQL y completamos el trabajo | Paso 12 · caso completo → `cli investigar` → repetir el caso → `--ver INV-…` |
+| 19:33 | 15 | 6 · Observar y desplegar | Seguir un turno: `request_id`, ruta, traza | Paso 13 · línea JSON y captura. Opcional: `S20_LANGFUSE=1 uv run --env-file .env …` y **Sessions → Open trace → Tree** |
+| 19:37 | 16 | 6 · Observar y desplegar | Lo mismo en AWS: qué cambia y qué no | Abrir `infra/plantilla.json` y la evidencia del ensayo. En vivo, contenedor local |
+| 19:42 | 17 | 7 · Entrega y cierre | Recorridos de aceptación y pirámide de tests | Paso 14 · `uv run pytest` · `uv run pytest -m db` |
+| 19:45 | 18 | 7 · Entrega y cierre | En qué orden se monta, qué se entrega y cómo se valora (propuesta) | Abrir la guía y pedir en el chat un caso con un dato para MCP y un documento para RAG |
+| 19:55 | 19 | 7 · Entrega y cierre | Lo que nos llevamos y preguntas | — |
+| — | 20–23 | Anexo | Solo si alguien pregunta: llamada MCP (A1), umbral (A2), límites (A3) | Comandos en cada diapositiva |
+
+Para saltar al anexo durante la presentación: escribir el número de la diapositiva y pulsar
+Enter (PowerPoint). Volver con el número de la diapositiva en la que se estaba.
+
+En la 15, si se abre Langfuse, usar un hilo ficticio de la [prueba de API](comandos.md#diapositiva-15--observabilidad).
+En **Sessions → Open trace → Tree**, abrir `inicio` → **Preview** para ver que llega el texto
+del usuario. Pausar la proyección y cotejar el `request_id` del log en `turno-agente` →
+**Metadata**, donde también se ve la clave pública. Volver a **Preview** y reanudar la proyección.
+El log contiene identificadores y tiempos. La traza también contiene entradas y salidas.
 
 ## Frases que conviene decir tal cual
 
 - «El perfil doble no es un modelo: son reglas. Lo que es real es todo lo demás.»
+- «Durante una hora vamos a desmontar esta respuesta pieza a pieza.» (diapositiva 3)
 - «`thread_id` dice qué conversación es; no dice quién puede leerla.»
 - «El modelo no ejecuta nada: propone. El código decide.»
 - «Un ticket que no existe es una respuesta, no un error.»
@@ -106,11 +133,14 @@ fuente grande y el editor con `agente/grafo.py`.
 | Docker no arranca | Seguir con `S20_ALMACEN=memoria` y `cli recorridos`; enseñar la memoria con el test `test_postgres.py` leído en el editor |
 | Puerto 54520 u 8020 ocupado | Cambiar el puerto en `compose.yaml` / `--port` y `S20_DATABASE_URL` |
 | No hay internet | Todo funciona sin red; no usar `S20_FUENTES=red` |
-| Langfuse no disponible | Enseñar la línea JSON del turno: lleva el mismo `request_id` |
-| Se alarga un bloque | Recortar las diapositivas 14, 16 y 21: su contenido está también en 13, 15 y 9 |
+| Langfuse no disponible | Enseñar la línea JSON y la captura del árbol de la diapositiva 15 |
+| Se alarga un bloque | Mostrar el resultado del paso 4 y pasar al siguiente. En la 16, enseñar el diagrama y la evidencia. Reservar el bloque 7 para explicar la entrega |
+| Alguien pregunta por un detalle | Contestar con el anexo (20–23) solo si sobra tiempo; si no, remitir a la diapositiva del anexo en el PDF |
 
 ## Lo que NO se afirma en clase
 
-- No se ha ejecutado el perfil real: no hay tokens, coste ni latencia medidos con modelo.
-- No se ha desplegado en AWS: la plantilla está validada con `cfn-lint`, no probada en una cuenta.
+- El perfil real queda pendiente porque no se facilitó una clave de Gemini para el ensayo.
+  Los resultados de clase corresponden al perfil doble.
+- El ensayo temporal del 01/12 comprobó la ingesta, la API desde el Mac, el ejecutor
+  y la correlación en CloudWatch. Mostrar la [evidencia del ensayo](../evidencias/aws-ensayo-2026-12-01.md).
 - La propuesta de valoración de la entrega no es una norma de thePower hasta que la escuela la confirme.

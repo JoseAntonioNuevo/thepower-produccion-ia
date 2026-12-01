@@ -103,9 +103,11 @@ class AlmacenMemoria:
         trabajo = self._trabajos.get(trabajo_id)
         return dict(trabajo) if trabajo else None
 
-    def tomar_pendiente(self) -> dict | None:
+    def tomar_pendiente(self, thread_id: str | None = None) -> dict | None:
         for trabajo in self._trabajos.values():
-            if trabajo["estado"] == "pendiente":
+            if trabajo["estado"] == "pendiente" and (
+                thread_id is None or trabajo["thread_id"] == thread_id
+            ):
                 trabajo["estado"] = "en_curso"
                 return dict(trabajo)
         return None
@@ -237,12 +239,14 @@ class AlmacenPostgres:
         fila = self._uno("SELECT * FROM trabajos WHERE trabajo_id = %s", (trabajo_id,))
         return self._limpio(fila) if fila else None
 
-    def tomar_pendiente(self) -> dict | None:
+    def tomar_pendiente(self, thread_id: str | None = None) -> dict | None:
         """SKIP LOCKED: dos ejecutores a la vez nunca toman el mismo trabajo."""
         fila = self._uno(
             "UPDATE trabajos SET estado = 'en_curso', actualizado_en = NOW()"
             " WHERE trabajo_id = (SELECT trabajo_id FROM trabajos WHERE estado = 'pendiente'"
-            " ORDER BY creado_en LIMIT 1 FOR UPDATE SKIP LOCKED) RETURNING *"
+            " AND (%s::text IS NULL OR thread_id = %s)"
+            " ORDER BY creado_en LIMIT 1 FOR UPDATE SKIP LOCKED) RETURNING *",
+            (thread_id, thread_id),
         )
         return self._limpio(fila) if fila else None
 

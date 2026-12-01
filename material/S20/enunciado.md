@@ -32,8 +32,8 @@ Un agente conversacional sobre un caso tuyo (puedes conservar el de referencia, 
 5. **rechace** cuando no hay evidencia suficiente;
 6. registre y complete una **investigación** sobre fuentes públicas con límites, sin duplicarla;
 7. **recuerde** la conversación tras reiniciar (**PostgreSQL**) y no la muestre a otro usuario;
-8. se use a través de una **API FastAPI** y deje una traza por turno (log y, opcionalmente, **Langfuse**);
-9. pueda empaquetarse en un contenedor y desplegarse en **AWS** (el despliegue real es opcional).
+8. se use a través de una **API FastAPI** y deje una traza por turno (log e integración con **Langfuse**);
+9. pueda empaquetarse en un contenedor y desplegarse en **AWS**.
 
 El proyecto de referencia [proyecto-final/](proyecto-final/README.md) cumple los nueve puntos y
 se puede usar como punto de partida. La guía [paso a paso](proyecto-final/docs/ejercicio.md)
@@ -62,5 +62,4 @@ Sin claves, tokens ni datos personales en el repositorio. Todos los datos, ficti
 
 ## Dedicación orientativa
 
-Pasos 0–8 de la guía: unas 6 horas con el proyecto de referencia como base. El paso 9 (modelo
-real, AWS, Langfuse) es opcional y depende de los accesos de cada alumno.
+Pasos 0–8 de la guía: unas 6 horas con el proyecto de referencia como base. El paso 9 explica Langfuse y AWS, incluidos en el temario, y la ampliación con modelo real. Queda por confirmar qué ejecución individual pedirá la escuela para Langfuse y AWS.

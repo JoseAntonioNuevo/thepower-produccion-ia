@@ -1,4 +1,4 @@
-"""Diapositivas 1–6: apertura y bloque 1 (el proyecto: piezas, planificación y arquitectura)."""
+"""Diapositivas 1–5: apertura y bloque 1 (el proyecto: piezas y planificación, y arquitectura)."""
 
 from comun import AWS, DOBLE, EVIDENCIA, LAURA, LOGOS, PROYECTO, TEMARIO
 from deck_lib import *  # noqa: F401,F403
@@ -71,14 +71,14 @@ def s02_encuesta(d):
     text(sl, 55, 382, 226, 14, "Formulario de AI Engineer", size=10, color=MUTED, align="c")
     text(sl, 55, 402, 226, 50, "Valora S19, la sesión del lunes 30/11 (no la de hoy). Escanea el código con la "
                                "cámara del móvil.", size=10, color=TEXT, align="c")
-    filas = [("18:30", "Apertura", "QR, caso y las tres fuentes de verdad", 6, MUTED),
-             ("18:36", "1 · Proyecto", "Piezas, planificación y arquitectura", 9, BLOCK_COLORS[0]),
-             ("18:45", "2 · Agente", "Prompt, configuración, grafo y herramientas", 13, BLOCK_COLORS[1]),
-             ("18:58", "3 · Memoria y API", "PostgreSQL, dueño del hilo y FastAPI", 14, BLOCK_COLORS[2]),
-             ("19:12", "4 · MCP y RAG", "Servidor MCP propio, citas y rechazo", 16, BLOCK_COLORS[3]),
-             ("19:28", "5 · Deep Research", "Investigación acotada como trabajo", 10, BLOCK_COLORS[4]),
-             ("19:38", "6 · Observar y desplegar", "Traza, AWS y límites en el código", 10, BLOCK_COLORS[5]),
-             ("19:48", "7 · Entrega y cierre", "Aceptación, entrega y preguntas", 12, BLOCK_COLORS[6])]
+    filas = [("18:30", "Apertura", "QR, caso y la respuesta completa del agente", 8, MUTED),
+             ("18:38", "1 · Proyecto", "Piezas, requisitos y arquitectura", 7, BLOCK_COLORS[0]),
+             ("18:45", "2 · Agente", "Prompt, configuración, grafo y herramientas", 15, BLOCK_COLORS[1]),
+             ("19:00", "3 · Memoria y API", "PostgreSQL, dueño del hilo y FastAPI", 12, BLOCK_COLORS[2]),
+             ("19:12", "4 · MCP y RAG", "Servidor MCP propio, citas y rechazo", 13, BLOCK_COLORS[3]),
+             ("19:25", "5 · Deep Research", "Investigación acotada como trabajo", 8, BLOCK_COLORS[4]),
+             ("19:33", "6 · Observar y desplegar", "Traza del turno y despliegue en AWS", 9, BLOCK_COLORS[5]),
+             ("19:42", "7 · Entrega y cierre", "Pruebas, montaje, entrega y preguntas", 18, BLOCK_COLORS[6])]
     text(sl, 312, 140, 60, 12, "HORA", size=8.5, color=MUTED, bold=True)
     text(sl, 385, 140, 180, 12, "BLOQUE", size=8.5, color=MUTED, bold=True)
     text(sl, 580, 140, 280, 12, "QUÉ HAREMOS", size=8.5, color=MUTED, bold=True)
@@ -100,7 +100,9 @@ def s02_encuesta(d):
          "evaluación y testing, impartida por José). Después, presentar la agenda: siete bloques que siguen un turno "
          "del agente desde la petición HTTP hasta la respuesta con fuentes, y terminan en cómo se entrega el proyecto. "
          "Formato pedido por la escuela: teoría y práctica a la vez. Cada bloque tiene una franja «EN VIVO» con el "
-         "comando que se ejecuta. " + DOBLE,
+         "comando que se ejecuta. El bloque 7 dura 18 minutos para explicar el montaje y la entrega y resolver "
+         "preguntas. Después del cierre hay un anexo de cuatro diapositivas: portada y tres detalles para preguntas. "
+         + DOBLE,
          vivo="aún no. Tener abiertas dos terminales en proyecto-final/ y el contenedor de PostgreSQL arrancado.",
          pregunta="«¿Qué pieza del curso os costó más conectar con las demás?»",
          fuentes="QR de AI Engineer recibido de Laura el 19/10/2026 (Gmail 1a1533d7800144ad), el mismo que S16–S19, "
@@ -123,18 +125,18 @@ def s03_caso(d):
     header(sl, "Caso conductor", "Un técnico, un ticket y tres fuentes de verdad",
            "Un técnico de soporte de AetherCloud (plataforma ficticia) pide ayuda con un ticket. Para contestar bien, el "
            "agente necesita tres fuentes distintas y no puede mezclarlas.")
-    panel(sl, 43, 134, 420, 96, "La petición del técnico")
-    text(sl, 55, 162, 396, 62,
+    panel(sl, 43, 134, 420, 86, "La petición del técnico")
+    text(sl, 55, 160, 396, 56,
          "«El ticket T-100 sigue abierto. Resume el problema, consulta la política aplicable y prepara una "
          "recomendación con fuentes. Si falta información pública, investígala.»",
          size=11.5, color=TITLE, font=SERIF, italic=True)
-    _fuente(sl, 43, 242, 420, 66, "mcp-icon.png", "1 · Sistema de tickets → MCP",
+    _fuente(sl, 43, 228, 420, 60, "mcp-icon.png", "1 · Sistema de tickets → MCP",
             "Solo a través de un servidor MCP propio. T-100: abierto, plan Estándar, respuestas 429 en la carga "
             "nocturna.", BLOCK_COLORS[3])
-    _fuente(sl, 43, 316, 420, 66, "g-document.png", "2 · Documentación interna → RAG",
+    _fuente(sl, 43, 294, 420, 60, "g-document.png", "2 · Documentación interna → RAG",
             "Diez documentos ficticios de AetherCloud. La política de cuotas y del error 429 sale de aquí, con cita.",
             MINT)
-    _fuente(sl, 43, 390, 420, 66, "g-globe.png", "3 · Información pública → Deep Research",
+    _fuente(sl, 43, 360, 420, 60, "g-globe.png", "3 · Información pública → Deep Research",
             "Lista blanca de fuentes: RFC 6585 (429) y RFC 9110 (Retry-After). Complementa; no sustituye.",
             BLOCK_COLORS[4])
     lineas = ['"herramientas": [',
@@ -148,19 +150,28 @@ def s03_caso(d):
               '    "web:rfc6585-429",',
               '    "web:rfc9110-retry-after"]']
     codigo(sl, 480, 134, 437, 198, lineas, "Lo que devuelve el agente · salida real", size=10.5)
-    side_note(sl, 480, 344, 437, 112, "La regla",
+    side_note(sl, 480, 340, 437, 80, "La regla",
               "Dato del ticket → solo del sistema de tickets. Política → solo de la documentación. Lo público "
               "complementa, pero nunca rellena una política que falte. Si falta una fuente, la respuesta lo dice: "
-              "«no consta» o «informe parcial».", size=10.5)
+              "«no consta» o «informe parcial».", size=10)
+    en_vivo(sl, 43, 436, 874, "chat \"$CASO\" --thread apertura   →   ticket, política con cita e investigación pendiente",
+            size=9)
     takeaway(sl, "Tres fuentes con su propio contrato: cada dato de la respuesta sabe de dónde viene.", "Idea guía")
     footer(sl)
-    nota(sl, "18:33", "18:36",
-         "leer la petición del técnico: es el caso que recorreremos toda la clase. Señalar las tres fuentes y por qué "
-         "no se mezclan: el ticket es un dato de negocio con su propio sistema (no lo leemos de un archivo, lo pedimos "
-         "por MCP); la política es interna y solo vale la documentación propia (RAG); lo público ayuda a explicar la "
-         "tecnología (qué es un 429, cómo se usa Retry-After) pero nunca sustituye una política que no exista. A la "
-         "derecha, la salida real del proyecto para este caso (perfil doble), después de que el ejecutor haya terminado "
-         "la investigación: tres herramientas y cuatro fuentes identificadas. Los tickets son ficticios.",
+    nota(sl, "18:33", "18:38",
+         "el resultado primero. Leer la petición del técnico: es el caso que recorreremos toda la clase. Ejecutarla "
+         "en vivo antes de explicar nada y decir: «durante una hora vamos a desmontar esta respuesta pieza a pieza». "
+         "Señalar las tres fuentes y por qué no se mezclan: el ticket es un dato de negocio con su propio sistema (no "
+         "lo leemos de un archivo, lo pedimos por MCP); la política es interna y solo vale la documentación propia "
+         "(RAG); lo público ayuda a explicar la tecnología (qué es un 429, cómo se usa Retry-After) pero nunca "
+         "sustituye una política que no exista. A la derecha, la salida real del proyecto para este caso (perfil "
+         "doble) cuando el ejecutor ya ha terminado la investigación: tres herramientas y cuatro fuentes. En vivo la "
+         "investigación sale «pendiente» y se pierde al cerrar el proceso en memoria. En el bloque 5 repetimos el "
+         "caso con PostgreSQL y completamos el nuevo trabajo. Los tickets son ficticios.",
+         vivo="con CASO ya definido en la terminal (comandos.md, «Antes de empezar»): «S20_ALMACEN=memoria uv run "
+              "python -m agente.cli chat \"$CASO\" --thread apertura». Señalar ticket T-100, la cita "
+              "[03-limites-y-cuotas-api § Respuesta ante exceso de cuota] y «He registrado la investigación INV-… "
+              "(estado: pendiente)». Aún no es el modo clase: demo_clase.py se lanza en la diapositiva 5.",
          pregunta="«Si la documentación no dijera nada sobre el 429, ¿podría el agente usar la RFC como política?» "
                   "(No: diría que no consta en la documentación.)",
          fuentes="Caso definido en PLAN-S16-S20 (sección 7, «Caso y alcance»). Datos: proyecto-final/datos/tickets.json "
@@ -170,64 +181,13 @@ def s03_caso(d):
     return sl
 
 
-def s04_piezas(d):
-    sl = d.slide(tag="piezas")
-    header(sl, "Proyecto final · qué pide el temario", "Cada pieza viene de una sesión que ya dimos",
-           "Temario: «Integrar todo lo aprendido en un único proyecto». No hay tecnología nueva; lo nuevo es que todas "
-           "las piezas tienen que funcionar juntas y poder comprobarse.")
-    piezas = [
-        ("g-source-code.png", "S2–S3", "Prompts y configuración", "prompts.py · config.py",
-         "Prompt con versión; modelo y límites por variables."),
-        ("langgraph-icon.png", "S5", "Construcción del grafo", "grafo.py",
-         "Estado, nodos y el bucle agente ⇄ herramientas."),
-        ("g-gear.png", "S4–S5", "Módulos y herramientas", "herramientas.py",
-         "Tres herramientas con argumentos validados."),
-        ("postgresql.png", "S9", "Integración con PostgreSQL", "almacen.py · esquema.sql",
-         "Memoria, dueño del hilo, vectores y trabajos."),
-        ("langfuse-icon.png", "S6", "Integración con Langfuse", "observabilidad.py",
-         "Traza por turno y log JSON con request_id."),
-        ("fastapi-icon.png", "S16", "Exposición vía FastAPI", "api.py",
-         "Cuatro rutas, token de laboratorio y validación."),
-        ("mcp-icon.png", "S15", "Integración con MCP", "servidor_mcp/tickets.py",
-         "Servidor propio: una herramienta y un recurso."),
-        ("g-magnifier.png", "S10–S12", "Deep Research + RAG", "investigacion.py · rag.py",
-         "Investigación acotada y recuperación con cita."),
-        ("aws-fargate.png", "S16–S17", "Despliegue en AWS", "Dockerfile · infra/",
-         "ECS Fargate y RDS; imagen por digest."),
-        ("g-json-script.png", "S18–S19", "Integración y entrega", "tests/ · cli.py",
-         "Recorridos de aceptación y 43 tests."),
-    ]
-    w = (874 - 4 * 10) / 5
-    for i, (ic, ses, tit, arch, desc) in enumerate(piezas):
-        x = 43 + (i % 5) * (w + 10)
-        y = 134 + (i // 5) * 166
-        box(sl, x, y, w, 158, fill=CARD)
-        encajar(sl, ic, x + 12, y + 12, 34, 34)
-        chip(sl, x + w - 66, y + 14, 54, 18, ses, fill=TAKE_BG, color=MINT_L, size=8.5, line="2A5246")
-        text(sl, x + 12, y + 54, w - 24, 30, tit, size=11, color=TITLE, bold=True)
-        text(sl, x + 12, y + 86, w - 24, 26, arch, size=8.5, font=MONO, color=MINT_L, bold=True)
-        text(sl, x + 12, y + 112, w - 24, 40, desc, size=9.5, color=TEXT)
-    takeaway(sl, "El temario nombra diez piezas; el proyecto tiene un archivo corto y comentado para cada una.",
-             "Idea guía")
-    footer(sl, block=1)
-    nota(sl, "18:36", "18:39",
-         "BLOQUE 1 de 7 · Proyecto (18:36–18:45). Recorrer las diez piezas en el orden en que las nombra el temario y "
-         "decir en voz alta de qué sesión viene cada una. Insistir en que el proyecto es deliberadamente pequeño (doce "
-         "archivos de Python cortos) por la petición de la escuela de un repositorio menos denso: cada archivo empieza "
-         "con un comentario que dice qué paso es. «Integración y entrega» (S18–S19) no es una tecnología: son las "
-         "pruebas que demuestran que todo funciona junto.",
-         pregunta="«¿Qué pieza creéis que es más difícil de integrar con las demás?»",
-         fuentes=TEMARIO + " Correspondencia sesión–tema: GUIA-DE-CLASES-2026.md. " + LAURA,
-         imagenes=LOGOS)
-    return sl
-
-
-def s05_planificar(d):
+def s04_planificar(d):
+    """Piezas del temario y planificación en una sola diapositiva (antes 4 y 5)."""
     sl = d.slide(tag="planificar")
-    header(sl, "Introducción y planificación", "Antes de programar: requisitos, alcance y orden",
-           "Planificar es decidir qué debe hacer el agente, qué no hará y cómo sabremos que funciona. Cada requisito "
-           "funcional del proyecto tiene una comprobación automática con nombre propio.")
-    y0 = panel(sl, 43, 134, 440, 330, "Requisitos funcionales · y su comprobación")
+    header(sl, "Introducción y planificación", "Diez piezas que ya conocéis y ocho requisitos comprobables",
+           "Temario: «Integrar todo lo aprendido en un único proyecto». No hay tecnología nueva: lo nuevo es que las "
+           "piezas funcionen juntas y que cada requisito tenga una comprobación automática con nombre propio.")
+    y0 = panel(sl, 43, 134, 430, 332, "Requisitos funcionales · y su comprobación")
     reqs = [("Responder sin herramientas si no hacen falta", "directo_sin_herramientas"),
             ("Consultar un ticket a través de MCP", "ticket_por_mcp"),
             ("Decir que un ticket no existe", "inexistente_explicito"),
@@ -242,33 +202,41 @@ def s05_planificar(d):
         text(sl, 80, y + 1, 380, 15, r, size=10.5, color=TITLE)
         text(sl, 80, y + 18, 380, 12, c, size=8.5, font=MONO, color=MINT_L, bold=True)
         y += 37
-    y1 = panel(sl, 495, 134, 422, 162, "Requisitos no funcionales", accent=BLUE)
-    bullets(sl, 507, y1, 400, 126,
-            ["Límites de herramientas, fuentes y tiempo escritos en el código.",
-             "Trazabilidad: request_id, ruta y fuentes en cada respuesta.",
-             "Reproducible: versiones fijadas en uv.lock y datos ficticios.",
-             "Sin secretos en Git ni dentro de la imagen.",
-             "Coste cero para practicar (perfil doble)."], size=10.5, mark_color=BLUE, space=6)
-    y2 = panel(sl, 495, 306, 422, 158, "Fuera de alcance · extensiones posibles", accent=CORAL)
-    bullets(sl, 507, y2, 400, 120,
-            ["Interfaz web, voz y multimodal.", "Respuesta en streaming.", "Búsqueda web abierta.",
-             "Autenticación real y multiusuario.", "Varios agentes coordinados."], size=10.5, mark_color=CORAL, space=6)
+    filas = [["Sesión", "Pieza del temario", "Archivo"],
+             ["S2–S3", "Prompts y configuración", "prompts.py · config.py"],
+             ["S5", "Construcción del grafo", "grafo.py"],
+             ["S4–S5", "Módulos y herramientas", "herramientas.py"],
+             ["S9", "PostgreSQL", "almacen.py · esquema.sql"],
+             ["S6", "Langfuse", "observabilidad.py"],
+             ["S16", "FastAPI", "api.py"],
+             ["S15", "MCP", "servidor_mcp/tickets.py"],
+             ["S10–S12", "Deep Research + RAG", "investigacion.py · rag.py"],
+             ["S16–S17", "Despliegue en AWS", "Dockerfile · infra/"],
+             ["S18–S19", "Integración y entrega", "tests/ · cli.py"]]
+    table(sl, 487, 134, 430, [17, 38, 45], filas, size=9, row_h=22, font_cols={2: MONO}, colors={2: MINT_L},
+          bold_cols=(0,))
+    side_note(sl, 487, 388, 430, 78, "Fuera de alcance · extensiones posibles",
+              "Interfaz web, voz, streaming, búsqueda web abierta, autenticación real y varios agentes.",
+              accent=CORAL, size=10.5)
     takeaway(sl, "Si un requisito no tiene una prueba que lo compruebe, todavía no está terminado.", "Idea guía")
     footer(sl, block=1)
-    nota(sl, "18:39", "18:42",
-         "el temario empieza por «introducción al proyecto y planificación». Leer los ocho requisitos funcionales y "
-         "señalar que cada uno tiene una comprobación con nombre (columna en verde): son exactamente las diez "
-         "comprobaciones que imprime «agente.cli recorridos» (ocho requisitos, de los que el caso completo aporta "
-         "tres comprobaciones). Los no funcionales son los que separan una demo de un sistema: límites, trazabilidad, "
-         "reproducibilidad y secretos. Lo que queda fuera no es «menos importante»: es una extensión que no necesita "
-         "el temario y que haría el proyecto inabarcable en el tiempo disponible.",
+    nota(sl, "18:38", "18:42",
+         "BLOQUE 1 de 7 · Proyecto (18:38–18:45). Temario: «introducción al proyecto y planificación». A la derecha, "
+         "las diez piezas en el orden en que las nombra el temario: decir de qué sesión viene cada una e insistir en "
+         "que el proyecto es deliberadamente pequeño (doce archivos de Python cortos, uno por paso) por la petición de "
+         "la escuela de un repositorio menos denso. A la izquierda, los ocho requisitos funcionales: cada uno tiene una "
+         "comprobación con nombre (en verde), que son las diez que imprime «agente.cli recorridos» (el caso completo "
+         "aporta tres). Lo que queda fuera no es «menos importante»: es una extensión que no pide el temario. Los "
+         "requisitos no funcionales (límites en el código, trazabilidad, versiones fijadas, sin secretos, coste cero "
+         "para practicar) se ven en cada bloque; la tabla completa de límites está en el anexo A3.",
          pregunta="«¿Cuál de estos requisitos se suele olvidar en una demo?» (Normalmente el rechazo y el aislamiento.)",
-         fuentes="Requisitos tomados de los criterios de cierre de S20 en PLAN-S16-S20 (sección 7) y de "
-                 "proyecto-final/agente/cli.py (función recorridos). " + TEMARIO)
+         fuentes=TEMARIO + " Correspondencia sesión–tema: GUIA-DE-CLASES-2026.md. Requisitos: criterios de cierre de "
+                 "S20 en PLAN-S16-S20 (sección 7) y proyecto-final/agente/cli.py (función recorridos). " + LAURA,
+         imagenes="sin imágenes externas: formas y tablas nativas.")
     return sl
 
 
-def s06_arquitectura(d):
+def s05_arquitectura(d):
     sl = d.slide(tag="arquitectura")
     header(sl, "Arquitectura", "Un turno atraviesa cinco piezas y deja rastro en dos",
            "La API autentica y autoriza; el grafo decide; cada herramienta habla con su propia fuente; PostgreSQL guarda "
@@ -329,4 +297,4 @@ def s06_arquitectura(d):
     return sl
 
 
-PART1 = [s01_portada, s02_encuesta, s03_caso, s04_piezas, s05_planificar, s06_arquitectura]
+PART1 = [s01_portada, s02_encuesta, s03_caso, s04_planificar, s05_arquitectura]

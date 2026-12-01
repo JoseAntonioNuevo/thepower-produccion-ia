@@ -505,6 +505,7 @@ TAGS = {
     "esquema": ("ESQUEMA · no es una captura", AMBER, DARK),
     "doble": ("PERFIL DOBLE · reglas, sin modelo", VIOLET, DARK),
     "real": ("SALIDA REAL DEL PROYECTO · perfil doble", MINT, DARK),
+    "traza": ("TRAZA VERIFICADA · 26/11/2026", MINT, DARK),
     "medido": ("VALORES MEDIDOS · perfil doble, no un modelo", VIOLET, DARK),
     "red": ("EJECUCIÓN REAL · fuentes leídas en red", BLUE, DARK),
     "propuesta": ("PROPUESTA · pendiente de confirmar con la escuela", CORAL, DARK),
@@ -635,8 +636,13 @@ def nodo(sl, x, y, w, h, icono, titulo, sub=None, fill=CARD, line=BORDER, tsize=
 
 
 def nota(sl, inicio, fin, explicar, vivo=None, pregunta=None, fuentes="", imagenes="", extra=""):
-    """Notas del orador con el formato fijo de S17: tiempo, qué explicar, en vivo, pregunta, fuentes e imágenes."""
-    partes = [timing_note(inicio, fin, extra), "QUÉ EXPLICAR: " + explicar.strip()]
+    """Notas del orador con el formato fijo de S17: tiempo, qué explicar, en vivo, pregunta, fuentes e imágenes.
+
+    Sin `inicio`, la diapositiva es del anexo: no tiene franja en el horario de la clase.
+    """
+    tiempo = (timing_note(inicio, fin, extra) if inicio else
+              "TIEMPO: anexo, fuera del horario de la clase; solo si alguien pregunta" + extra + ".")
+    partes = [tiempo, "QUÉ EXPLICAR: " + explicar.strip()]
     if vivo:
         partes.append("EN VIVO: " + vivo.strip())
     if pregunta:
