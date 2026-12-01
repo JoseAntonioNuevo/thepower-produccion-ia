@@ -141,6 +141,14 @@ el perfil doble no hay tokens ni coste de modelo. Si falla la red, usar la captu
 
 Con la base de práctica arrancada, prepara un `.env` ignorado por Git con las claves del proyecto Langfuse al que tengas acceso y su URL. Conserva tus credenciales en privado. Para probar primero la API local puedes dejar Langfuse desactivado.
 
+Si empiezas desde cero, ejecuta `uv sync --frozen`, `docker compose up -d --wait` y `S20_ALMACEN=postgres uv run --frozen python -m agente.cli ingestar`. Comprueba los 10 documentos y 20 fragmentos. Si aún no tienes `.env`, copia `.env.example` a `.env` y configura las variables del laboratorio. `S20_USUARIOS` define las credenciales locales de Ana y Luis. Las claves de Langfuse solo las usa el servidor para enviar trazas.
+
+En macOS, este comando copia al portapapeles la cabecera de Ana para el paso 2, sin mostrar el valor en pantalla:
+
+```bash
+uv run --env-file .env python -c 'from agente.config import cargar_config; t=next(k for k,v in cargar_config().usuarios.items() if v=="ana"); print("Bearer "+t,end="")' | pbcopy
+```
+
 1. Arranca la API con `S20_ALMACEN=postgres S20_PERFIL=doble S20_LANGFUSE=1 LANGFUSE_TRACING_ENVIRONMENT=s20 uv run --env-file .env uvicorn agente.api:app --host 127.0.0.1 --port 8020`.
 2. En [Swagger local](http://127.0.0.1:8020/docs), pulsa **Authorize**. En **Value** introduce `Bearer ` seguido de la credencial local de Ana. Pulsa **Authorize → Close**. Para proyectar, prepara este paso en privado.
 3. Pulsa **POST /chat → Try it out**. En **Request body** pega este JSON, cambia el sufijo del hilo para cada ensayo y pulsa **Execute**.
