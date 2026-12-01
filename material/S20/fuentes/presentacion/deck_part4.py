@@ -14,9 +14,8 @@ LANGFUSE_DOCS = ("Documentación oficial de Langfuse, integración con LangChain
 
 def s15_observar(d):
     sl = d.slide(tag="observar")
-    header(sl, "Integración con Langfuse", "Seguir un turno de principio a fin",
-           "Siempre, una línea JSON por turno con request_id, ruta y herramientas. Si hay claves, además una traza en "
-           "Langfuse con los nodos y las llamadas a herramientas, agrupada por conversación y usuario.")
+    header(sl, "Integración con Langfuse", "Langfuse: ¿cómo seguimos exactamente este turno?",
+           "Una traza agrupa las operaciones de una petición. Cada tramo muestra qué nodo o herramienta se ejecutó. El thread_id agrupa turnos y el request_id identifica la petición concreta.")
     lineas = ['{"evento": "turno",',
               ' "request_id": "a7d48423-7d4d-4256-…",',
               ' "thread_id": "lf-api-20261126-000655",',
@@ -40,10 +39,10 @@ def s15_observar(d):
         "Entrada y salida de los nodos. El texto del usuario llega a Langfuse.",
         "El perfil doble funciona sin tokens ni coste de modelo.",
     ], size=10.5, space=6)
-    en_vivo(sl, 43, 436, 874, "S20_LANGFUSE=1 uv run --env-file .env python -m agente.cli chat … --thread lf-aula-…",
+    en_vivo(sl, 43, 436, 874, "Swagger: Authorize → POST /chat → Execute   ·   Langfuse: Sessions → Open trace → inicio → Preview",
             size=9)
-    takeaway(sl, "Con el request_id del log se encuentra la traza; con la traza se explica el turno sin repetirlo.",
-             "Idea guía")
+    takeaway(sl, "Buscad vuestro hilo en Sessions. Abrid turno-agente y señalad qué herramienta aportó el ticket, la política y la investigación.",
+             "En vuestro proyecto")
     footer(sl, block=6)
     nota(sl, "19:33", "19:37",
          "BLOQUE 6 de 7 · Observar y desplegar (19:33–19:42). Temario: «integración con lagfuse». Dos niveles. El log "
@@ -54,9 +53,7 @@ def s15_observar(d):
          "el de la API y su request_id coincide con Metadata. La captura es del caso completo de CLI. "
          "Al abrir inicio → Preview aparece el texto de entrada. Usar datos "
          "ficticios. En doble no hay tokens ni coste de modelo.",
-         vivo="enseñar la línea JSON en uvicorn. Abrir Sessions, elegir el hilo y pulsar Open trace. En Tree abrir "
-              "inicio → Preview. Pausar la proyección para cotejar el request_id en Metadata, donde aparece "
-              "la clave pública. Volver a Preview antes de compartir de nuevo.",
+         vivo="Abrir Swagger con Langfuse activo. Autorizar a Ana en privado y enviar el caso completo del T-100 en un hilo nuevo. Mantener el bloque Curl fuera de la proyección. En Langfuse abrir Sessions, buscar el hilo y pulsar Open trace. Señalar inicio → Preview y las tres herramientas. Para comprobar Metadata, pausar la proyección.",
          pregunta="«Un alumno dice que el agente “a veces no cita”. ¿Qué buscaríais en el log?» (Las herramientas "
                   "del turno: si buscar_documentacion devolvió ok: false.)",
          fuentes="proyecto-final/agente/observabilidad.py y servicios.py (anotar). " + LANGFUSE_DOCS + " Telemetría "
@@ -67,9 +64,8 @@ def s15_observar(d):
 
 def s16_aws(d):
     sl = d.slide(tag="aws")
-    header(sl, "Despliegue en AWS", "La misma imagen en AWS: ECS Fargate y RDS PostgreSQL",
-           "Al desplegar cambia dónde corre cada pieza y de dónde salen los secretos, no el código. La plantilla de "
-           "CloudFormation describe toda la infraestructura del laboratorio.")
+    header(sl, "Despliegue en AWS", "¿Dónde se ejecuta cada pieza en AWS?",
+           "Docker empaqueta la aplicación en una imagen. ECR almacena esa imagen, ECS Fargate ejecuta sus contenedores y RDS conserva los datos de PostgreSQL.")
     nodo(sl, 43, 196, 122, 52, "g-user.png", "Tu IP /32", "puerto 8020", icon_s=26)
     box(sl, 181, 134, 420, 194, fill=None, line="5A7A86", dash=True)
     encajar(sl, "aws-vpc.png", 189, 140, 20, 20)
@@ -109,8 +105,8 @@ def s16_aws(d):
               "CloudWatch registró las peticiones.", accent=MINT, size=9.5)
     en_vivo(sl, 43, 436, 874, "abrir infra/plantilla.json   ·   docker build -t thepower-s20-agente:local .   ·   docker run -p 8021:8020 …",
             size=9)
-    takeaway(sl, "Desplegar no cambia la arquitectura: cambia dónde se ejecuta y de dónde salen los secretos.",
-             "Idea guía")
+    takeaway(sl, "Seguid imagen → tarea → base → log en la evidencia del ensayo. Localizad el request_id de un chat atendido por la API.",
+             "En vuestro proyecto")
     footer(sl, block=6)
     nota(sl, "19:37", "19:42",
          "temario: «despliegue en aws». Enlazar con S16 (contenedor en Fargate) y S17 (IAM y secretos). La plantilla "
@@ -132,9 +128,8 @@ def s16_aws(d):
 
 def s17_validar(d):
     sl = d.slide(tag="validar")
-    header(sl, "Integración de todos los componentes", "¿Cómo sabemos que funciona? Aceptación y pruebas",
-           "Los recorridos de aceptación ejecutan el proyecto entero y comprueban los requisitos de la planificación. "
-           "Debajo, tests rápidos sin coste y tests con PostgreSQL. Lo que no se ha ejecutado se dice.")
+    header(sl, "Integración de todos los componentes", "¿Qué prueba demuestra que el proyecto funciona?",
+           "Una prueba de aceptación describe un resultado que el usuario puede comprobar. Un test de integración verifica que piezas reales, como el agente y PostgreSQL, colaboran correctamente.")
     y0 = panel(sl, 43, 134, 430, 292, "Recorridos de aceptación · 16/11/2026")
     checks = ["Respuesta directa sin herramientas", "Ticket consultado por MCP", "Ticket inexistente dicho claro",
               "Respuesta con cita", "Rechazo sin fuentes", "Caso completo con tres herramientas",
@@ -166,7 +161,7 @@ def s17_validar(d):
     text(sl, 487, y + 4, 430, 28, "Además: ruff check y ruff format sin avisos · cfn-lint sin avisos · imagen Docker "
                                   "construida y arrancada.", size=9.5, color=MUTED, align="c")
     en_vivo(sl, 43, 436, 874, "uv run pytest   ·   uv run pytest -m db   ·   uv run python -m agente.cli recorridos --guardar")
-    takeaway(sl, "«Funciona» significa que hay una evidencia que otra persona puede repetir.", "Idea guía")
+    takeaway(sl, "Repetid los recorridos, guardad el JSON y explicad un caso con cita, una abstención y un acceso rechazado.", "En vuestro proyecto")
     footer(sl, block=7)
     nota(sl, "19:42", "19:45",
          "BLOQUE 7 de 7 · Entrega y cierre (19:42–20:00). Temario: «integración de todos los componentes». Conectar con "
