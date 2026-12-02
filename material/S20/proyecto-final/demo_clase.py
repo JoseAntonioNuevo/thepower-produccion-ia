@@ -5,8 +5,8 @@
     uv run python demo_clase.py --solo 12    # solo el paso 12
     uv run python demo_clase.py --lista      # índice de pasos
 
-Cada paso dice qué diapositiva acompaña, qué archivo abrir, qué decir, el comando equivalente
-que pueden escribir los alumnos y lo que hay que señalar en la salida. Si PostgreSQL está
+Cada paso muestra la diapositiva, un resumen, el archivo de referencia y el comando
+que pueden ejecutar los alumnos para observar el resultado. Si PostgreSQL está
 arrancado (docker compose up -d --wait) lo usa y empieza con las tablas vacías; si no, sigue en
 memoria y lo dice. No llama a ningún modelo ni gasta dinero (perfil doble).
 """
@@ -36,98 +36,112 @@ PASOS = [
         "El proyecto entero, en verde",
         "16",
         "README.md",
-        "Antes de abrir nada: el proyecto completo pasa sus diez comprobaciones de aceptación.",
+        "Probamos el agente de principio a fin. Cada marca indica si se cumple una de las diez "
+        "comprobaciones.",
     ),
     (
         2,
         "Configuración y prompt con versión",
         "17",
         "agente/config.py · agente/prompts.py",
-        "Lo que cambia entre el aula y AWS es una variable; el prompt tiene versión.",
+        "Vemos qué perfil está activo, qué instrucciones recibe el agente y cuántas herramientas "
+        "puede usar.",
     ),
     (
         3,
         "El grafo: una ruta por turno",
         "18",
         "agente/grafo.py",
-        "Sin herramientas: inicio → agente. Con un ticket pasa por herramientas y vuelve.",
+        "Saludamos al agente y luego preguntamos por el T-200. La ruta muestra cuándo necesita "
+        "consultar una herramienta.",
     ),
     (
         4,
         "El modelo propone, el código decide",
         "19",
         "agente/herramientas.py · agente/grafo.py",
-        "Con el límite a 1, la segunda herramienta no se ejecuta.",
+        "Pedimos el ticket y su política dos veces. Comparamos qué fuentes obtiene el agente al "
+        "limitar la primera petición a una sola llamada.",
     ),
     (
         5,
         "La memoria vive en PostgreSQL",
         "20",
         "agente/almacen.py · esquema.sql",
-        "Dos procesos distintos, mismo hilo: en memoria se olvida; en PostgreSQL se recuerda.",
+        "Un proceso pregunta por el T-200 y otro retoma el mismo hilo. Comprobamos qué recuerda el "
+        "segundo según dónde se guardó la conversación.",
     ),
     (
         6,
         "thread_id no autoriza",
         "20",
         "agente/servicios.py",
-        "Luis conoce el hilo de Ana, pero no es suyo.",
+        "Luis intenta usar el hilo de Ana. El servicio comprueba quién lo abrió antes de darle "
+        "acceso al historial.",
     ),
     (
         7,
         "La API",
         "21",
         "agente/api.py",
-        "Salud sin modelo, 401 sin token, 200 con token y 404 en un hilo ajeno.",
+        "Arrancamos la API y comprobamos su estado. Después enviamos la misma petición sin "
+        "credencial, como Ana y como Luis.",
     ),
     (
         8,
         "Servidor MCP propio",
         "22",
         "servidor_mcp/tickets.py",
-        "El agente descubre la herramienta y su contrato; el recurso da contexto.",
+        "El cliente MCP descubre cómo consultar un ticket y lee el recurso que enumera los tickets "
+        "abiertos.",
     ),
     (
         9,
         "Una llamada MCP: descubrir, comprobar, llamar",
         "22",
         "agente/mcp_cliente.py",
-        "Quién decide cada resultado: el servidor o el cliente.",
+        "Probamos cuatro consultas MCP para ver qué ocurre si el ticket existe, falta, tiene un ID "
+        "mal escrito o se pide una herramienta prohibida.",
     ),
     (
         10,
         "De documento a fragmento con cita",
         "23",
         "agente/rag.py",
-        "Reingestar no duplica; cada fragmento lleva título y sección para poder citarlo.",
+        "Cargamos los mismos documentos dos veces y comparamos el número de fragmentos. Cada "
+        "fragmento conserva la sección que podremos citar.",
     ),
     (
         11,
         "Responder con cita o decir que no consta",
         "23",
         "agente/rag.py (recuperar)",
-        "El umbral convierte la similitud en una decisión.",
+        "Buscamos la cuota del plan Estándar y la política de teletrabajo. La similitud explica por "
+        "qué una respuesta lleva cita y la otra dice «no consta».",
     ),
     (
         12,
         "Deep Research: un trabajo con estado",
         "24–25",
         "agente/investigacion.py",
-        "Se registra, lo termina el ejecutor, y repetir la pregunta no lo duplica.",
+        "El agente registra la investigación del T-100 y el ejecutor prepara el informe. Repetimos "
+        "la pregunta para comprobar si se reutiliza el trabajo.",
     ),
     (
         13,
         "Seguir un turno: el log JSON",
         "26",
         "agente/observabilidad.py",
-        "Con el request_id se encuentra el turno (y su traza en Langfuse, si hay claves).",
+        "Seguimos una consulta del T-100 en el log. El registro reúne el identificador de la "
+        "petición, la ruta, las herramientas y la duración.",
     ),
     (
         14,
         "¿Cómo sabemos que funciona?",
         "28",
         "tests/",
-        "Tests sin coste y, con Docker, tests de PostgreSQL.",
+        "Ejecutamos las pruebas del agente y, si PostgreSQL está disponible, las de persistencia. "
+        "Cada suite muestra su propio resultado.",
     ),
 ]
 
@@ -579,13 +593,13 @@ def main(argv=None) -> int:
     dato("fuentes públicas", demo.cfg.fuentes)
     fallos = 0
     try:
-        for n, titulo, diap, archivo, decir in PASOS:
+        for n, titulo, diap, archivo, resumen in PASOS:
             if not desde <= n <= hasta:
                 continue
             print("\n" + gris("─" * 78))
             print(negrita(f"PASO {n} de {len(PASOS)} · {titulo}") + gris(f"   diapositiva {diap}"))
-            print(gris("  Abre: ") + archivo)
-            print(gris("  Di:   ") + decir + "\n")
+            print(resumen)
+            print(gris("  Código: ") + archivo + "\n")
             try:
                 getattr(demo, f"paso_{n}")()
             except Exception as exc:  # un paso que falla no detiene la clase
