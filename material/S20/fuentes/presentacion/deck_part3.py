@@ -1,4 +1,4 @@
-"""Diapositivas 12–15: bloque 4 (MCP y RAG) y bloque 5 (Deep Research).
+"""Diapositivas 22–25: bloque 4 (MCP y RAG) y bloque 5 (Deep Research).
 
 El detalle de la llamada MCP y del umbral de evidencia está en el anexo (deck_anexo.py).
 """
@@ -13,7 +13,7 @@ MCP_SDK = ("SDK oficial de MCP para Python, versión 2.3.0 fijada en uv.lock: en
 LOGO_MCP = "Logotipo de Model Context Protocol (repositorio modelcontextprotocol/modelcontextprotocol, docs/logo)."
 
 
-def s12_mcp(d):
+def s22_mcp(d):
     sl = d.slide(tag="mcp")
     header(sl, "Integración con MCP", "MCP: ¿cómo consulta el agente un ticket?",
            "Model Context Protocol (MCP) es un protocolo para descubrir y usar herramientas y recursos de otro proceso. Aquí el cliente pide T-100 al servidor que conoce el sistema de tickets.")
@@ -56,7 +56,7 @@ def s12_mcp(d):
     return sl
 
 
-def s13_ingesta(d):
+def s23_ingesta(d):
     sl = d.slide(tag="ingesta")
     header(sl, "Deep Research + RAG · recuperación propia", "RAG: ¿cómo sabe el agente qué política citar?",
            "RAG (Retrieval-Augmented Generation) recupera fragmentos de documentos propios para fundamentar una respuesta. En el T-100, la cuota sale de la sección del manual que el agente cita.")
@@ -95,7 +95,7 @@ def s13_ingesta(d):
          "perfil doble no hay modelo de embeddings: con S20_PERFIL=real se usa gemini-embedding-2 a 768 dimensiones "
          "(no ejecutado en la preparación). Cerrar con el umbral: la recuperación siempre devuelve «el más parecido»; "
          "si su similitud no llega a 0,20, el agente dice que no consta. La gráfica con las ocho preguntas medidas "
-         "está en el anexo A2 (diapositiva 23).",
+         "está en el anexo A2 (diapositiva 33).",
          vivo="«uv run python -m agente.cli ingestar» dos veces (sigue en 20). Después, la pregunta del plan Estándar "
               "(cita) y la de teletrabajo («No consta»). La consulta SQL de comandos.md, solo si sobra tiempo.",
          pregunta="«¿Qué pasaría si indexáis con un modelo y consultáis con otro?»",
@@ -108,7 +108,7 @@ def s13_ingesta(d):
     return sl
 
 
-def s14_research(d):
+def s24_research(d):
     sl = d.slide(tag="research")
     header(sl, "Deep Research + RAG", "Deep Research: ¿qué investigamos fuera del ticket?",
            "Una investigación divide el tema en consultas, lee fuentes permitidas y reúne evidencias en un informe. Para el T-100 contrasta las reglas de HTTP con la política interna.")
@@ -170,7 +170,7 @@ def s14_research(d):
     return sl
 
 
-def s15_trabajo(d):
+def s25_trabajo(d):
     sl = d.slide(tag="trabajo")
     header(sl, "Deep Research + RAG", "¿Quién termina la investigación pendiente?",
            "Un ejecutor recoge trabajos de una cola en PostgreSQL y guarda sus resultados. El chat devuelve el identificador de inmediato para que el usuario pueda consultar el informe después.")
@@ -209,7 +209,7 @@ def s15_trabajo(d):
          "dos ejecutores no toman el mismo (test test_dos_ejecutores_no_toman_el_mismo_trabajo). La clave idempotente "
          "evita pagar dos veces la misma investigación. Las salidas de la tabla son de la ejecución local del 16/11 "
          "(el identificador INV-… cambia en cada ejecución). En AWS el ejecutor es el segundo contenedor de la tarea.",
-         vivo="los cuatro pasos de comandos.md (diapositiva 15) con S20_ALMACEN=postgres. Terminar con "
+         vivo="los cuatro pasos de comandos.md (diapositiva 25) con S20_ALMACEN=postgres. Terminar con "
               "«investigar --ver INV-…» para enseñar el informe completo con consumo y límites.",
          pregunta="«¿Qué pasa si el ejecutor se cae a mitad de un trabajo?» (Queda en_curso: hace falta un plazo y un "
                   "reintento; es una mejora pendiente, no está implementada.)",
@@ -220,4 +220,4 @@ def s15_trabajo(d):
     return sl
 
 
-PART3 = [s12_mcp, s13_ingesta, s14_research, s15_trabajo]
+PART3 = [s22_mcp, s23_ingesta, s24_research, s25_trabajo]
