@@ -1,4 +1,4 @@
-"""Diapositivas 15–19: bloque 6 (observar y desplegar) y bloque 7 (entrega y cierre).
+"""Diapositivas 15–20: bloque 6 (observar y desplegar) y bloque 7 (entrega y cierre).
 
 La tabla de límites está en el anexo (deck_anexo.py).
 """
@@ -179,7 +179,50 @@ def s17_validar(d):
     return sl
 
 
-def s18_entrega(d):
+def s18_enunciado(d):
+    sl = d.slide(tag="enunciado")
+    header(sl, "El proyecto final · enunciado del temario",
+           "Construid un agente conversacional de principio a fin",
+           "Planificad un caso de uso y entregad una aplicación que responda a una petición combinando herramientas, investigación autónoma y documentación propia.")
+
+    def pieza(x, y, ancho, icono, titulo, detalle, acento=MINT):
+        box(sl, x, y, ancho, 76, fill=CARD, line=acento, radius=5)
+        encajar(sl, icono, x + 12, y + 14, 33, 33)
+        text(sl, x + 53, y + 10, ancho - 62, 22, titulo, size=14, bold=True, color=TITLE)
+        text(sl, x + 53, y + 34, ancho - 62, 36, detalle, size=11, color=TEXT)
+
+    text(sl, 43, 134, 450, 15, "CÓMO RESPONDE VUESTRA APLICACIÓN", size=9, bold=True, color=MINT)
+    # La bifurcación representa dos capacidades del agente. Las líneas se dibujan detrás de las cajas.
+    line(sl, 224, 240, 262, 240, color=MINT)
+    line(sl, 441, 240, 457, 240, color=MINT)
+    line(sl, 457, 197, 457, 285, color=MINT, head=None)
+    line(sl, 457, 197, 476, 197, color=MINT)
+    line(sl, 457, 285, 476, 285, color=MINT)
+    line(sl, 712, 197, 730, 197, color=MINT)
+    line(sl, 712, 285, 730, 285, color=MINT, head=None)
+    line(sl, 730, 197, 730, 285, color=MINT, head=None)
+    line(sl, 730, 240, 750, 240, color=MINT)
+    pieza(43, 202, 181, "fastapi-icon.png", "Petición", "Exponed el chat mediante FastAPI.")
+    pieza(262, 202, 179, "langgraph-icon.png", "Decisión", "Cread el grafo y su prompt.")
+    pieza(476, 159, 236, "mcp-icon.png", "Herramientas MCP", "Conectad un módulo que consulte un dato de negocio.")
+    pieza(476, 247, 236, "g-document.png", "Deep Research + RAG", "Investigad fuentes públicas y recuperad información propia.")
+    pieza(750, 202, 167, "g-document.png", "Respuesta", "Reunid el dato y las evidencias.", AMBER)
+
+    text(sl, 43, 344, 500, 15, "QUÉ SOSTIENE EL RECORRIDO", size=9, bold=True, color=MINT)
+    pieza(43, 366, 277, "postgresql.png", "PostgreSQL", "Guardad el hilo y recuperad su estado en otro turno.")
+    pieza(340, 366, 277, "langfuse-icon.png", "Langfuse", "Seguid una petición e identificad las herramientas que usó.")
+    pieza(637, 366, 280, "aws-logo-dark.png", "AWS", "Desplegad la aplicación y comprobad que atiende la petición.")
+    takeaway(sl, "Ejemplo del curso: consultar el T-100, citar la política de cuotas e investigar cómo reintentar tras un 429.", "Un turno")
+    footer(sl, block=7)
+    nota(sl, "19:45", "19:47",
+         "«El encargo de la escuela es integrar todo lo aprendido en un único proyecto y entregarlo. Elegid vuestro caso, planificad qué datos necesitáis y seguid las flechas: la API recibe, el grafo decide y las herramientas reúnen la evidencia. La investigación debe combinar fuentes públicas con información propia. PostgreSQL conserva el hilo, Langfuse permite seguirlo y AWS aloja la aplicación». El T-100 es el ejemplo del profesor. El correo no fija formato, plazo, pesos ni qué recursos debe provisionar cada alumno.",
+         pregunta="«En vuestro caso, ¿qué consultaría MCP y qué documento recuperaría RAG?»",
+         fuentes=TEMARIO + " Transcripción en fuentes/temario-S20-original.txt. Síntesis didáctica del bloque recibido el 17/07/2026.",
+         imagenes="Infografía con formas editables y logotipos del proyecto. " + AWS)
+    return sl
+
+
+def s19_entrega(d):
     sl = d.slide(tag="entrega")
     header(sl, "Entrega del proyecto final", "Qué se entrega y cómo se valora",
            "El temario pide la entrega del proyecto final. El formato, el plazo y la rúbrica están pendientes de "
@@ -217,7 +260,7 @@ def s18_entrega(d):
     takeaway(sl, "Elegid un caso pequeño y decidid qué evidencia enseñará que funciona.",
              "Siguiente paso")
     footer(sl, block=7)
-    nota(sl, "19:45", "19:55",
+    nota(sl, "19:47", "19:55",
          "temario: «Proyecto final: Entrega de este proyecto final». Lo que sí consta: el temario pide la entrega; las "
          "prácticas de cada sesión son opcionales (Laura, 04/11) y a los alumnos se les dijo que lo obligatorio es el "
          "proyecto final (correo de José del 03/11). Lo que NO consta: formato, fecha límite y rúbrica. Presentar los "
@@ -234,7 +277,7 @@ def s18_entrega(d):
     return sl
 
 
-def s19_cierre(d):
+def s20_cierre(d):
     sl = d.slide(BG_SECTION, tag="cierre")
     img(sl, "thepower-logo.png", 38, 34, h=30)
     text(sl, 43, 84, 300, 14, "CIERRE", size=10, color=MINT, bold=True)
@@ -272,11 +315,11 @@ def s19_cierre(d):
          "(S20_PERFIL=real, clave en una variable, reingestar y volver a medir el umbral) y «¿Puedo cambiar MCP por una "
          "función Python?» (funcionaría, pero no cubre el temario: hace falta una llamada MCP real con descubrimiento). "
          "Al terminar: «docker compose down» (conserva los datos) y cerrar uvicorn. Es la última sesión del grupo L/X. Después de "
-         "esta diapositiva empieza el anexo (20–23): no avanzar salvo que alguien pregunte.",
+         "esta diapositiva empieza el anexo (21–24): no avanzar salvo que alguien pregunte.",
          pregunta="las tres del recuadro «Para comprobar».",
          fuentes="guion de S20 (proyecto-final/docs/guion-clase.md). " + TEMARIO,
          imagenes="logotipo de thePower (recurso original del curso).")
     return sl
 
 
-PART4 = [s15_observar, s16_aws, s17_validar, s18_entrega, s19_cierre]
+PART4 = [s15_observar, s16_aws, s17_validar, s18_enunciado, s19_entrega, s20_cierre]

@@ -78,7 +78,7 @@ curl -s -w " -> %{http_code}\n" -X POST localhost:8020/chat -H "authorization: B
 curl -s localhost:8020/conversaciones/api-1 -H "authorization: Bearer $ANA"
 ```
 
-## Diapositiva 11 · MCP (detalle de la llamada: anexo A1, diapositiva 21)
+## Diapositiva 11 · MCP (detalle de la llamada: anexo A1, diapositiva 22)
 
 ```bash
 uv run python -m agente.cli mcp
@@ -86,7 +86,7 @@ uv run python -m agente.cli chat "¿Cómo está el ticket T-100?" --thread mcp
 uv run python -m agente.cli chat "Consulta el ticket T-999" --thread mcp
 ```
 
-## Diapositiva 12 · RAG (detalle del umbral: anexo A2, diapositiva 22)
+## Diapositiva 12 · RAG (detalle del umbral: anexo A2, diapositiva 23)
 
 ```bash
 uv run python -m agente.cli ingestar      # dos veces: sigue habiendo 20 fragmentos

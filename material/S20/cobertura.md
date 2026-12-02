@@ -1,8 +1,8 @@
 # Cobertura del temario de S20
 
 Fuente: [fuentes/temario-S20-original.txt](fuentes/temario-S20-original.txt) (correo de Laura del
-17/07/2026). Diapositivas de `presentaciones/S20-proyecto-final.pptx` (versión del 25/11: 19 de recorrido y anexo A1–A3 en
-las 21–23); archivos relativos a
+17/07/2026). Diapositivas de `presentaciones/S20-proyecto-final.pptx` (versión del 02/12: 20 de recorrido y anexo A1–A3 en
+las 22–24); archivos relativos a
 `proyecto-final/`. Las pruebas del perfil doble se hicieron entre el 16 y el 26/11/2026.
 
 | Punto del temario | Diapositivas | En vivo | Archivo | Estado |
@@ -11,17 +11,17 @@ las 21–23); archivos relativos a
 | Introducción al proyecto y planificación | 3, 4 | — | `docs/arquitectura.md`, `agente/cli.py` (recorridos) | Verificado |
 | Prompts y configuración del agente | 6 | abrir `config.py`, `prompts.py` | `agente/config.py`, `agente/prompts.py`, `.env.example` | Verificado |
 | Construcción del grafo | 7 | `chat "Hola…"` → ruta | `agente/grafo.py` | Verificado |
-| Módulos y herramientas | 8, A3 (23) | `S20_MAX_HERRAMIENTAS=1 …` | `agente/herramientas.py`, `agente/cerebro.py` | Verificado |
+| Módulos y herramientas | 8, A3 (24) | `S20_MAX_HERRAMIENTAS=1 …` | `agente/herramientas.py`, `agente/cerebro.py` | Verificado |
 | Aplicación | 10 | `uvicorn` + `/docs` + `curl` | `agente/api.py`, `agente/cli.py` | Verificado |
 | Integración con PostgreSQL | 9 | dos procesos, mismo hilo; otro usuario | `agente/almacen.py`, `esquema.sql`, `compose.yaml` | Verificado (Docker local) |
 | Integración con Langfuse | 15 | línea JSON y árbol del turno | `agente/observabilidad.py`, `docs/comandos.md` | Verificado en Langfuse Cloud EU (26/11): dos turnos de CLI y uno de API, con el mismo `request_id` en uvicorn y en la traza de API |
 | Exposición vía FastAPI | 10 | `curl /health`, `/chat` 401/200/404 | `agente/api.py` | Verificado |
-| Integración con MCPs | 11, A1 (21) | `cli mcp`; T-100 y T-999 | `servidor_mcp/tickets.py`, `agente/mcp_cliente.py` | Verificado (stdio real) |
+| Integración con MCPs | 11, A1 (22) | `cli mcp`; T-100 y T-999 | `servidor_mcp/tickets.py`, `agente/mcp_cliente.py` | Verificado (stdio real) |
 | Despliegue en AWS | 5, 16 | abrir plantilla y evidencia del ensayo; `docker build/run` local | `Dockerfile`, `infra/plantilla.json`, `docs/despliegue-aws.md` | Verificado en `eu-north-1` (01/12): ECS, RDS, API desde el Mac, ejecutor y correlación en CloudWatch |
 | Deep Research: investigación autónoma | 3, 13, 14 | caso completo → `investigar` → caso | `agente/investigacion.py` | Verificado (copias de aula y red) |
-| … combinada con recuperación propia (RAG) | 12, 13, A2 (22) | `ingestar`; cita y rechazo | `agente/rag.py` | Verificado (perfil doble) |
+| … combinada con recuperación propia (RAG) | 12, 13, A2 (23) | `ingestar`; cita y rechazo | `agente/rag.py` | Verificado (perfil doble) |
 | Integración de todos los componentes | 17 | `pytest`, `pytest -m db`, `recorridos --guardar` | `tests/`, `evidencias/` | Verificado en doble. Gemini pendiente porque no se facilitó una clave para el ensayo |
-| Entrega de este proyecto final | 18 | abrir `docs/ejercicio.md` | `docs/ejercicio.md`, `../enunciado.md` | Propuesta; **rúbrica pendiente con la escuela** |
+| Entrega de este proyecto final | 18–19 | abrir `docs/ejercicio.md` | `docs/ejercicio.md`, `../enunciado.md` | Propuesta; **rúbrica pendiente con la escuela** |
 
 ## Criterios de cierre del plan (PLAN-S16-S20, sección 7)
 

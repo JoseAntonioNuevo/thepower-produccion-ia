@@ -13,7 +13,7 @@ from deck_lib import WARNINGS, Deck  # noqa: E402
 DEFAULT = ["deck_part1", "deck_part2", "deck_part3", "deck_part4", "deck_anexo"]
 
 # Diapositiva → pasos de proyecto-final/demo_clase.py que la acompañan (el «EN VIVO»).
-# Las diapositivas del anexo (20–23) no tienen paso: sus comandos ya corren en los pasos 9 y 11.
+# Las diapositivas del anexo (21–24) no tienen paso: sus comandos ya corren en los pasos 9 y 11.
 MODO_CLASE = {5: [1], 6: [2], 7: [3], 8: [4], 9: [5, 6], 10: [7], 11: [8, 9], 12: [10, 11], 13: [12], 14: [12],
               15: [13], 17: [14]}
 

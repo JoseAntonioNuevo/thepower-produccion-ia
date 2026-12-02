@@ -1,7 +1,7 @@
 # Fuente editable de la presentación S20
 
-`presentaciones/S20-proyecto-final.pptx`: **23 diapositivas**, todas con notas del orador (tiempo,
-qué explicar, qué ejecutar en vivo, pregunta de comprobación, fuentes e imágenes): 19 de recorrido
+`presentaciones/S20-proyecto-final.pptx`: **24 diapositivas**, todas con notas del orador (tiempo,
+qué explicar, qué ejecutar en vivo, pregunta de comprobación, fuentes e imágenes): 20 de recorrido
 (18:30–20:00) y un anexo de 4 (portada y A1–A3) que solo se abre si alguien pregunta.
 
 Recorte del 25/11 (antes eran 24): se fusionaron piezas + planificación (4) y memoria + dueño del
@@ -18,7 +18,7 @@ títulos, Arial para texto y Courier New para código; antetítulo, título, ent
   con los bloques de S20 y cinco añadidos: `en_vivo`, `panel`, `codigo`, `encajar` (logotipos sin
   deformar), `nodo` y `nota` (notas con formato fijo). El archivo de S17 no se ha modificado.
 - `comun.py`: textos de procedencia compartidos.
-- `deck_part1.py` … `deck_part4.py`: diapositivas 1–5, 6–10, 11–14 y 15–19. `deck_anexo.py`: 20–23.
+- `deck_part1.py` … `deck_part4.py`: diapositivas 1–5, 6–10, 11–14 y 15–20. `deck_anexo.py`: 21–24.
 - `build.py` anota en las notas qué paso de `proyecto-final/demo_clase.py` acompaña a cada diapositiva
   (`MODO_CLASE`); si cambia el orden, actualizar ese mapa y la columna de diapositiva de `demo_clase.py`.
 - `build.py`: construye la presentación. `check.py`: notas, límites del lienzo, QR vigente y logotipo.
@@ -41,13 +41,13 @@ FONTCONFIG_FILE="$PWD/fonts.conf" soffice --headless --convert-to pdf \
 En este Mac `soffice` y `pdftoppm` no están en el PATH: se usaron los del runtime local
 `~/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override/`.
 
-Después de regenerar: revisar las 23 páginas del PDF y, si cambian resultados del proyecto,
+Después de regenerar: revisar las 24 páginas del PDF y, si cambian resultados del proyecto,
 actualizar los valores medidos (diapositivas 9, 13 y 17, y A1 y A2 en el anexo) con las evidencias nuevas.
 
 ## Valores que aparecen en las diapositivas
 
-Todos salen de ejecuciones locales del perfil doble: similitudes del anexo A2, diapositiva 22
-(`agente.rag.recuperar` con ocho preguntas), tiempos MCP del anexo A1 (21), recorridos de
+Todos salen de ejecuciones locales del perfil doble: similitudes del anexo A2, diapositiva 23
+(`agente.rag.recuperar` con ocho preguntas), tiempos MCP del anexo A1 (22), recorridos de
 `proyecto-final/evidencias/` y `curl` de la 10 (prueba de la API del 16/11). El log y el árbol
 de la 15 son del 26/11: turno de API y turno de CLI en Langfuse Cloud EU, ambos en perfil doble.
 
