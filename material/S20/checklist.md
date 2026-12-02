@@ -19,8 +19,8 @@
 - [ ] Una terminal en `material/S20/proyecto-final/`, fuente grande, tema oscuro.
 - [ ] `docker compose up -d --wait`
 - [ ] Definir `CASO` en la terminal (comandos.md, «Antes de empezar»): su chat se ejecuta a mano en la
-      diapositiva 3.
-- [ ] Dejar escrito `uv run python demo_clase.py` sin ejecutar: se lanza en la diapositiva 5.
+      diapositiva 4.
+- [ ] Dejar escrito `uv run python demo_clase.py` sin ejecutar: se lanza en la diapositiva 6.
       Al empezar vacía conversaciones y trabajos e ingesta el corpus.
 - [ ] Editor abierto en `agente/grafo.py`; navegador listo para `http://127.0.0.1:8020/docs`.
 - [ ] Comprobar si hay internet (para `S20_FUENTES=red`); si no, usar las copias de aula.
@@ -30,9 +30,9 @@
 
 ## Durante
 
-- [ ] QR un minuto en la diapositiva 2 (evalúa S19 del 30/11).
+- [ ] QR un minuto en la diapositiva 3 (evalúa S19 del 30/11).
 - [ ] Decir al empezar que todo corre en el perfil doble (sin modelo ni coste).
-- [ ] En la 18, explicar el enunciado visual. En la 19, explicar la entrega. Pedir dos casos con un dato para MCP
+- [ ] En la 2, explicar el enunciado visual. En la 19, explicar la entrega. Pedir dos casos con un dato para MCP
       y un documento para RAG.
 - [ ] No pasar de la diapositiva 20 salvo que alguien pregunte: 21–24 son el anexo.
 - [ ] No mostrar claves, tokens reales ni la URL de la base con contraseña.

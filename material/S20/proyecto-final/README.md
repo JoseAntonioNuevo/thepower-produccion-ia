@@ -157,7 +157,7 @@ Siempre: una línea JSON por turno con `request_id`, ruta, herramientas y duraci
 Opcional: Langfuse, con `S20_LANGFUSE=1` y las claves `LANGFUSE_PUBLIC_KEY` y `LANGFUSE_SECRET_KEY`.
 El 26/11 se comprobó el envío de trazas a Langfuse Cloud EU. Los nodos incluyen entradas y
 salidas, entre ellas el texto del usuario en la entrada de `inicio`. Para el laboratorio usa
-datos ficticios. Los comandos con `--env-file .env` están en [docs/comandos.md](docs/comandos.md#diapositiva-15--observabilidad).
+datos ficticios. Los comandos con `--env-file .env` están en [docs/comandos.md](docs/comandos.md#diapositiva-16--observabilidad).
 
 ### Paso 9 · API — `agente/api.py`
 

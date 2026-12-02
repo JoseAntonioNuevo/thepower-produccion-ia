@@ -1,4 +1,4 @@
-"""Diapositivas 6–10: bloque 2 (agente: prompt, grafo y herramientas) y bloque 3 (memoria y API)."""
+"""Diapositivas 7–11: bloque 2 (agente: prompt, grafo y herramientas) y bloque 3 (memoria y API)."""
 
 from comun import DOBLE, EVIDENCIA, LAURA, LOGOS, TEMARIO
 from deck_lib import *  # noqa: F401,F403
@@ -8,7 +8,7 @@ DOCS_LANGGRAPH = ("Documentación oficial de LangGraph, «Persistence» y «Memo
                   "uso, InMemorySaver se pierde al reiniciar.")
 
 
-def s06_prompt(d):
+def s07_prompt(d):
     sl = d.slide(tag="prompt")
     header(sl, "Prompts y configuración del agente", "¿Qué instrucciones y límites necesita vuestro agente?",
            "Un prompt de sistema describe el papel del asistente y cómo debe responder. La configuración selecciona el perfil, la memoria y el número de llamadas permitidas.")
@@ -57,7 +57,7 @@ def s06_prompt(d):
     return sl
 
 
-def s07_grafo(d):
+def s08_grafo(d):
     sl = d.slide(tag="grafo")
     header(sl, "Construcción del grafo", "¿Cómo decide el grafo qué ejecutar después?",
            "Un nodo ejecuta una función sobre el estado. Una arista indica qué nodo viene después. Una arista condicional elige el camino según el resultado.")
@@ -118,7 +118,7 @@ def s07_grafo(d):
     return sl
 
 
-def s08_herramientas(d):
+def s09_herramientas(d):
     sl = d.slide(tag="herramientas")
     header(sl, "Módulos y herramientas", "¿Qué puede hacer una herramienta y quién la autoriza?",
            "Una herramienta es una función que el agente puede solicitar por nombre. El código valida sus argumentos, comprueba el límite y devuelve un resultado al grafo.")
@@ -171,7 +171,7 @@ def s08_herramientas(d):
     return sl
 
 
-def s09_memoria(d):
+def s10_memoria(d):
     """Memoria en PostgreSQL y dueño del hilo en una sola diapositiva (antes 10 y 11)."""
     sl = d.slide(tag="memoria")
     header(sl, "Integración con PostgreSQL · identidad", "¿Cómo recuerda el agente una conversación?",
@@ -247,7 +247,7 @@ def s09_memoria(d):
     return sl
 
 
-def s10_api(d):
+def s11_api(d):
     sl = d.slide(tag="api")
     header(sl, "Exposición vía FastAPI", "¿Cómo se usa el agente desde otra aplicación?",
            "FastAPI publica operaciones HTTP. Cada endpoint combina un método y una ruta. Swagger permite enviar una petición y ver el código de estado y el cuerpo de la respuesta.")
@@ -298,4 +298,4 @@ def s10_api(d):
     return sl
 
 
-PART2 = [s06_prompt, s07_grafo, s08_herramientas, s09_memoria, s10_api]
+PART2 = [s07_prompt, s08_grafo, s09_herramientas, s10_memoria, s11_api]

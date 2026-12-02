@@ -1,4 +1,4 @@
-"""Diapositivas 1–5: apertura y bloque 1 (el proyecto: piezas y planificación, y arquitectura)."""
+"""Diapositivas 1–6: apertura y bloque 1 (el proyecto: piezas y planificación, y arquitectura)."""
 
 from comun import AWS, DOBLE, EVIDENCIA, LAURA, LOGOS, PROYECTO, TEMARIO
 from deck_lib import *  # noqa: F401,F403
@@ -59,10 +59,53 @@ def s01_portada(d):
     return sl
 
 
-def s02_encuesta(d):
+def s02_enunciado(d):
+    sl = d.slide(tag="enunciado")
+    header(sl, "El proyecto final · enunciado del temario",
+           "Construid un agente conversacional de principio a fin",
+           "Planificad un caso de uso y entregad una aplicación que responda a una petición combinando herramientas, investigación autónoma y documentación propia.")
+
+    def pieza(x, y, ancho, icono, titulo, detalle, acento=MINT):
+        box(sl, x, y, ancho, 76, fill=CARD, line=acento, radius=5)
+        encajar(sl, icono, x + 12, y + 14, 33, 33)
+        text(sl, x + 53, y + 10, ancho - 62, 22, titulo, size=14, bold=True, color=TITLE)
+        text(sl, x + 53, y + 34, ancho - 62, 36, detalle, size=11, color=TEXT)
+
+    text(sl, 43, 134, 450, 15, "CÓMO RESPONDE VUESTRA APLICACIÓN", size=9, bold=True, color=MINT)
+    # La bifurcación representa dos capacidades del agente. Las líneas se dibujan detrás de las cajas.
+    line(sl, 224, 240, 262, 240, color=MINT)
+    line(sl, 441, 240, 457, 240, color=MINT)
+    line(sl, 457, 197, 457, 285, color=MINT, head=None)
+    line(sl, 457, 197, 476, 197, color=MINT)
+    line(sl, 457, 285, 476, 285, color=MINT)
+    line(sl, 712, 197, 730, 197, color=MINT)
+    line(sl, 712, 285, 730, 285, color=MINT, head=None)
+    line(sl, 730, 197, 730, 285, color=MINT, head=None)
+    line(sl, 730, 240, 750, 240, color=MINT)
+    pieza(43, 202, 181, "fastapi-icon.png", "Petición", "Exponed el chat mediante FastAPI.")
+    pieza(262, 202, 179, "langgraph-icon.png", "Decisión", "Cread el grafo y su prompt.")
+    pieza(476, 159, 236, "mcp-icon.png", "Herramientas MCP", "Conectad un módulo que consulte un dato de negocio.")
+    pieza(476, 247, 236, "g-document.png", "Deep Research + RAG", "Investigad fuentes públicas y recuperad información propia.")
+    pieza(750, 202, 167, "g-document.png", "Respuesta", "Reunid el dato y las evidencias.", AMBER)
+
+    text(sl, 43, 344, 500, 15, "QUÉ SOSTIENE EL RECORRIDO", size=9, bold=True, color=MINT)
+    pieza(43, 366, 277, "postgresql.png", "PostgreSQL", "Guardad el hilo y recuperad su estado en otro turno.")
+    pieza(340, 366, 277, "langfuse-icon.png", "Langfuse", "Seguid una petición e identificad las herramientas que usó.")
+    pieza(637, 366, 280, "aws-logo-dark.png", "AWS", "Desplegad la aplicación y comprobad que atiende la petición.")
+    takeaway(sl, "Ejemplo del curso: consultar el T-100, citar la política de cuotas e investigar cómo reintentar tras un 429.", "Un turno")
+    footer(sl, block=1)
+    nota(sl, "18:31", "18:33",
+         "«El encargo de la escuela es integrar todo lo aprendido en un único proyecto y entregarlo. Elegid vuestro caso, planificad qué datos necesitáis y seguid las flechas: la API recibe, el grafo decide y las herramientas reúnen la evidencia. La investigación debe combinar fuentes públicas con información propia. PostgreSQL conserva el hilo, Langfuse permite seguirlo y AWS aloja la aplicación». El T-100 es el ejemplo del profesor. El correo no fija formato, plazo, pesos ni qué recursos debe provisionar cada alumno.",
+         pregunta="«En vuestro caso, ¿qué consultaría MCP y qué documento recuperaría RAG?»",
+         fuentes=TEMARIO + " Transcripción en fuentes/temario-S20-original.txt. Síntesis didáctica del bloque recibido el 17/07/2026.",
+         imagenes="Infografía con formas editables y logotipos del proyecto. " + AWS)
+    return sl
+
+
+def s03_encuesta(d):
     sl = d.slide(tag="encuesta")
     header(sl, "Antes de empezar", "Encuesta de S19 y plan de la sesión",
-           "Un minuto para valorar la sesión anterior de tu grupo. Después, 90 minutos para recorrer el proyecto final "
+           "Un minuto para valorar la sesión anterior de tu grupo. A continuación recorreremos el proyecto final "
            "pieza a pieza: cada bloque explica un concepto y lo enseña funcionando.")
     box(sl, 43, 140, 250, 326, fill=CARD, line=BORDER)
     box(sl, 70, 156, 196, 196, fill="FFFFFF", radius=6)
@@ -71,7 +114,7 @@ def s02_encuesta(d):
     text(sl, 55, 382, 226, 14, "Formulario de AI Engineer", size=10, color=MUTED, align="c")
     text(sl, 55, 402, 226, 50, "Valora S19, la sesión del lunes 30/11 (no la de hoy). Escanea el código con la "
                                "cámara del móvil.", size=10, color=TEXT, align="c")
-    filas = [("18:30", "Apertura", "QR, caso y la respuesta completa del agente", 8, MUTED),
+    filas = [("18:30", "Apertura", "Encargo, encuesta y primera respuesta del agente", 8, MUTED),
              ("18:38", "1 · Proyecto", "Piezas, requisitos y arquitectura", 7, BLOCK_COLORS[0]),
              ("18:45", "2 · Agente", "Prompt, configuración, grafo y herramientas", 15, BLOCK_COLORS[1]),
              ("19:00", "3 · Memoria y API", "PostgreSQL, dueño del hilo y FastAPI", 12, BLOCK_COLORS[2]),
@@ -95,7 +138,7 @@ def s02_encuesta(d):
     takeaway(sl, "Hoy todo corre en el perfil doble: sin modelo, sin claves y sin coste. Lo real es la integración.",
              "Formato")
     footer(sl)
-    nota(sl, "18:31", "18:33",
+    nota(sl, "18:33", "18:34",
          "dar un minuto para escanear. La encuesta evalúa S19, la sesión anterior del grupo L/X (lunes 30/11, "
          "evaluación y testing, impartida por José). Después, presentar la agenda: siete bloques que siguen un turno "
          "del agente desde la petición HTTP hasta la respuesta con fuentes, y terminan en cómo se entrega el proyecto. "
@@ -120,7 +163,7 @@ def _fuente(sl, x, y, w, h, icono, titulo, cuerpo, accent):
     text(sl, x + 56, y + 27, w - 66, h - 32, cuerpo, size=9.5, color=TEXT)
 
 
-def s03_caso(d):
+def s04_caso(d):
     sl = d.slide(tag="caso")
     header(sl, "Caso conductor", "¿De dónde sale cada dato sobre el T-100?",
            "Un técnico quiere saber qué ocurrió, qué exige su empresa y cómo reintentar la petición. Cada pregunta tiene una fuente que podéis comprobar.")
@@ -157,7 +200,7 @@ def s03_caso(d):
             size=9)
     takeaway(sl, "Elegid un dato que cambie, una política interna y una fuente pública que ayude a interpretar el problema.", "En vuestro proyecto")
     footer(sl)
-    nota(sl, "18:33", "18:38",
+    nota(sl, "18:34", "18:38",
          "el resultado primero. Leer la petición del técnico: es el caso que recorreremos toda la clase. Ejecutarla "
          "en vivo antes de explicar nada y decir: «durante una hora vamos a desmontar esta respuesta pieza a pieza». "
          "Señalar las tres fuentes y por qué no se mezclan: el ticket es un dato de negocio con su propio sistema (no "
@@ -170,7 +213,7 @@ def s03_caso(d):
          vivo="con CASO ya definido en la terminal (comandos.md, «Antes de empezar»): «S20_ALMACEN=memoria uv run "
               "python -m agente.cli chat \"$CASO\" --thread apertura». Señalar ticket T-100, la cita "
               "[03-limites-y-cuotas-api § Respuesta ante exceso de cuota] y «He registrado la investigación INV-… "
-              "(estado: pendiente)». Aún no es el modo clase: demo_clase.py se lanza en la diapositiva 5.",
+              "(estado: pendiente)». Aún no es el modo clase: demo_clase.py se lanza en la diapositiva 6.",
          pregunta="«Si la documentación no dijera nada sobre el 429, ¿podría el agente usar la RFC como política?» "
                   "(No: diría que no consta en la documentación.)",
          fuentes="Caso definido en PLAN-S16-S20 (sección 7, «Caso y alcance»). Datos: proyecto-final/datos/tickets.json "
@@ -180,7 +223,7 @@ def s03_caso(d):
     return sl
 
 
-def s04_planificar(d):
+def s05_planificar(d):
     sl = d.slide(tag="planificar")
     header(sl, "Introducción y planificación", "Cómo construir vuestro agente, paso a paso",
            "Elegid una pregunta que necesite datos de negocio y documentación propia. Construid una pieza cada vez y guardad el resultado de su prueba.")
@@ -208,7 +251,7 @@ def s04_planificar(d):
     return sl
 
 
-def s05_arquitectura(d):
+def s06_arquitectura(d):
     sl = d.slide(tag="arquitectura")
     header(sl, "Arquitectura", "¿Qué hace el agente cuando recibe una pregunta?",
            "Un agente conversacional usa el mensaje y el historial para elegir una acción y responder. En el perfil doble, unas reglas toman esa decisión.")
@@ -268,4 +311,4 @@ def s05_arquitectura(d):
     return sl
 
 
-PART1 = [s01_portada, s02_encuesta, s03_caso, s04_planificar, s05_arquitectura]
+PART1 = [s01_portada, s02_enunciado, s03_encuesta, s04_caso, s05_planificar, s06_arquitectura]
