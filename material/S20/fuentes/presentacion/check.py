@@ -1,7 +1,7 @@
 """Comprobación geométrica y de contenido de la presentación S20.
 
 - Notas: al menos 200 caracteres, con TIEMPO, FUENTES e IMÁGENES.
-- Horario continuo de 18:30 a 20:00 en las primeras 20 diapositivas y anexo de cuatro.
+- Horario continuo de 18:30 a 20:00 en las primeras 30 diapositivas y anexo de cuatro.
 - Ninguna forma fuera del lienzo.
 - QR vigente (material/S20/assets, idéntico al de S16) y logotipo de thePower, byte a byte.
 - El QR antiguo de material/S17/assets no aparece.
@@ -32,8 +32,8 @@ logo = sha(os.path.join(MATERIAL, "S20", "assets", "thepower-logo.png"))
 print("diapositivas", len(p.slides), "tamaño", W, H)
 n_qr = n_viejo = n_logo = problemas = palabras = 0
 fin_anterior = "18:30"
-if len(p.slides) != 24:
-    print("se esperaban 20 diapositivas de clase y 4 de anexo")
+if len(p.slides) != 34:
+    print("se esperaban 30 diapositivas de clase y 4 de anexo")
     problemas += 1
 for i, s in enumerate(p.slides, 1):
     n = s.notes_slide.notes_text_frame.text if s.has_notes_slide else ""
@@ -42,7 +42,7 @@ for i, s in enumerate(p.slides, 1):
     for clave in ("TIEMPO", "FUENTES", "IMÁGENES"):
         if clave not in n:
             print("falta", clave, "en notas", i); problemas += 1
-    if i <= 20:
+    if i <= 30:
         franja = re.match(r"TIEMPO ([0-2]\d:[0-5]\d)–([0-2]\d:[0-5]\d) ", n)
         if not franja:
             print("falta la franja al comienzo de las notas", i)

@@ -1,4 +1,4 @@
-"""Diapositivas 16–20: bloque 6 (observar y desplegar) y bloque 7 (entrega y cierre).
+"""Diapositivas 26–30: bloque 6 (observar y desplegar) y bloque 7 (entrega y cierre).
 
 La tabla de límites está en el anexo (deck_anexo.py).
 """
@@ -12,7 +12,7 @@ LANGFUSE_DOCS = ("Documentación oficial de Langfuse, integración con LangChain
                  "de una observación que envuelve la llamada. SDK de Python 5.2.0 fijado en uv.lock.")
 
 
-def s16_observar(d):
+def s26_observar(d):
     sl = d.slide(tag="observar")
     header(sl, "Integración con Langfuse", "Langfuse: ¿cómo seguimos exactamente este turno?",
            "Una traza agrupa las operaciones de una petición. Cada tramo muestra qué nodo o herramienta se ejecutó. El thread_id agrupa turnos y el request_id identifica la petición concreta.")
@@ -62,7 +62,7 @@ def s16_observar(d):
     return sl
 
 
-def s17_aws(d):
+def s27_aws(d):
     sl = d.slide(tag="aws")
     header(sl, "Despliegue en AWS", "¿Dónde se ejecuta cada pieza en AWS?",
            "Docker empaqueta la aplicación en una imagen. ECR almacena esa imagen, ECS Fargate ejecuta sus contenedores y RDS conserva los datos de PostgreSQL.")
@@ -126,7 +126,7 @@ def s17_aws(d):
     return sl
 
 
-def s18_validar(d):
+def s28_validar(d):
     sl = d.slide(tag="validar")
     header(sl, "Integración de todos los componentes", "¿Qué prueba demuestra que el proyecto funciona?",
            "Una prueba de aceptación describe un resultado que el usuario puede comprobar. Un test de integración verifica que piezas reales, como el agente y PostgreSQL, colaboran correctamente.")
@@ -168,7 +168,7 @@ def s18_validar(d):
          "S18 (tests automáticos en CI) y S19 (evaluación): la pirámide va de lo más barato y rápido (38 tests con "
          "dobles, sin red) al perfil con modelo, que requiere una clave y tiene coste de inferencia. No se facilitó "
          "una clave de Gemini para este ensayo. "
-         "Los recorridos de aceptación son la evidencia de que los requisitos de la diapositiva 5 se cumplen; se "
+         "Los recorridos de aceptación son la evidencia de que los requisitos de la diapositiva 15 se cumplen; se "
          "guardan en JSON para entregarlos. Separar siempre lo verificado de lo pendiente.",
          vivo="«uv run pytest» (unos 4 s) y, con Docker, «uv run pytest -m db». Terminar con «recorridos --guardar».",
          pregunta="«¿Qué test añadiríais antes de pasar al perfil real?» (Uno marcado llm con presupuesto y un umbral "
@@ -179,7 +179,7 @@ def s18_validar(d):
     return sl
 
 
-def s19_entrega(d):
+def s29_entrega(d):
     sl = d.slide(tag="entrega")
     header(sl, "Entrega del proyecto final", "Qué se entrega y cómo se valora",
            "El temario pide la entrega del proyecto final. El formato, el plazo y la rúbrica están pendientes de "
@@ -234,7 +234,7 @@ def s19_entrega(d):
     return sl
 
 
-def s20_cierre(d):
+def s30_cierre(d):
     sl = d.slide(BG_SECTION, tag="cierre")
     img(sl, "thepower-logo.png", 38, 34, h=30)
     text(sl, 43, 84, 300, 14, "CIERRE", size=10, color=MINT, bold=True)
@@ -266,17 +266,17 @@ def s20_cierre(d):
                                 "presentación.", size=10.5, color=TITLE)
     nota(sl, "19:55", "20:00",
          "dos minutos de recapitulación y tres de preguntas. Leer los seis puntos y pedir a un alumno que recorra en "
-         "voz alta el dibujo de la diapositiva 6 nombrando qué pieza toca cada paso del caso T-100. RESPUESTAS: límite "
+         "voz alta el dibujo de la diapositiva 16 nombrando qué pieza toca cada paso del caso T-100. RESPUESTAS: límite "
          "de herramientas → grafo.py, S20_MAX_HERRAMIENTAS; thread_id ajeno → 404 «Conversación no encontrada»; sin "
          "fuente → informe parcial con la lista «faltan». SI NADIE PREGUNTA: «¿Cómo paso al perfil real?» "
          "(S20_PERFIL=real, clave en una variable, reingestar y volver a medir el umbral) y «¿Puedo cambiar MCP por una "
          "función Python?» (funcionaría, pero no cubre el temario: hace falta una llamada MCP real con descubrimiento). "
          "Al terminar: «docker compose down» (conserva los datos) y cerrar uvicorn. Es la última sesión del grupo L/X. Después de "
-         "esta diapositiva empieza el anexo (21–24): no avanzar salvo que alguien pregunte.",
+         "esta diapositiva empieza el anexo (31–34): no avanzar salvo que alguien pregunte.",
          pregunta="las tres del recuadro «Para comprobar».",
          fuentes="guion de S20 (proyecto-final/docs/guion-clase.md). " + TEMARIO,
          imagenes="logotipo de thePower (recurso original del curso).")
     return sl
 
 
-PART4 = [s16_observar, s17_aws, s18_validar, s19_entrega, s20_cierre]
+PART4 = [s26_observar, s27_aws, s28_validar, s29_entrega, s30_cierre]

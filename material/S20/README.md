@@ -4,7 +4,7 @@
 Profesor: José Antonio Nuevo. Última sesión del programa para el grupo L/X.
 La S20 del grupo M/J (26/11) la imparte Ignacio: este material no la sustituye.
 
-El QR de la diapositiva 3 evalúa **S19 del lunes 30/11** (la sesión anterior del grupo L/X).
+El QR de la diapositiva 13 evalúa **S19 del lunes 30/11** (la sesión anterior del grupo L/X).
 
 ## Recorrido del alumno
 

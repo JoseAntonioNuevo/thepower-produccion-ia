@@ -1,5 +1,6 @@
-"""Diapositivas 1–6: apertura y bloque 1 (el proyecto: piezas y planificación, y arquitectura)."""
+"""Diapositivas 1–16: apertura y bloque 1 (el proyecto: piezas y planificación, y arquitectura)."""
 
+from deck_repaso import REPASO
 from comun import AWS, DOBLE, EVIDENCIA, LAURA, LOGOS, PROYECTO, TEMARIO
 from deck_lib import *  # noqa: F401,F403
 
@@ -102,7 +103,7 @@ def s02_enunciado(d):
     return sl
 
 
-def s03_encuesta(d):
+def s13_encuesta(d):
     sl = d.slide(tag="encuesta")
     header(sl, "Antes de empezar", "Encuesta de S19 y plan de la sesión",
            "Un minuto para valorar la sesión anterior de tu grupo. A continuación recorreremos el proyecto final "
@@ -114,9 +115,9 @@ def s03_encuesta(d):
     text(sl, 55, 382, 226, 14, "Formulario de AI Engineer", size=10, color=MUTED, align="c")
     text(sl, 55, 402, 226, 50, "Valora S19, la sesión del lunes 30/11 (no la de hoy). Escanea el código con la "
                                "cámara del móvil.", size=10, color=TEXT, align="c")
-    filas = [("18:30", "Apertura", "Encargo, encuesta y primera respuesta del agente", 8, MUTED),
-             ("18:38", "1 · Proyecto", "Piezas, requisitos y arquitectura", 7, BLOCK_COLORS[0]),
-             ("18:45", "2 · Agente", "Prompt, configuración, grafo y herramientas", 15, BLOCK_COLORS[1]),
+    filas = [("18:30", "Apertura", "Encargo, repaso visual, encuesta y primera respuesta", 17, MUTED),
+             ("18:47", "1 · Proyecto", "Planificación y arquitectura", 4, BLOCK_COLORS[0]),
+             ("18:51", "2 · Agente", "Prompt, configuración, grafo y herramientas", 9, BLOCK_COLORS[1]),
              ("19:00", "3 · Memoria y API", "PostgreSQL, dueño del hilo y FastAPI", 12, BLOCK_COLORS[2]),
              ("19:12", "4 · MCP y RAG", "Servidor MCP propio, citas y rechazo", 13, BLOCK_COLORS[3]),
              ("19:25", "5 · Deep Research", "Investigación acotada como trabajo", 8, BLOCK_COLORS[4]),
@@ -138,7 +139,7 @@ def s03_encuesta(d):
     takeaway(sl, "Hoy todo corre en el perfil doble: sin modelo, sin claves y sin coste. Lo real es la integración.",
              "Formato")
     footer(sl)
-    nota(sl, "18:33", "18:34",
+    nota(sl, "18:43", "18:44",
          "dar un minuto para escanear. La encuesta evalúa S19, la sesión anterior del grupo L/X (lunes 30/11, "
          "evaluación y testing, impartida por José). Después, presentar la agenda: siete bloques que siguen un turno "
          "del agente desde la petición HTTP hasta la respuesta con fuentes, y terminan en cómo se entrega el proyecto. "
@@ -163,7 +164,7 @@ def _fuente(sl, x, y, w, h, icono, titulo, cuerpo, accent):
     text(sl, x + 56, y + 27, w - 66, h - 32, cuerpo, size=9.5, color=TEXT)
 
 
-def s04_caso(d):
+def s14_caso(d):
     sl = d.slide(tag="caso")
     header(sl, "Caso conductor", "¿De dónde sale cada dato sobre el T-100?",
            "Un técnico quiere saber qué ocurrió, qué exige su empresa y cómo reintentar la petición. Cada pregunta tiene una fuente que podéis comprobar.")
@@ -200,7 +201,7 @@ def s04_caso(d):
             size=9)
     takeaway(sl, "Elegid un dato que cambie, una política interna y una fuente pública que ayude a interpretar el problema.", "En vuestro proyecto")
     footer(sl)
-    nota(sl, "18:34", "18:38",
+    nota(sl, "18:44", "18:47",
          "el resultado primero. Leer la petición del técnico: es el caso que recorreremos toda la clase. Ejecutarla "
          "en vivo antes de explicar nada y decir: «durante una hora vamos a desmontar esta respuesta pieza a pieza». "
          "Señalar las tres fuentes y por qué no se mezclan: el ticket es un dato de negocio con su propio sistema (no "
@@ -213,7 +214,7 @@ def s04_caso(d):
          vivo="con CASO ya definido en la terminal (comandos.md, «Antes de empezar»): «S20_ALMACEN=memoria uv run "
               "python -m agente.cli chat \"$CASO\" --thread apertura». Señalar ticket T-100, la cita "
               "[03-limites-y-cuotas-api § Respuesta ante exceso de cuota] y «He registrado la investigación INV-… "
-              "(estado: pendiente)». Aún no es el modo clase: demo_clase.py se lanza en la diapositiva 6.",
+              "(estado: pendiente)». Aún no es el modo clase: demo_clase.py se lanza en la diapositiva 16.",
          pregunta="«Si la documentación no dijera nada sobre el 429, ¿podría el agente usar la RFC como política?» "
                   "(No: diría que no consta en la documentación.)",
          fuentes="Caso definido en PLAN-S16-S20 (sección 7, «Caso y alcance»). Datos: proyecto-final/datos/tickets.json "
@@ -223,7 +224,7 @@ def s04_caso(d):
     return sl
 
 
-def s05_planificar(d):
+def s15_planificar(d):
     sl = d.slide(tag="planificar")
     header(sl, "Introducción y planificación", "Cómo construir vuestro agente, paso a paso",
            "Elegid una pregunta que necesite datos de negocio y documentación propia. Construid una pieza cada vez y guardad el resultado de su prueba.")
@@ -243,7 +244,7 @@ def s05_planificar(d):
         text(sl, x+12, y+91, 260, 47, prueba, size=10.5, color=TEXT)
     takeaway(sl, "Completad una frase: mi usuario pregunta…, el dato sale de… y la regla está escrita en…", "Vuestro caso")
     footer(sl, block=1)
-    nota(sl, "18:38", "18:42",
+    nota(sl, "18:47", "18:49",
          "Decir: «Mirad primero el resultado de cada casilla. Para un agente de biblioteca, el préstamo se consulta en el sistema y la política de devolución se busca en el reglamento. Con esas dos fuentes ya puedo escribir una pregunta y decidir cómo probar la respuesta». Abrir el diagrama 01 del guion y seguir el turno desde la entrada hasta la base.",
          pregunta="«¿Qué dato cambiaría mañana aunque el reglamento siguiera igual?»",
          fuentes=TEMARIO + " proyecto-final/docs/ejercicio.md y docs/arquitectura.md.",
@@ -251,7 +252,7 @@ def s05_planificar(d):
     return sl
 
 
-def s06_arquitectura(d):
+def s16_arquitectura(d):
     sl = d.slide(tag="arquitectura")
     header(sl, "Arquitectura", "¿Qué hace el agente cuando recibe una pregunta?",
            "Un agente conversacional usa el mensaje y el historial para elegir una acción y responder. En el perfil doble, unas reglas toman esa decisión.")
@@ -297,7 +298,7 @@ def s06_arquitectura(d):
     takeaway(sl, "Seguid una petición desde la CLI o FastAPI hasta la herramienta. Comprobad el resultado con recorridos.",
              "En vuestro proyecto")
     footer(sl, block=1)
-    nota(sl, "18:42", "18:45",
+    nota(sl, "18:49", "18:51",
          "seguir el dibujo de izquierda a derecha con el caso de T-100: el cliente llama a FastAPI con un token; la API "
          "traduce el token a un usuario y comprueba que el hilo es suyo; el grafo decide qué herramientas usar; cada "
          "herramienta habla con su fuente (MCP para tickets, pgvector para la documentación, un trabajo en PostgreSQL "
@@ -311,4 +312,4 @@ def s06_arquitectura(d):
     return sl
 
 
-PART1 = [s01_portada, s02_enunciado, s03_encuesta, s04_caso, s05_planificar, s06_arquitectura]
+PART1 = [s01_portada, s02_enunciado, *REPASO, s13_encuesta, s14_caso, s15_planificar, s16_arquitectura]

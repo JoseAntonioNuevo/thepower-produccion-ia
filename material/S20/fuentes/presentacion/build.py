@@ -13,17 +13,17 @@ from deck_lib import WARNINGS, Deck  # noqa: E402
 DEFAULT = ["deck_part1", "deck_part2", "deck_part3", "deck_part4", "deck_anexo"]
 
 # Diapositiva → pasos de proyecto-final/demo_clase.py que la acompañan (el «EN VIVO»).
-# Las diapositivas del anexo (21–24) no tienen paso: sus comandos ya corren en los pasos 9 y 11.
-MODO_CLASE = {6: [1], 7: [2], 8: [3], 9: [4], 10: [5, 6], 11: [7], 12: [8, 9], 13: [10, 11],
-              14: [12], 15: [12], 16: [13], 18: [14]}
+# Las diapositivas del anexo (31–34) no tienen paso: sus comandos ya corren en los pasos 9 y 11.
+MODO_CLASE = {16: [1], 17: [2], 18: [3], 19: [4], 20: [5, 6], 21: [7], 22: [8, 9], 23: [10, 11],
+              24: [12], 25: [12], 26: [13], 28: [14]}
 
 
 def anotar_modo_clase(prs):
     """Añade el paso del modo clase justo después del horario de la diapositiva."""
     for numero, diapositiva in enumerate(prs.slides, 1):
         marco = diapositiva.notes_slide.notes_text_frame
-        if numero == 3:
-            linea = ("MODO CLASE: en la diapositiva 6 se lanza «uv run python demo_clase.py» y se avanza con Enter; "
+        if numero == 13:
+            linea = ("MODO CLASE: en la diapositiva 16 se lanza «uv run python demo_clase.py» y se avanza con Enter; "
                      "cada franja EN VIVO es un paso. «--solo N» repite un paso.")
         elif numero in MODO_CLASE:
             pasos = MODO_CLASE[numero]

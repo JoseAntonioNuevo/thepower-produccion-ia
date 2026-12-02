@@ -16,22 +16,22 @@ uv run python -m agente.cli ingestar
 CASO="El ticket T-100 sigue abierto. Resume el problema, consulta la política aplicable y prepara una recomendación con fuentes. Si falta información pública, investígala."
 ```
 
-## Diapositiva 4 · El resultado primero
+## Diapositiva 14 · El resultado primero
 
 ```bash
 S20_ALMACEN=memoria uv run python -m agente.cli chat "$CASO" --thread apertura
 # ticket T-100, política con cita [03-limites-y-cuotas-api § …] e investigación INV-… pendiente
-# en memoria: el trabajo desaparece al cerrar. En la 15 se vuelve a registrar con PostgreSQL.
+# en memoria: el trabajo desaparece al cerrar. En la 25 se vuelve a registrar con PostgreSQL.
 ```
 
-## Diapositiva 6 · El proyecto entero, en verde
+## Diapositiva 16 · El proyecto entero, en verde
 
 ```bash
 uv run pytest
 S20_ALMACEN=memoria uv run python -m agente.cli recorridos
 ```
 
-## Diapositivas 8–9 · Grafo y herramientas
+## Diapositivas 18–19 · Grafo y herramientas
 
 ```bash
 uv run python -m agente.cli chat "Hola, ¿qué puedes hacer?" --thread d8
@@ -41,7 +41,7 @@ S20_MAX_HERRAMIENTAS=1 uv run python -m agente.cli chat "Mira el ticket T-100 y 
 # solo se ejecuta la primera herramienta: el límite está en el código
 ```
 
-## Diapositiva 10 · Memoria y propiedad
+## Diapositiva 20 · Memoria y propiedad
 
 ```bash
 uv run python -m agente.cli chat "¿Cómo está el ticket T-200?" --thread clase
@@ -55,7 +55,7 @@ docker exec thepower-s20-postgres psql -U s20 -d s20_agente -c "\dt"
 docker exec thepower-s20-postgres psql -U s20 -d s20_agente -c "select * from conversaciones"
 ```
 
-## Diapositiva 11 · API
+## Diapositiva 21 · API
 
 ```bash
 # terminal B
@@ -78,7 +78,7 @@ curl -s -w " -> %{http_code}\n" -X POST localhost:8020/chat -H "authorization: B
 curl -s localhost:8020/conversaciones/api-1 -H "authorization: Bearer $ANA"
 ```
 
-## Diapositiva 12 · MCP (detalle de la llamada: anexo A1, diapositiva 22)
+## Diapositiva 22 · MCP (detalle de la llamada: anexo A1, diapositiva 32)
 
 ```bash
 uv run python -m agente.cli mcp
@@ -86,7 +86,7 @@ uv run python -m agente.cli chat "¿Cómo está el ticket T-100?" --thread mcp
 uv run python -m agente.cli chat "Consulta el ticket T-999" --thread mcp
 ```
 
-## Diapositiva 13 · RAG (detalle del umbral: anexo A2, diapositiva 23)
+## Diapositiva 23 · RAG (detalle del umbral: anexo A2, diapositiva 33)
 
 ```bash
 uv run python -m agente.cli ingestar      # dos veces: sigue habiendo 20 fragmentos
@@ -96,7 +96,7 @@ docker exec thepower-s20-postgres psql -U s20 -d s20_agente -c \
   "select fragmento_id, seccion from fragmentos order by 1 limit 6"
 ```
 
-## Diapositiva 15 · Investigación como trabajo
+## Diapositiva 25 · Investigación como trabajo
 
 ```bash
 # CASO ya está definido en «Antes de empezar»
@@ -111,7 +111,7 @@ S20_FUENTES=red uv run python -m agente.cli chat "Mira el ticket T-100 e investi
 S20_FUENTES=red uv run python -m agente.cli investigar
 ```
 
-## Diapositiva 16 · Observabilidad
+## Diapositiva 26 · Observabilidad
 
 El paso 13 enseña la línea JSON de uvicorn. Para abrir también una traza, preparar fuera de
 pantalla un `.env` ignorado por Git con las tres variables `LANGFUSE_*` del laboratorio
@@ -123,7 +123,7 @@ S20_LANGFUSE=1 uv run --env-file .env python -m agente.cli chat "$CASO" --thread
 
 # Para enlazar el log y la traza, arrancar esta variante en la terminal B (puerto 8020 libre).
 S20_ALMACEN=postgres S20_LANGFUSE=1 uv run --env-file .env uvicorn agente.api:app --port 8020
-# Terminal A, con la variable ANA que se preparó en el ejemplo de la diapositiva 11.
+# Terminal A, con la variable ANA que se preparó en el ejemplo de la diapositiva 21.
 HILO_API="lf-api-$(date +%Y%m%d-%H%M%S)"
 curl -s localhost:8020/chat -H "authorization: Bearer $ANA" \
   -H 'content-type: application/json' \
@@ -135,7 +135,7 @@ seleccionar `inicio` → **Preview** para ver la entrada y la salida de ese nodo
 la proyección antes de abrir **Metadata** en `turno-agente` y comparar el `request_id`
 con la línea JSON de uvicorn. La vista completa incluye la clave pública del proyecto.
 Volver a **Preview** antes de compartir pantalla. En
-el perfil doble no hay tokens ni coste de modelo. Si falla la red, usar la captura de la 16.
+el perfil doble no hay tokens ni coste de modelo. Si falla la red, usar la captura de la 26.
 
 ### Repetir el T-100 desde Swagger hasta Langfuse
 
@@ -161,14 +161,14 @@ uv run --env-file .env python -c 'from agente.config import cargar_config; t=nex
 5. En tu proyecto Langfuse, abre **Sessions → tu hilo → Open trace**. En **Tree → inicio → Preview** se ve la petición. Señala en orden `consultar_ticket`, `buscar_documentacion` e `investigar`. La vista completa de metadatos se consulta en privado.
 6. Si no tienes un ejecutor activo, en otra terminal ejecuta `S20_ALMACEN=postgres S20_PERFIL=doble uv run --env-file .env python -m agente.cli investigar`. Consulta **GET /investigaciones/{trabajo_id}** con el identificador de la respuesta. En este caso el informe debe contener política interna y fuentes públicas. Si falta evidencia de cualquiera de esos orígenes, el informe nuevo queda parcial y detalla la carencia.
 
-## Diapositiva 17 · Contenedor
+## Diapositiva 27 · Contenedor
 
 ```bash
 docker build -t thepower-s20-agente:local .
 docker run --rm -p 8021:8020 thepower-s20-agente:local      # otra terminal: curl localhost:8021/health
 ```
 
-## Diapositiva 18 · Validación
+## Diapositiva 28 · Validación
 
 ```bash
 uv run pytest                 # 38 tests sin coste

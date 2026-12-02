@@ -1,4 +1,4 @@
-"""Diapositivas 7–11: bloque 2 (agente: prompt, grafo y herramientas) y bloque 3 (memoria y API)."""
+"""Diapositivas 17–21: bloque 2 (agente: prompt, grafo y herramientas) y bloque 3 (memoria y API)."""
 
 from comun import DOBLE, EVIDENCIA, LAURA, LOGOS, TEMARIO
 from deck_lib import *  # noqa: F401,F403
@@ -8,7 +8,7 @@ DOCS_LANGGRAPH = ("Documentación oficial de LangGraph, «Persistence» y «Memo
                   "uso, InMemorySaver se pierde al reiniciar.")
 
 
-def s07_prompt(d):
+def s17_prompt(d):
     sl = d.slide(tag="prompt")
     header(sl, "Prompts y configuración del agente", "¿Qué instrucciones y límites necesita vuestro agente?",
            "Un prompt de sistema describe el papel del asistente y cómo debe responder. La configuración selecciona el perfil, la memoria y el número de llamadas permitidas.")
@@ -42,8 +42,8 @@ def s07_prompt(d):
     en_vivo(sl, 43, 436, 874, "abrir agente/config.py y agente/prompts.py   ·   \"prompt_version\": \"v1\" en cada respuesta")
     takeaway(sl, "Cread un prompt v2 para vuestro caso. Comprobad prompt_version en la respuesta y ajustad las reglas si usáis el doble.", "En vuestro proyecto")
     footer(sl, block=2)
-    nota(sl, "18:45", "18:49",
-         "BLOQUE 2 de 7 · Agente (18:45–19:00). Temario: «prompts y configuración del agente». El prompt de sistema "
+    nota(sl, "18:51", "18:53",
+         "BLOQUE 2 de 7 · Agente (18:51–19:00). Temario: «prompts y configuración del agente». El prompt de sistema "
          "tiene versión y se trata como código: se revisa y se compara (la versión viaja en cada respuesta y en cada "
          "traza). Sus reglas recogen lo visto en S2 (system prompt, seguridad) y en S10–S11 (citar o rechazar). La "
          "configuración llega por variables S20_: el mismo código corre en el aula sin claves y en AWS con un modelo. "
@@ -57,7 +57,7 @@ def s07_prompt(d):
     return sl
 
 
-def s08_grafo(d):
+def s18_grafo(d):
     sl = d.slide(tag="grafo")
     header(sl, "Construcción del grafo", "¿Cómo decide el grafo qué ejecutar después?",
            "Un nodo ejecuta una función sobre el estado. Una arista indica qué nodo viene después. Una arista condicional elige el camino según el resultado.")
@@ -103,13 +103,13 @@ def s08_grafo(d):
     takeaway(sl, "En grafo.py, conectad inicio, agente y herramientas. Probad un saludo y una consulta de ticket y comparad ruta.",
              "En vuestro proyecto")
     footer(sl, block=2)
-    nota(sl, "18:49", "18:54",
+    nota(sl, "18:53", "18:56",
          "temario: «construcción del grafo». Es el grafo de S5, simplificado: tres nodos. «inicio» reinicia lo que "
          "describe el turno (contadores, ruta, fuentes), no los mensajes. «agente» llama al cerebro con el prompt y el "
          "historial; si la respuesta trae peticiones de herramientas, la arista condicional va a «herramientas», que "
          "vuelve a «agente»; si no, termina. El campo «ruta» de cada respuesta es el recorrido: permite explicar un "
          "turno sin volver a ejecutarlo. La salida de la derecha es real (perfil doble).",
-         vivo="Abrir agente/grafo.py. Señalar las líneas 113–116 para registrar los nodos y 117–118 para las dos primeras flechas. En la 119 volver a 110–111 para leer la decisión. En 120–121 señalar la vuelta al agente y la compilación con memoria. Comparar después las dos rutas del paso 3.",
+         vivo="Abrir agente/grafo.py. Señalar las líneas 113–116 para registrar los nodos y 117–118 para las dos primeras flechas. En la 129 volver a 110–111 para leer la decisión. En 120–121 señalar la vuelta al agente y la compilación con memoria. Comparar después las dos rutas del paso 3.",
          pregunta="«¿Qué evita un bucle infinito agente ⇄ herramientas?» (El límite de llamadas por turno y "
                   "recursion_limit en la configuración del turno.)",
          fuentes="proyecto-final/agente/grafo.py. " + DOCS_LANGGRAPH + " " + EVIDENCIA,
@@ -118,7 +118,7 @@ def s08_grafo(d):
     return sl
 
 
-def s09_herramientas(d):
+def s19_herramientas(d):
     sl = d.slide(tag="herramientas")
     header(sl, "Módulos y herramientas", "¿Qué puede hacer una herramienta y quién la autoriza?",
            "Una herramienta es una función que el agente puede solicitar por nombre. El código valida sus argumentos, comprueba el límite y devuelve un resultado al grafo.")
@@ -153,7 +153,7 @@ def s09_herramientas(d):
     takeaway(sl, "Pedid dos acciones con un presupuesto de una llamada. Señalad qué fuente se ha podido consultar.",
              "En vuestro proyecto")
     footer(sl, block=2)
-    nota(sl, "18:54", "19:00",
+    nota(sl, "18:56", "19:00",
          "temario: «módulos y herramientas». El modelo no ejecuta código: devuelve un mensaje con tool_calls (nombre y "
          "argumentos). El nodo herramientas consume el intento antes de ejecutar (un argumento inválido también "
          "cuenta), comprueba que el nombre está en el catálogo, y la validación Pydantic rechaza argumentos que no "
@@ -171,7 +171,7 @@ def s09_herramientas(d):
     return sl
 
 
-def s10_memoria(d):
+def s20_memoria(d):
     """Memoria en PostgreSQL y dueño del hilo en una sola diapositiva (antes 10 y 11)."""
     sl = d.slide(tag="memoria")
     header(sl, "Integración con PostgreSQL · identidad", "¿Cómo recuerda el agente una conversación?",
@@ -235,7 +235,7 @@ def s10_memoria(d):
          "complica permisos, copias y limpieza.",
          vivo="con S20_ALMACEN=postgres: los dos chats del hilo «clase» en dos comandos distintos (dos procesos) y, "
               "después, el mismo hilo con «--usuario luis» → «Esa conversación pertenece a otro usuario.». Si sobra "
-              "tiempo: «docker exec thepower-s20-postgres psql -U s20 -d s20_agente -c '\\dt'».",
+              "tiempo: «docker exec thepower-s20-postgres psql -U s20 -d s30_agente -c '\\dt'».",
          pregunta="«Si conozco el thread_id de otra persona, ¿puedo leer su conversación?» (No: 404.) Si da tiempo: "
                   "«¿Qué pasaría con la memoria si la API corriera en dos contenedores con InMemorySaver?»",
          fuentes="proyecto-final/agente/almacen.py (asegurar_conversacion), servicios.py, api.py y esquema.sql; "
@@ -247,7 +247,7 @@ def s10_memoria(d):
     return sl
 
 
-def s11_api(d):
+def s21_api(d):
     sl = d.slide(tag="api")
     header(sl, "Exposición vía FastAPI", "¿Cómo se usa el agente desde otra aplicación?",
            "FastAPI publica operaciones HTTP. Cada endpoint combina un método y una ruta. Swagger permite enviar una petición y ver el código de estado y el cuerpo de la respuesta.")
@@ -298,4 +298,4 @@ def s11_api(d):
     return sl
 
 
-PART2 = [s07_prompt, s08_grafo, s09_herramientas, s10_memoria, s11_api]
+PART2 = [s17_prompt, s18_grafo, s19_herramientas, s20_memoria, s21_api]
