@@ -15,9 +15,8 @@ LOGO_MCP = "Logotipo de Model Context Protocol (repositorio modelcontextprotocol
 
 def s11_mcp(d):
     sl = d.slide(tag="mcp")
-    header(sl, "Integración con MCP", "Un servidor MCP propio para el sistema de tickets",
-           "El agente no abre tickets.json: se lo pide a un servidor que habla Model Context Protocol. El servidor "
-           "publica qué ofrece y con qué contrato; el agente lo descubre y lo usa.")
+    header(sl, "Integración con MCP", "MCP: ¿cómo consulta el agente un ticket?",
+           "Model Context Protocol (MCP) es un protocolo para descubrir y usar herramientas y recursos de otro proceso. Aquí el cliente pide T-100 al servidor que conoce el sistema de tickets.")
     nodo(sl, 43, 140, 220, 64, "langgraph-icon.png", "Agente · cliente MCP", "mcp_cliente.py", icon_s=32)
     line(sl, 265, 164, 455, 164, color=MINT, head="both")
     text(sl, 270, 144, 180, 14, "JSON-RPC por stdio", size=9, color=MINT, bold=True, align="c")
@@ -27,30 +26,21 @@ def s11_mcp(d):
          fill=TAKE_BG, line=MINT)
     line(sl, 699, 172, 727, 172, color=MINT)
     nodo(sl, 729, 140, 188, 64, "g-data-table.png", "tickets.json", "solo lectura · ficticio", icon_s=28)
-    tarjetas = [("Herramienta · la invoca el modelo", "consultar_ticket(ticket_id)",
-                 "El servidor valida el argumento con el patrón ^T-\\d{3}$ y devuelve una respuesta estructurada "
-                 "con ok. Un ticket que no existe devuelve ok: false, no un error.", MINT),
-                ("Recurso · lo lee la aplicación", "tickets://abiertos",
-                 "Lista de tickets sin resolver (T-100 y T-200). Es contexto que la aplicación puede leer; no es una "
-                 "acción que el modelo dispare.", BLUE)]
-    for i, (lab, firma, cuerpo, acc) in enumerate(tarjetas):
-        x = 43 + i * 444
-        y0 = panel(sl, x, 216, 430, 116, lab, accent=acc)
-        text(sl, x + 12, y0, 406, 16, firma, size=11, font=MONO, color=MINT_L, bold=True)
-        text(sl, x + 12, y0 + 22, 406, 50, cuerpo, size=10, color=TEXT)
-    codigo(sl, 43, 342, 874, 84,
-           ['servidor = MCPServer("tickets-aethercloud", instructions="Consulta de tickets ficticios. Solo lectura.")',
-            '@servidor.tool()',
-            'def consultar_ticket(ticket_id: Annotated[str, Field(pattern=r"^T-\\d{3}$")]) -> dict: ...',
-            '@servidor.resource("tickets://abiertos")'], None, size=9.5, pitch=16)
+    y = panel(sl, 43, 217, 430, 200, "1 · Publicad la capacidad")
+    text(sl, 57, y+5, 396, 24, "¿Cómo está el T-100?", size=17, color=TITLE, bold=True)
+    text(sl, 57, y+42, 396, 45, "En servidor_mcp/tickets.py, definid una herramienta que reciba el ID, consulte el registro y devuelva su estado.", size=13, color=TEXT)
+    text(sl, 57, y+100, 396, 54, "Herramienta: consultar_ticket(ticket_id)\nRecurso de lectura: tickets://abiertos", size=11.5, font=MONO, color=MINT_L)
+    y = panel(sl, 487, 217, 430, 200, "2 · Descubridla y probadla")
+    text(sl, 501, y+5, 396, 24, "¿Qué devuelve el servidor?", size=17, color=TITLE, bold=True)
+    text(sl, 501, y+42, 396, 46, "El cliente descubre el nombre y los argumentos. El grafo pide consultar_ticket y el servidor valida el identificador.", size=13, color=TEXT)
+    text(sl, 501, y+100, 396, 54, "T-100 → abierto · fuente ticket:T-100\nT-999 → no_encontrado", size=11.5, font=MONO, color=MINT_L)
     en_vivo(sl, 43, 436, 874, "cli mcp   ·   chat \"¿Cómo está el ticket T-100?\"   ·   chat \"Consulta el ticket T-999\"   →   «…no existe en el sistema»",
             size=9)
-    takeaway(sl, "MCP separa quién ofrece una capacidad de quién la usa: el servidor publica el contrato y el agente lo "
-                 "descubre.", "Idea guía")
+    takeaway(sl, "Adaptad consultar_ticket a vuestro dato. Probad un ID válido, uno inexistente y uno que incumpla el formato.", "En vuestro proyecto")
     footer(sl, block=4)
     nota(sl, "19:12", "19:19",
          "BLOQUE 4 de 7 · MCP y RAG (19:12–19:25). Temario: «integración con mcps». Repasar las dos primitivas de S15 "
-         "que usamos: una herramienta (la invoca el modelo, con argumentos validados por el servidor) y un recurso "
+         "que usamos: una herramienta (el agente la solicita y el servidor valida sus argumentos) y un recurso "
          "(contexto que lee la aplicación). El transporte es stdio: el agente arranca el servidor como subproceso y "
          "hablan JSON-RPC por la entrada y salida estándar; por eso el servidor no puede usar print(). Ventaja frente "
          "a leer el JSON directamente: el sistema de tickets tiene su propio contrato y podría ser de otro equipo, "
@@ -68,9 +58,8 @@ def s11_mcp(d):
 
 def s12_ingesta(d):
     sl = d.slide(tag="ingesta")
-    header(sl, "Deep Research + RAG · recuperación propia", "De documento a fragmento con cita, o «no consta»",
-           "La ingesta convierte cada sección de la documentación en un fragmento con identificador, título y sección: "
-           "lo necesario para citarlo. Reingestar borra e inserta en una transacción, así que nunca duplica.")
+    header(sl, "Deep Research + RAG · recuperación propia", "RAG: ¿cómo sabe el agente qué política citar?",
+           "RAG (Retrieval-Augmented Generation) recupera fragmentos de documentos propios para fundamentar una respuesta. En el T-100, la cuota sale de la sección del manual que el agente cita.")
     pasos = [("g-document.png", "10 documentos", "Markdown ficticios"),
              ("g-source-code.png", "Secciones «##»", "un trozo por sección"),
              ("g-data-table.png", "20 fragmentos", "id, título y sección"),
@@ -81,28 +70,21 @@ def s12_ingesta(d):
         nodo(sl, x, 140, 160, 58, ic, t, s, icon_s=28)
         if i < len(pasos) - 1:
             line(sl, x + 162, 169, x + 176, 169, color=MINT)
-    filas = ['fragmento_id  03-limites-y-cuotas-api#1',
-             'titulo        Límites de tráfico y cuotas de API',
-             'seccion       Cuotas por plan de suscripción',
-             'contenido     La pasarela aplica control de tasa',
-             '              … Plan Estándar: hasta 120',
-             '              peticiones por minuto y 10',
-             '              concurrentes …',
-             'modelo        doble-hash-768',
-             'embedding     vector(768)']
-    codigo(sl, 43, 212, 430, 214, filas, "Un fragmento · tabla fragmentos", size=9.5, pitch=19)
-    y0 = panel(sl, 487, 212, 430, 214, "Reglas de la ingesta")
+    y = panel(sl, 43, 212, 430, 214, "La pregunta del técnico")
+    text(sl, 57, y+5, 398, 44, "¿Cuántas peticiones admite el plan Estándar?", size=17, color=TITLE, bold=True)
+    text(sl, 57, y+64, 398, 38, "120 por minuto", size=25, color=MINT_L, bold=True)
+    text(sl, 57, y+108, 398, 62, "La respuesta se puede contrastar en el documento 03-limites-y-cuotas-api, sección «Cuotas por plan de suscripción».", size=13, color=TEXT)
+    y0 = panel(sl, 487, 212, 430, 214, "Cómo se construye la consulta con RAG")
     bullets(sl, 499, y0, 406, 176,
-            ["Mismo modelo al indexar y al consultar: la búsqueda filtra por modelo y otro modelo no encuentra nada.",
-             "Se vectoriza título + sección + contenido: el título da contexto al trozo.",
-             "Un fragmento por sección: la cita apunta a un sitio que el técnico puede abrir.",
-             "Umbral de evidencia (0,20 en el doble): si el mejor fragmento no lo supera, «no consta» (anexo A2).",
-             "Perfil doble: el «embedding» es una bolsa de palabras; solo acierta si comparten palabras."],
-            size=10.5, space=6)
+            ["1. Dividid el manual en secciones. Guardad el texto con su título y el identificador del documento.",
+             "2. Un embedding representa el texto con números. pgvector guarda esos vectores en PostgreSQL.",
+             "3. Convertid la pregunta en un vector con el mismo método y buscad las secciones más parecidas.",
+             "4. Si hay evidencia, citad documento y sección. Por debajo del umbral, responded «no consta»."],
+            size=11.5, space=7)
     en_vivo(sl, 43, 436, 874, "ingestar ×2 → 20 fragmentos   ·   chat \"¿…límite del plan Estándar?\" → cita   ·   chat \"¿…teletrabajo…?\" → «No consta»",
             size=9)
-    takeaway(sl, "Sin título y sección no hay cita; sin evidencia suficiente, la respuesta correcta es «no consta».",
-             "Idea guía")
+    takeaway(sl, "Añadid un documento, ingeridlo y probad dos preguntas. Una debe citar su sección y la otra debe devolver «no consta».",
+             "En vuestro proyecto")
     footer(sl, block=4)
     nota(sl, "19:19", "19:25",
          "temario: «Deep-research + RAG… combinadas con recuperación de información propia». Esta es la parte de "
@@ -128,9 +110,8 @@ def s12_ingesta(d):
 
 def s13_research(d):
     sl = d.slide(tag="research")
-    header(sl, "Deep Research + RAG", "Investigar de forma autónoma, pero con límites",
-           "La investigación planifica, busca, lee y extrae evidencia de fuentes públicas; la política interna sigue "
-           "saliendo del RAG. El informe mantiene separados los dos orígenes y dice qué falta.")
+    header(sl, "Deep Research + RAG", "Deep Research: ¿qué investigamos fuera del ticket?",
+           "Una investigación divide el tema en consultas, lee fuentes permitidas y reúne evidencias en un informe. Para el T-100 contrasta las reglas de HTTP con la política interna.")
     pasos = [("planificar", "divide el tema en consultas"), ("buscar", "solo en la lista blanca"),
              ("leer", "copia de aula o red"), ("extraer", "párrafos que responden"),
              ("verificar", "¿falta evidencia?"), ("informe", "completo o parcial")]
@@ -166,7 +147,7 @@ def s13_research(d):
     text(sl, 379, y0 + 158, 520, 32, "estado: completo · faltan: [] · 2 fuentes · 520.105 bytes · 0,62 s · "
                                      "0 llamadas al modelo", size=9, font=MONO, color=MINT_L, bold=True, anchor="m")
     en_vivo(sl, 43, 436, 874, "S20_FUENTES=red uv run python -m agente.cli investigar   →   lee rfc-editor.org (solo la lista blanca)")
-    takeaway(sl, "Un informe parcial que dice qué falta es mejor que uno completo inventado.", "Idea guía")
+    takeaway(sl, "Añadid dos fuentes públicas permitidas. Revisad la cita interna y los extractos públicos antes de dar el informe por completo.", "En vuestro proyecto")
     footer(sl, block=5)
     nota(sl, "19:25", "19:29",
          "BLOQUE 5 de 7 · Deep Research (19:25–19:33). Temario: «Extensión del agente con capacidades de investigación "
@@ -191,9 +172,8 @@ def s13_research(d):
 
 def s14_trabajo(d):
     sl = d.slide(tag="trabajo")
-    header(sl, "Deep Research + RAG", "La investigación es un trabajo con estado",
-           "Investigar puede tardar más que una petición HTTP. El agente solo registra el trabajo; un ejecutor aparte lo "
-           "termina y guarda el informe; volver a preguntar lee ese mismo trabajo.")
+    header(sl, "Deep Research + RAG", "¿Quién termina la investigación pendiente?",
+           "Un ejecutor recoge trabajos de una cola en PostgreSQL y guarda sus resultados. El chat devuelve el identificador de inmediato para que el usuario pueda consultar el informe después.")
     chip(sl, 43, 156, 112, 30, "pendiente", fill=CARD2, color=TITLE, size=10, font=MONO, radius=5, line=BORDER)
     line(sl, 157, 171, 189, 171, color=BLOCK_COLORS[4])
     chip(sl, 191, 156, 112, 30, "en_curso", fill=CARD2, color=TITLE, size=10, font=MONO, radius=5, line=BORDER)
@@ -220,7 +200,7 @@ def s14_trabajo(d):
           colors={1: MINT_L})
     en_vivo(sl, 43, 436, 874, "CASO=\"El ticket T-100 sigue abierto…\"  ·  chat  ·  investigar  ·  chat  ·  investigar --ver INV-…",
             size=9)
-    takeaway(sl, "Consultar el estado solo lee: repetir la petición nunca paga dos veces el mismo trabajo.", "Idea guía")
+    takeaway(sl, "Guardad el INV del primer turno. Ejecutad investigar y repetid la petición: debéis recuperar ese mismo INV.", "En vuestro proyecto")
     footer(sl, block=5)
     nota(sl, "19:29", "19:33",
          "por qué un trabajo y no una llamada dentro de la petición: una investigación real puede durar más que el "

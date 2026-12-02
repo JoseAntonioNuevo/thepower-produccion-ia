@@ -10,9 +10,8 @@ DOCS_LANGGRAPH = ("Documentación oficial de LangGraph, «Persistence» y «Memo
 
 def s06_prompt(d):
     sl = d.slide(tag="prompt")
-    header(sl, "Prompts y configuración del agente", "Prompt con versión y configuración por entorno",
-           "El prompt explica al modelo su papel y sus reglas; la configuración decide con qué modelo, qué base y qué "
-           "límites se ejecuta. Ninguno de los dos va escrito dentro de la lógica.")
+    header(sl, "Prompts y configuración del agente", "¿Qué instrucciones y límites necesita vuestro agente?",
+           "Un prompt de sistema describe el papel del asistente y cómo debe responder. La configuración selecciona el perfil, la memoria y el número de llamadas permitidas.")
     lineas = ['SISTEMA = {"v1": """Eres el asistente de soporte',
               'de AetherCloud, una plataforma cloud ficticia.',
               '',
@@ -41,7 +40,7 @@ def s06_prompt(d):
               "código: lista blanca de herramientas, límite de llamadas y dueño de cada conversación (diapositivas "
               "8 y 9; tabla completa en el anexo A3).", accent=CORAL, size=10.5)
     en_vivo(sl, 43, 436, 874, "abrir agente/config.py y agente/prompts.py   ·   \"prompt_version\": \"v1\" en cada respuesta")
-    takeaway(sl, "Cambiar de modelo, de base o de límite es cambiar una variable, no el código.", "Idea guía")
+    takeaway(sl, "Cread un prompt v2 para vuestro caso. Comprobad prompt_version en la respuesta y ajustad las reglas si usáis el doble.", "En vuestro proyecto")
     footer(sl, block=2)
     nota(sl, "18:45", "18:49",
          "BLOQUE 2 de 7 · Agente (18:45–19:00). Temario: «prompts y configuración del agente». El prompt de sistema "
@@ -60,9 +59,8 @@ def s06_prompt(d):
 
 def s07_grafo(d):
     sl = d.slide(tag="grafo")
-    header(sl, "Construcción del grafo", "Estado, nodos, aristas y un bucle con salida",
-           "LangGraph modela el agente como una máquina de estados: el estado es lo que se recuerda, los nodos lo que se "
-           "hace y las aristas quién va después. El bucle agente ⇄ herramientas termina cuando el agente responde.")
+    header(sl, "Construcción del grafo", "¿Cómo decide el grafo qué ejecutar después?",
+           "Un nodo ejecuta una función sobre el estado. Una arista indica qué nodo viene después. Una arista condicional elige el camino según el resultado.")
     box(sl, 43, 134, 430, 222, fill=CARD, line=BORDER)
     chip(sl, 60, 150, 70, 24, "START", fill=MINT_L, color=DARK, size=9, radius=4)
     line(sl, 132, 162, 158, 162, color=MINT)
@@ -102,8 +100,8 @@ def s07_grafo(d):
                                     '           "herramientas", "agente"]'],
            "Salida real · dos turnos", size=9.5)
     en_vivo(sl, 43, 436, 874, "uv run python -m agente.cli chat \"Hola, ¿qué puedes hacer?\"   →   ruta sin herramientas")
-    takeaway(sl, "messages es la memoria y crece; el resto del estado se reinicia en el nodo inicio de cada turno.",
-             "Idea guía")
+    takeaway(sl, "En grafo.py, conectad inicio, agente y herramientas. Probad un saludo y una consulta de ticket y comparad ruta.",
+             "En vuestro proyecto")
     footer(sl, block=2)
     nota(sl, "18:49", "18:54",
          "temario: «construcción del grafo». Es el grafo de S5, simplificado: tres nodos. «inicio» reinicia lo que "
@@ -111,8 +109,7 @@ def s07_grafo(d):
          "historial; si la respuesta trae peticiones de herramientas, la arista condicional va a «herramientas», que "
          "vuelve a «agente»; si no, termina. El campo «ruta» de cada respuesta es el recorrido: permite explicar un "
          "turno sin volver a ejecutarlo. La salida de la derecha es real (perfil doble).",
-         vivo="abrir agente/grafo.py (función construir_grafo y la clase Estado) y ejecutar el chat de la franja. "
-              "Después, el de T-200 para ver la ruta con herramientas.",
+         vivo="Abrir agente/grafo.py. Señalar las líneas 113–116 para registrar los nodos y 117–118 para las dos primeras flechas. En la 119 volver a 110–111 para leer la decisión. En 120–121 señalar la vuelta al agente y la compilación con memoria. Comparar después las dos rutas del paso 3.",
          pregunta="«¿Qué evita un bucle infinito agente ⇄ herramientas?» (El límite de llamadas por turno y "
                   "recursion_limit en la configuración del turno.)",
          fuentes="proyecto-final/agente/grafo.py. " + DOCS_LANGGRAPH + " " + EVIDENCIA,
@@ -123,9 +120,8 @@ def s07_grafo(d):
 
 def s08_herramientas(d):
     sl = d.slide(tag="herramientas")
-    header(sl, "Módulos y herramientas", "El modelo propone; el código decide si se ejecuta",
-           "Una herramienta es un contrato: nombre, descripción que lee el modelo, argumentos validados y una salida "
-           "JSON que siempre dice ok. El modelo solo pide; el nodo herramientas comprueba antes de ejecutar.")
+    header(sl, "Módulos y herramientas", "¿Qué puede hacer una herramienta y quién la autoriza?",
+           "Una herramienta es una función que el agente puede solicitar por nombre. El código valida sus argumentos, comprueba el límite y devuelve un resultado al grafo.")
     y0 = panel(sl, 43, 134, 430, 84, "1 · El cerebro devuelve una petición")
     code_block(sl, 55, y0, 406, ['{"name": "consultar_ticket",', ' "args": {"ticket_id": "T-100"}}'], size=10,
                color=MINT_L)
@@ -154,8 +150,8 @@ def s08_herramientas(d):
         text(sl, 499, y + 50, 406, 36, salida, size=9, font=MONO, color=TEXT, bold=True, lsp=Pt(14))
     en_vivo(sl, 43, 436, 874, "S20_MAX_HERRAMIENTAS=1 … chat \"Mira el ticket T-100 y consulta la política aplicable\"  →  solo una",
             size=9)
-    takeaway(sl, "Una herramienta inventada o una llamada de más no ejecutan nada: devuelven un error controlado.",
-             "Idea guía")
+    takeaway(sl, "Pedid dos acciones con un presupuesto de una llamada. Señalad qué fuente se ha podido consultar.",
+             "En vuestro proyecto")
     footer(sl, block=2)
     nota(sl, "18:54", "19:00",
          "temario: «módulos y herramientas». El modelo no ejecuta código: devuelve un mensaje con tool_calls (nombre y "
@@ -178,9 +174,8 @@ def s08_herramientas(d):
 def s09_memoria(d):
     """Memoria en PostgreSQL y dueño del hilo en una sola diapositiva (antes 10 y 11)."""
     sl = d.slide(tag="memoria")
-    header(sl, "Integración con PostgreSQL · identidad", "La memoria vive en la base de datos y cada hilo tiene dueño",
-           "El checkpointer guarda el estado de cada hilo en PostgreSQL: otro proceso retoma la conversación. Pero "
-           "thread_id dice qué conversación es, no quién puede leerla: el dueño se comprueba antes de cargar la memoria.")
+    header(sl, "Integración con PostgreSQL · identidad", "¿Cómo recuerda el agente una conversación?",
+           "Un checkpoint guarda el estado del grafo. PostgreSQL permite recuperarlo en otro proceso con el mismo thread_id. La aplicación comprueba primero a quién pertenece el hilo.")
     y0 = panel(sl, 43, 134, 250, 78, "Proceso A · turno 1")
     text(sl, 55, y0, 226, 40, 'chat "¿Cómo está el ticket T-200?"\n--thread clase', size=9, font=MONO, color=MINT_L,
          bold=True)
@@ -222,8 +217,8 @@ def s09_memoria(d):
               "información.", accent=VIOLET, size=10)
     en_vivo(sl, 43, 436, 874, "chat \"¿Cómo está el ticket T-200?\" --thread clase  ·  otro proceso: \"¿Qué ticket estábamos "
                               "viendo?\"  ·  --usuario luis → rechazado", size=8.5)
-    takeaway(sl, "PostgresSaver sobrevive al reinicio. Identificar no es autorizar: el dueño se comprueba en cada turno.",
-             "Idea guía")
+    takeaway(sl, "Abrid un hilo como Ana, reiniciad el proceso y preguntad por el ticket anterior. Intentad leerlo como Luis.",
+             "En vuestro proyecto")
     footer(sl, block=3)
     nota(sl, "19:00", "19:07",
          "BLOQUE 3 de 7 · Memoria y API (19:00–19:12). Temario: «integración con postgrsql». Dos ideas en una "
@@ -254,9 +249,8 @@ def s09_memoria(d):
 
 def s10_api(d):
     sl = d.slide(tag="api")
-    header(sl, "Exposición vía FastAPI", "Cuatro rutas, un contrato y una salud que no llama al modelo",
-           "La API valida la entrada antes de tocar el agente, traduce el token a un usuario y devuelve, además de la "
-           "respuesta, lo necesario para explicarla: ruta, herramientas, fuentes y request_id.")
+    header(sl, "Exposición vía FastAPI", "¿Cómo se usa el agente desde otra aplicación?",
+           "FastAPI publica operaciones HTTP. Cada endpoint combina un método y una ruta. Swagger permite enviar una petición y ver el código de estado y el cuerpo de la respuesta.")
     filas = [["Ruta", "Qué hace", "Sin permiso"],
              ["GET /health", "Proceso vivo, versión y perfil. No llama al modelo.", "—"],
              ["POST /chat", "Un turno de conversación.", "401"],
@@ -286,8 +280,8 @@ def s10_api(d):
               " \"perfil\": \"doble\", \"duracion_ms\": 16}"]
     codigo(sl, 487, 134, 430, 292, lineas, "curl /chat · salida real, recortada", size=9.5, pitch=19)
     en_vivo(sl, 43, 436, 874, "uv run uvicorn agente.api:app --port 8020   ·   http://127.0.0.1:8020/docs   ·   curl /health")
-    takeaway(sl, "/health dice que el proceso vive; que el agente funciona lo dicen los recorridos de aceptación.",
-             "Idea guía")
+    takeaway(sl, "En Swagger, comprobad /health y enviad un POST /chat como Ana. Guardad el request_id del turno.",
+             "En vuestro proyecto")
     footer(sl, block=3)
     nota(sl, "19:07", "19:12",
          "temario: «exposición vía FastAPI». Mismo enfoque que S16: una ruta de salud que no depende del proveedor del "
