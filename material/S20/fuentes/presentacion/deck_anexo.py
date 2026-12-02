@@ -1,4 +1,4 @@
-"""Anexo (diapositivas 20–23): no se presenta en la clase; se abre solo si alguien pregunta.
+"""Anexo (diapositivas 21–24): no se presenta en la clase; se abre solo si alguien pregunta.
 
 Son las tres diapositivas de detalle que se quitaron del recorrido para dejar margen de tiempo:
 la llamada MCP paso a paso, el umbral de evidencia y la tabla de límites.

@@ -11,15 +11,15 @@ La clase se da entera en el **perfil doble** (sin modelo ni coste de inferencia)
 principio y recordarlo cuando aparezca el rótulo `[perfil doble · reglas, sin modelo]`: lo que
 se enseña es la arquitectura y la integración, no la calidad de un modelo.
 
-## Estructura: 19 diapositivas y un anexo
+## Estructura: 20 diapositivas y un anexo
 
-La presentación tiene **19 diapositivas de recorrido** y un **anexo de 4** (20–23) que solo se abre
-si alguien pregunta. Respecto a la versión anterior de 24:
+La presentación tiene **20 diapositivas de recorrido** y un **anexo de 4** (21–24) que solo se abre
+si alguien pregunta. La diapositiva 18 presenta el enunciado antes de explicar la entrega.
 
 - **Fusionadas:** piezas del temario y planificación (ahora la 4), y memoria en PostgreSQL con dueño
   del hilo (ahora la 9).
-- **Al anexo:** la llamada MCP paso a paso (A1, 21), el umbral de evidencia (A2, 22) y la tabla de
-  límites (A3, 23). Su idea principal se dice en la diapositiva que amplían, y el modo clase sigue
+- **Al anexo:** la llamada MCP paso a paso (A1, 22), el umbral de evidencia (A2, 23) y la tabla de
+  límites (A3, 24). Su idea principal se dice en la diapositiva que amplían, y el modo clase sigue
   ejecutando sus comandos (pasos 9 y 11).
 - **El resultado primero:** en la diapositiva 3 se ejecuta la petición completa del técnico. El
   resto de la clase desmonta esa respuesta pieza a pieza.
@@ -92,9 +92,9 @@ prefiere teclearlos.
 | 19:33 | 15 | 6 · Observar y desplegar | Seguir un turno: `request_id`, ruta, traza | Paso 13 · línea JSON y captura. Opcional: `S20_LANGFUSE=1 uv run --env-file .env …` y **Sessions → Open trace → Tree** |
 | 19:37 | 16 | 6 · Observar y desplegar | Lo mismo en AWS: qué cambia y qué no | Abrir `infra/plantilla.json` y la evidencia del ensayo. En vivo, contenedor local |
 | 19:42 | 17 | 7 · Entrega y cierre | Recorridos de aceptación y pirámide de tests | Paso 14 · `uv run pytest` · `uv run pytest -m db` |
-| 19:45 | 18 | 7 · Entrega y cierre | En qué orden se monta, qué se entrega y cómo se valora (propuesta) | Abrir la guía y pedir en el chat un caso con un dato para MCP y un documento para RAG |
-| 19:55 | 19 | 7 · Entrega y cierre | Lo que nos llevamos y preguntas | — |
-| — | 20–23 | Anexo | Solo si alguien pregunta: llamada MCP (A1), umbral (A2), límites (A3) | Comandos en cada diapositiva |
+| 19:45 | 18 | 7 · Entrega y cierre | Enunciado visual del temario | Seguir una petición desde FastAPI hasta la respuesta y nombrar memoria, trazas y despliegue |\n| 19:47 | 19 | 7 · Entrega y cierre | En qué orden se monta, qué se entrega y cómo se valora (propuesta) | Abrir la guía y pedir en el chat un caso con un dato para MCP y un documento para RAG |
+| 19:55 | 20 | 7 · Entrega y cierre | Lo que nos llevamos y preguntas | — |
+| — | 21–24 | Anexo | Solo si alguien pregunta: llamada MCP (A1), umbral (A2), límites (A3) | Comandos en cada diapositiva |
 
 Para saltar al anexo durante la presentación: escribir el número de la diapositiva y pulsar
 Enter (PowerPoint). Volver con el número de la diapositiva en la que se estaba.
@@ -135,7 +135,7 @@ El log contiene identificadores y tiempos. La traza también contiene entradas y
 | No hay internet | Todo funciona sin red; no usar `S20_FUENTES=red` |
 | Langfuse no disponible | Enseñar la línea JSON y la captura del árbol de la diapositiva 15 |
 | Se alarga un bloque | Mostrar el resultado del paso 4 y pasar al siguiente. En la 16, enseñar el diagrama y la evidencia. Reservar el bloque 7 para explicar la entrega |
-| Alguien pregunta por un detalle | Contestar con el anexo (20–23) solo si sobra tiempo; si no, remitir a la diapositiva del anexo en el PDF |
+| Alguien pregunta por un detalle | Contestar con el anexo (21–24) solo si sobra tiempo; si no, remitir a la diapositiva del anexo en el PDF |
 
 ## Lo que NO se afirma en clase
 

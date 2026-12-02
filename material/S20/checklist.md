@@ -3,7 +3,7 @@
 ## La víspera
 
 - [ ] Confirmar con Laura si la sesión es construcción guiada, revisión o defensa, y si hay
-      rúbrica o fecha de entrega. Si las hay, actualizar la diapositiva 18 y `enunciado.md`.
+      rúbrica o fecha de entrega. Si las hay, actualizar la diapositiva 19 y `enunciado.md`.
 - [ ] Revisar el [guion del directo](proyecto-final/docs/guion-clase.md)
       y hacer un ensayo oral con cronómetro.
 - [ ] Desde una copia limpia del proyecto: `uv sync && uv run pytest && uv run python -m agente.cli recorridos`.
@@ -32,9 +32,9 @@
 
 - [ ] QR un minuto en la diapositiva 2 (evalúa S19 del 30/11).
 - [ ] Decir al empezar que todo corre en el perfil doble (sin modelo ni coste).
-- [ ] En la diapositiva 18, explicar el montaje y la entrega. Pedir dos casos con un dato para MCP
+- [ ] En la 18, explicar el enunciado visual. En la 19, explicar la entrega. Pedir dos casos con un dato para MCP
       y un documento para RAG.
-- [ ] No pasar de la diapositiva 19 salvo que alguien pregunte: 20–23 son el anexo.
+- [ ] No pasar de la diapositiva 20 salvo que alguien pregunte: 21–24 son el anexo.
 - [ ] No mostrar claves, tokens reales ni la URL de la base con contraseña.
 
 ## Al terminar

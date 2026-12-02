@@ -95,7 +95,7 @@ def s12_ingesta(d):
          "perfil doble no hay modelo de embeddings: con S20_PERFIL=real se usa gemini-embedding-2 a 768 dimensiones "
          "(no ejecutado en la preparación). Cerrar con el umbral: la recuperación siempre devuelve «el más parecido»; "
          "si su similitud no llega a 0,20, el agente dice que no consta. La gráfica con las ocho preguntas medidas "
-         "está en el anexo A2 (diapositiva 22).",
+         "está en el anexo A2 (diapositiva 23).",
          vivo="«uv run python -m agente.cli ingestar» dos veces (sigue en 20). Después, la pregunta del plan Estándar "
               "(cita) y la de teletrabajo («No consta»). La consulta SQL de comandos.md, solo si sobra tiempo.",
          pregunta="«¿Qué pasaría si indexáis con un modelo y consultáis con otro?»",
