@@ -1,4 +1,4 @@
-"""Diapositivas 15–20: bloque 6 (observar y desplegar) y bloque 7 (entrega y cierre).
+"""Diapositivas 16–20: bloque 6 (observar y desplegar) y bloque 7 (entrega y cierre).
 
 La tabla de límites está en el anexo (deck_anexo.py).
 """
@@ -12,7 +12,7 @@ LANGFUSE_DOCS = ("Documentación oficial de Langfuse, integración con LangChain
                  "de una observación que envuelve la llamada. SDK de Python 5.2.0 fijado en uv.lock.")
 
 
-def s15_observar(d):
+def s16_observar(d):
     sl = d.slide(tag="observar")
     header(sl, "Integración con Langfuse", "Langfuse: ¿cómo seguimos exactamente este turno?",
            "Una traza agrupa las operaciones de una petición. Cada tramo muestra qué nodo o herramienta se ejecutó. El thread_id agrupa turnos y el request_id identifica la petición concreta.")
@@ -62,7 +62,7 @@ def s15_observar(d):
     return sl
 
 
-def s16_aws(d):
+def s17_aws(d):
     sl = d.slide(tag="aws")
     header(sl, "Despliegue en AWS", "¿Dónde se ejecuta cada pieza en AWS?",
            "Docker empaqueta la aplicación en una imagen. ECR almacena esa imagen, ECS Fargate ejecuta sus contenedores y RDS conserva los datos de PostgreSQL.")
@@ -126,7 +126,7 @@ def s16_aws(d):
     return sl
 
 
-def s17_validar(d):
+def s18_validar(d):
     sl = d.slide(tag="validar")
     header(sl, "Integración de todos los componentes", "¿Qué prueba demuestra que el proyecto funciona?",
            "Una prueba de aceptación describe un resultado que el usuario puede comprobar. Un test de integración verifica que piezas reales, como el agente y PostgreSQL, colaboran correctamente.")
@@ -168,7 +168,7 @@ def s17_validar(d):
          "S18 (tests automáticos en CI) y S19 (evaluación): la pirámide va de lo más barato y rápido (38 tests con "
          "dobles, sin red) al perfil con modelo, que requiere una clave y tiene coste de inferencia. No se facilitó "
          "una clave de Gemini para este ensayo. "
-         "Los recorridos de aceptación son la evidencia de que los requisitos de la diapositiva 4 se cumplen; se "
+         "Los recorridos de aceptación son la evidencia de que los requisitos de la diapositiva 5 se cumplen; se "
          "guardan en JSON para entregarlos. Separar siempre lo verificado de lo pendiente.",
          vivo="«uv run pytest» (unos 4 s) y, con Docker, «uv run pytest -m db». Terminar con «recorridos --guardar».",
          pregunta="«¿Qué test añadiríais antes de pasar al perfil real?» (Uno marcado llm con presupuesto y un umbral "
@@ -176,49 +176,6 @@ def s17_validar(d):
          fuentes="proyecto-final/tests (test_mcp, test_rag, test_grafo, test_investigacion, test_api, test_postgres) y "
                  "agente/cli.py (recorridos). Resultados de la ejecución local del 16/11/2026: 38 pasados sin marca, 5 "
                  "con -m db, ruff y cfn-lint sin avisos. " + EVIDENCIA)
-    return sl
-
-
-def s18_enunciado(d):
-    sl = d.slide(tag="enunciado")
-    header(sl, "El proyecto final · enunciado del temario",
-           "Construid un agente conversacional de principio a fin",
-           "Planificad un caso de uso y entregad una aplicación que responda a una petición combinando herramientas, investigación autónoma y documentación propia.")
-
-    def pieza(x, y, ancho, icono, titulo, detalle, acento=MINT):
-        box(sl, x, y, ancho, 76, fill=CARD, line=acento, radius=5)
-        encajar(sl, icono, x + 12, y + 14, 33, 33)
-        text(sl, x + 53, y + 10, ancho - 62, 22, titulo, size=14, bold=True, color=TITLE)
-        text(sl, x + 53, y + 34, ancho - 62, 36, detalle, size=11, color=TEXT)
-
-    text(sl, 43, 134, 450, 15, "CÓMO RESPONDE VUESTRA APLICACIÓN", size=9, bold=True, color=MINT)
-    # La bifurcación representa dos capacidades del agente. Las líneas se dibujan detrás de las cajas.
-    line(sl, 224, 240, 262, 240, color=MINT)
-    line(sl, 441, 240, 457, 240, color=MINT)
-    line(sl, 457, 197, 457, 285, color=MINT, head=None)
-    line(sl, 457, 197, 476, 197, color=MINT)
-    line(sl, 457, 285, 476, 285, color=MINT)
-    line(sl, 712, 197, 730, 197, color=MINT)
-    line(sl, 712, 285, 730, 285, color=MINT, head=None)
-    line(sl, 730, 197, 730, 285, color=MINT, head=None)
-    line(sl, 730, 240, 750, 240, color=MINT)
-    pieza(43, 202, 181, "fastapi-icon.png", "Petición", "Exponed el chat mediante FastAPI.")
-    pieza(262, 202, 179, "langgraph-icon.png", "Decisión", "Cread el grafo y su prompt.")
-    pieza(476, 159, 236, "mcp-icon.png", "Herramientas MCP", "Conectad un módulo que consulte un dato de negocio.")
-    pieza(476, 247, 236, "g-document.png", "Deep Research + RAG", "Investigad fuentes públicas y recuperad información propia.")
-    pieza(750, 202, 167, "g-document.png", "Respuesta", "Reunid el dato y las evidencias.", AMBER)
-
-    text(sl, 43, 344, 500, 15, "QUÉ SOSTIENE EL RECORRIDO", size=9, bold=True, color=MINT)
-    pieza(43, 366, 277, "postgresql.png", "PostgreSQL", "Guardad el hilo y recuperad su estado en otro turno.")
-    pieza(340, 366, 277, "langfuse-icon.png", "Langfuse", "Seguid una petición e identificad las herramientas que usó.")
-    pieza(637, 366, 280, "aws-logo-dark.png", "AWS", "Desplegad la aplicación y comprobad que atiende la petición.")
-    takeaway(sl, "Ejemplo del curso: consultar el T-100, citar la política de cuotas e investigar cómo reintentar tras un 429.", "Un turno")
-    footer(sl, block=7)
-    nota(sl, "19:45", "19:47",
-         "«El encargo de la escuela es integrar todo lo aprendido en un único proyecto y entregarlo. Elegid vuestro caso, planificad qué datos necesitáis y seguid las flechas: la API recibe, el grafo decide y las herramientas reúnen la evidencia. La investigación debe combinar fuentes públicas con información propia. PostgreSQL conserva el hilo, Langfuse permite seguirlo y AWS aloja la aplicación». El T-100 es el ejemplo del profesor. El correo no fija formato, plazo, pesos ni qué recursos debe provisionar cada alumno.",
-         pregunta="«En vuestro caso, ¿qué consultaría MCP y qué documento recuperaría RAG?»",
-         fuentes=TEMARIO + " Transcripción en fuentes/temario-S20-original.txt. Síntesis didáctica del bloque recibido el 17/07/2026.",
-         imagenes="Infografía con formas editables y logotipos del proyecto. " + AWS)
     return sl
 
 
@@ -260,7 +217,7 @@ def s19_entrega(d):
     takeaway(sl, "Elegid un caso pequeño y decidid qué evidencia enseñará que funciona.",
              "Siguiente paso")
     footer(sl, block=7)
-    nota(sl, "19:47", "19:55",
+    nota(sl, "19:45", "19:55",
          "temario: «Proyecto final: Entrega de este proyecto final». Lo que sí consta: el temario pide la entrega; las "
          "prácticas de cada sesión son opcionales (Laura, 04/11) y a los alumnos se les dijo que lo obligatorio es el "
          "proyecto final (correo de José del 03/11). Lo que NO consta: formato, fecha límite y rúbrica. Presentar los "
@@ -309,7 +266,7 @@ def s20_cierre(d):
                                 "presentación.", size=10.5, color=TITLE)
     nota(sl, "19:55", "20:00",
          "dos minutos de recapitulación y tres de preguntas. Leer los seis puntos y pedir a un alumno que recorra en "
-         "voz alta el dibujo de la diapositiva 5 nombrando qué pieza toca cada paso del caso T-100. RESPUESTAS: límite "
+         "voz alta el dibujo de la diapositiva 6 nombrando qué pieza toca cada paso del caso T-100. RESPUESTAS: límite "
          "de herramientas → grafo.py, S20_MAX_HERRAMIENTAS; thread_id ajeno → 404 «Conversación no encontrada»; sin "
          "fuente → informe parcial con la lista «faltan». SI NADIE PREGUNTA: «¿Cómo paso al perfil real?» "
          "(S20_PERFIL=real, clave en una variable, reingestar y volver a medir el umbral) y «¿Puedo cambiar MCP por una "
@@ -322,4 +279,4 @@ def s20_cierre(d):
     return sl
 
 
-PART4 = [s15_observar, s16_aws, s17_validar, s18_enunciado, s19_entrega, s20_cierre]
+PART4 = [s16_observar, s17_aws, s18_validar, s19_entrega, s20_cierre]

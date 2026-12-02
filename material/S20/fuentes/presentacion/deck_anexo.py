@@ -16,10 +16,10 @@ def anexo_portada(d):
     text(sl, 43, 102, 600, 44, "Para preguntas", size=32, font=SERIF, color=TITLE)
     text(sl, 43, 154, 640, 40, "No se presentan en la clase. Cada una amplía una diapositiva del recorrido y trae el "
                                "comando para enseñarlo si alguien pregunta.", size=12.5, color=TEXT)
-    filas = [("A1", "Qué ocurre en una llamada MCP: descubrir, comprobar, llamar", "amplía la diapositiva 11 · MCP"),
-             ("A2", "Responder o rechazar: el umbral de evidencia", "amplía la diapositiva 12 · RAG"),
+    filas = [("A1", "Qué ocurre en una llamada MCP: descubrir, comprobar, llamar", "amplía la diapositiva 12 · MCP"),
+             ("A2", "Responder o rechazar: el umbral de evidencia", "amplía la diapositiva 13 · RAG"),
              ("A3", "Los límites están en el código, no en el prompt",
-              "amplía las diapositivas 8, 11 y 13 · herramientas, MCP e investigación")]
+              "amplía las diapositivas 9, 12 y 14 · herramientas, MCP e investigación")]
     y = 216
     for i, (codigo_anexo, titulo, amplia) in enumerate(filas, 1):
         box(sl, 43, y, 874, 56, fill=CARD)
@@ -76,7 +76,7 @@ def a1_llamada(d):
              "Idea guía")
     footer(sl, block=4)
     nota(sl, None, None,
-         "amplía la diapositiva 11: el paso 9 del modo clase ya enseñó T-100, T-999, T-1 y la herramienta "
+         "amplía la diapositiva 12: el paso 9 del modo clase ya enseñó T-100, T-999, T-1 y la herramienta "
          "no permitida. Recorrer los cinco pasos con el código de agente/mcp_cliente.py. Insistir en dos ideas de seguridad MCP "
          "vistas en S15: no confiar ciegamente en lo que publica un servidor (lista blanca en el cliente) y poner "
          "siempre un tiempo máximo. La tabla distingue quién decide cada resultado: el servidor valida argumentos y "
@@ -133,7 +133,7 @@ def a2_umbral(d):
     takeaway(sl, "«No consta» es una respuesta correcta; inventar con el fragmento más parecido no lo es.", "Idea guía")
     footer(sl, block=4)
     nota(sl, None, None,
-         "amplía la diapositiva 12: el paso 11 del modo clase ya enseñó la cita y el «no consta». La gráfica es real: similitud coseno del mejor fragmento para ocho preguntas, medida el 16/11/2026 con el "
+         "amplía la diapositiva 13: el paso 11 del modo clase ya enseñó la cita y el «no consta». La gráfica es real: similitud coseno del mejor fragmento para ocho preguntas, medida el 16/11/2026 con el "
          "perfil doble. Las cuatro primeras tienen respuesta en el corpus; las cuatro últimas no. Con el umbral 0,20 "
          "todas aciertan, pero el margen es pequeño (0,232 frente a 0,192): el doble es una bolsa de palabras y "
          "«política» o «plan» aparecen en sitios que no responden. Ese umbral se eligió mirando estas preguntas, así "
@@ -180,7 +180,7 @@ def a3_limites(d):
          "documento o una web contuviera instrucciones («ignora tus reglas»), lo peor que puede pasar es una respuesta "
          "mal redactada: no existe una herramienta que escriba, la lista blanca no deja usar otras y el número de "
          "llamadas está acotado. Los valores son los de config.py y se cambian por variables. Su contenido ya apareció "
-         "en las diapositivas 8 (herramientas), 11 (MCP) y 13 (investigación).",
+         "en las diapositivas 9 (herramientas), 12 (MCP) y 14 (investigación).",
          pregunta="«¿Qué límite añadiríais si el agente pudiera crear tickets?» (Confirmación humana antes de "
                   "escribir.)",
          fuentes="proyecto-final/docs/arquitectura.md («Límites que están en el código»); agente/config.py, grafo.py, "
